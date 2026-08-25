@@ -1,0 +1,265 @@
+<main class="min-h-screen bg-bg px-6 py-10 text-text">
+  <section class="mx-auto max-w-7xl">
+    @if (product.isLoading() && !product.hasValue()) {
+      <div class="grid gap-10 lg:grid-cols-2">
+        <div class="aspect-square skeleton-shimmer rounded-2xl bg-border"></div>
+        <div class="space-y-5 py-6">
+          <div class="h-4 w-24 skeleton-shimmer rounded bg-border"></div>
+          <div class="h-10 w-3/4 skeleton-shimmer rounded bg-border"></div>
+          <div class="h-24 skeleton-shimmer rounded bg-border"></div>
+        </div>
+      </div>
+    } @else if (product.error()) {
+      <div class="flex flex-col items-center justify-center py-20 text-center">
+        <p class="text-lg font-semibold">Product not found</p>
+        <p class="mt-2 text-sm text-muted">
+          This product could not be loaded. It may have been removed or the URL is incorrect.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <button
+            type="button"
+            class="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-primary-hover"
+            (click)="retry()"
+          >
+            Try again</button
+          ><a
+            routerLink="/products"
+            class="rounded-xl border border-border px-5 py-3 text-sm font-semibold text-muted hover:border-primary hover:text-primary"
+            >&larr; Back to products</a
+          >
+        </div>
+      </div>
+    } @else if (product.hasValue()) {
+      @let item = product.value();
+      <a routerLink="/products" class="text-sm font-semibold text-primary hover:text-primary-hover"
+        >&larr; Back to products</a
+      >
+
+      <div
+        class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:items-start"
+      >
+        <div>
+          <div
+            class="relative aspect-square overflow-hidden rounded-3xl border border-border bg-surface shadow-card"
+          >
+            @if (isImageTransitioning() && previousImage()) {
+              <img
+                [src]="previousImage()"
+                [alt]="item.title"
+                class="gallery-image-exit absolute inset-0 h-full w-full object-contain p-10 sm:p-16"
+                aria-hidden="true"
+              />
+            }
+            <img
+              [src]="selectedImage() || item.thumbnail"
+              [alt]="item.title"
+              loading="lazy"
+              class="gallery-image-enter relative h-full w-full object-contain p-10 transition-transform duration-500 ease-standard hover:scale-105 sm:p-16"
+            />
+            <span
+              class="absolute left-5 top-5 rounded-full bg-surface/90 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-primary shadow-card"
+              >Product view</span
+            >
+          </div>
+          <div class="mt-4 grid grid-cols-5 gap-3 sm:gap-4">
+            @for (image of [item.thumbnail, ...item.images].slice(0, 5); track image) {
+              <button
+                type="button"
+                class="group relative aspect-square overflow-hidden rounded-xl border-2 bg-surface p-1 transition hover:border-primary"
+                [class.border-primary]="selectedImage() === image"
+                [class.border-border]="selectedImage() !== image"
+                [attr.aria-label]="'View image ' + ($index + 1) + ' of ' + item.title"
+                [attr.aria-pressed]="selectedImage() === image"
+                (click)="selectImage(image)"
+              >
+                <img
+                  [src]="image"
+                  [alt]="item.title"
+                  loading="lazy"
+                  class="h-full w-full object-contain"
+                />
+                @if (selectedImage() === image) {
+                  <span class="absolute inset-x-2 bottom-1 h-0.5 rounded-full bg-primary"></span>
+                }
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="lg:sticky lg:top-24">
+          <div class="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
+            <p class="text-caption font-bold uppercase tracking-widest text-primary">
+              {{ item.category }}
+            </p>
+            <h1 class="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+              {{ item.title }}
+            </h1>
+            <div class="mt-4 flex flex-wrap items-center gap-4">
+              <app-star-rating [rating]="item.rating" /><span class="text-sm text-muted"
+                >{{ item.stock }} in stock</span
+              >
+            </div>
+            <p class="mt-6 text-body text-muted">{{ item.description }}</p>
+
+            <div class="mt-7 flex items-baseline gap-3">
+              <span class="text-3xl font-bold tracking-tight">{{
+                discountedPrice() | currency
+              }}</span
+              ><span class="text-base text-muted line-through">{{ item.price | currency }}</span
+              ><span
+                class="rounded-full bg-[image:var(--gradient-accent)] px-2 py-1 text-xs font-bold text-[var(--color-on-accent)]"
+              >
+                {{ item.discountPercentage | number: '1.0-0' }}% off</span
+              >
+            </div>
+            <p
+              class="mt-3 text-sm font-semibold"
+              [class.text-success]="item.stock > 0"
+              [class.text-error]="item.stock === 0"
+            >
+              {{ item.availabilityStatus }}
+            </p>
+
+            <div class="mt-7 grid gap-3">
+              <div
+                class="flex h-12 items-center justify-between rounded-xl border border-border bg-bg px-2"
+              >
+                <span class="pl-2 text-xs font-bold uppercase tracking-widest text-muted"
+                  >Quantity</span
+                >
+                <div class="flex items-center">
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    class="h-9 w-9 rounded-lg text-xl text-muted hover:bg-surface hover:text-primary disabled:opacity-40"
+                    [disabled]="quantity() === 1"
+                    (click)="changeQuantity(-1)"
+                  >
+                    -</button
+                  ><span class="w-9 text-center font-bold">{{ quantity() }}</span
+                  ><button
+                    type="button"
+                    aria-label="Increase quantity"
+                    class="h-9 w-9 rounded-lg text-xl text-muted hover:bg-surface hover:text-primary disabled:opacity-40"
+                    [disabled]="quantity() === item.stock"
+                    (click)="changeQuantity(1)"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <button
+                  type="button"
+                  class="group/cart btn-press relative h-12 flex-1 overflow-hidden rounded-xl bg-muted/35 px-5 text-sm font-bold text-white shadow-card transition-smooth hover:shadow-raised disabled:cursor-not-allowed disabled:text-muted disabled:shadow-none"
+                  [disabled]="item.stock === 0"
+                  (click)="addToCart()"
+                >
+                  <span
+                    class="absolute inset-0 bg-[image:var(--gradient-brand)] bg-[length:140%_140%] bg-left transition-all duration-300 ease-standard group-hover/cart:bg-right"
+                    [class.opacity-0]="addedToCart() || item.stock === 0"
+                    [class.opacity-100]="!addedToCart() && item.stock > 0"
+                  ></span>
+                  <span
+                    class="absolute inset-0 bg-success transition-opacity duration-300 ease-standard"
+                    [class.opacity-100]="addedToCart() && item.stock > 0"
+                    [class.opacity-0]="!addedToCart() || item.stock === 0"
+                  ></span>
+                  <span
+                    class="relative z-10 inline-flex items-center gap-2 transition-transform duration-300 ease-standard"
+                    [class.scale-105]="addedToCart()"
+                  >
+                    <app-icon [name]="addedToCart() ? 'check' : 'cart'" [size]="17" />
+                    {{
+                      addedToCart() ? 'Added' : item.stock === 0 ? 'Out of stock' : 'Add to cart'
+                    }}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  class="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-border text-muted transition hover:border-error hover:bg-error/10 hover:text-error"
+                  [attr.aria-label]="isWishlisted() ? 'Remove from wishlist' : 'Add to wishlist'"
+                  (click)="toggleWishlist()"
+                >
+                  <app-icon [name]="isWishlisted() ? 'heart-filled' : 'heart'" [size]="19" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 border-b border-border">
+        <div class="relative flex overflow-x-auto">
+          <button
+            type="button"
+            class="relative z-10 flex-1 border-b-2 border-transparent px-1 py-4 text-sm font-bold whitespace-nowrap transition"
+            [class.text-primary]="activeTab() === 'description'"
+            (click)="setTab('description')"
+          >
+            Description</button
+          ><button
+            type="button"
+            class="relative z-10 flex-1 border-b-2 border-transparent px-1 py-4 text-sm font-bold whitespace-nowrap transition"
+            [class.text-primary]="activeTab() === 'shipping'"
+            (click)="setTab('shipping')"
+          >
+            Shipping & returns</button
+          ><button
+            type="button"
+            class="relative z-10 flex-1 border-b-2 border-transparent px-1 py-4 text-sm font-bold whitespace-nowrap transition"
+            [class.text-primary]="activeTab() === 'reviews'"
+            (click)="setTab('reviews')"
+          >
+            Reviews ({{ item.reviews.length }})
+          </button>
+          <span
+            class="absolute bottom-0 left-0 z-20 h-0.5 w-1/3 bg-primary transition-transform duration-300 ease-standard"
+            [style.transform]="'translateX(' + activeTabIndex() * 100 + '%)'"
+            aria-hidden="true"
+          ></span>
+        </div>
+      </div>
+      <div class="py-8">
+        @if (activeTab() === 'description') {
+          <p class="max-w-3xl leading-7 text-muted">{{ item.description }}</p>
+        }
+        @if (activeTab() === 'shipping') {
+          <div class="grid gap-4 text-sm text-muted sm:grid-cols-2">
+            <p><strong class="text-text">Shipping:</strong> {{ item.shippingInformation }}</p>
+            <p><strong class="text-text">Returns:</strong> {{ item.returnPolicy }}</p>
+            <p><strong class="text-text">Warranty:</strong> {{ item.warrantyInformation }}</p>
+          </div>
+        }
+        @if (activeTab() === 'reviews') {
+          <div class="grid gap-4 md:grid-cols-2">
+            @for (review of item.reviews; track review.reviewerEmail) {
+              <article class="rounded-2xl border border-border bg-surface p-5 shadow-card">
+                <div class="flex items-start gap-3">
+                  <span
+                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary"
+                    >{{ reviewInitials(review.reviewerName) }}</span
+                  >
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <strong class="text-sm">{{ review.reviewerName }}</strong
+                      ><time class="text-xs text-muted">{{
+                        review.date | date: 'mediumDate'
+                      }}</time>
+                    </div>
+                    <div class="mt-1">
+                      <app-star-rating [rating]="review.rating" [showValue]="false" />
+                    </div>
+                  </div>
+                </div>
+                <p class="mt-4 text-sm leading-6 text-muted">{{ review.comment }}</p>
+              </article>
+            } @empty {
+              <p class="text-muted">No reviews yet.</p>
+            }
+          </div>
+        }
+      </div>
+    }
+  </section>
+</main>

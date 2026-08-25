@@ -1,0 +1,173 @@
+<main class="bg-bg text-text">
+  <section
+    class="relative isolate overflow-hidden px-4 pb-12 pt-5 sm:px-6 sm:pb-16 sm:pt-8 lg:px-8"
+  >
+    <div class="hero-aurora" aria-hidden="true">
+      <span class="hero-aurora-primary"></span>
+      <span class="hero-aurora-secondary"></span>
+      <span class="hero-aurora-accent"></span>
+    </div>
+    <div
+      class="relative z-10 mx-auto grid max-w-7xl overflow-hidden rounded-3xl bg-surface shadow-raised lg:grid-cols-[0.95fr_1.05fr]"
+    >
+      <div class="flex flex-col justify-center px-6 py-12 sm:px-12 sm:py-16 lg:px-14">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-primary">
+          Curated for your everyday
+        </p>
+        <h1 class="mt-5 max-w-xl text-hero">
+          Good things, gathered in <span class="text-gradient-brand">one place.</span>
+        </h1>
+        <p class="mt-6 max-w-lg text-body-lg text-muted">
+          Find useful pieces for home, self-care, and life on the move, with a catalog that makes
+          browsing feel effortless.
+        </p>
+        <a
+          routerLink="/products"
+          class="btn-gradient-brand btn-press mt-8 inline-flex w-fit items-center rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-card transition-smooth hover:shadow-raised"
+        >
+          Explore the collection <span class="ml-2 text-base" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+      <div class="relative min-h-72 overflow-hidden bg-gradient-brand lg:min-h-[27rem]">
+        <img
+          src="https://images.unsplash.com/photo-1574634534894-89d7576c8259?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8c2hvcHBpbmd8ZW58MHx8MHx8fDA%3D"
+          alt="A bright modern shop interior"
+          class="h-full w-full object-cover"
+          fetchpriority="high"
+        />
+        <div class="absolute inset-0 bg-gradient-brand opacity-20" aria-hidden="true"></div>
+        <div
+          class="absolute bottom-5 left-5 rounded-xl bg-surface/95 px-4 py-3 shadow-card backdrop-blur sm:bottom-7 sm:left-7"
+        >
+          <p class="text-xs font-bold uppercase tracking-widest text-primary">Nuvora edit</p>
+          <p class="mt-1 text-sm font-semibold">Made for the little upgrades</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y-sm section-x">
+    <div class="mx-auto max-w-7xl">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="text-caption font-bold uppercase tracking-widest text-primary">
+            Start exploring
+          </p>
+          <h2 class="mt-2 text-section-title">Shop by category</h2>
+        </div>
+        <a
+          routerLink="/products"
+          class="hidden text-sm font-semibold text-primary transition hover:text-primary-hover sm:inline"
+          >Browse all <span aria-hidden="true">&rarr;</span></a
+        >
+      </div>
+
+      @if (categories.isLoading() && !categories.hasValue()) {
+        <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          @for (_ of categorySkeletons; track $index) {
+            <div class="skeleton-shimmer h-52 rounded-2xl bg-surface">
+              <div class="skeleton-shimmer h-full rounded-2xl bg-border"></div>
+            </div>
+          }
+        </div>
+      } @else if (categories.hasValue() && categories.value().length > 0) {
+        <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          @for (category of categories.value().slice(0, 6); track category.slug) {
+            <a
+              routerLink="/products"
+              [queryParams]="{ category: category.slug }"
+              class="group relative isolate flex h-52 items-end overflow-hidden rounded-2xl bg-surface shadow-card transition-smooth hover:-translate-y-1 hover:shadow-raised"
+            >
+              <img
+                [src]="categoryImage(category.slug)"
+                [alt]="category.name"
+                class="absolute inset-0 -z-10 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0 -z-10 bg-black/30 transition group-hover:bg-black/20"
+              ></div>
+              <div class="p-5 text-white">
+                <h3 class="text-xl font-semibold capitalize">{{ category.name }}</h3>
+                <p class="mt-1 text-sm text-white/80">
+                  Shop the edit <span aria-hidden="true">&rarr;</span>
+                </p>
+              </div>
+            </a>
+          }
+        </div>
+      } @else if (categories.error()) {
+        <div class="mt-7 rounded-2xl border border-border bg-surface p-8 text-center">
+          <p class="text-sm text-muted">Categories could not be loaded.</p>
+          <button
+            type="button"
+            class="mt-4 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
+            (click)="categories.reload()"
+          >
+            Try again
+          </button>
+        </div>
+      } @else {
+        <div class="mt-7 rounded-2xl border border-border bg-surface p-8 text-center text-muted">
+          No categories are available right now.
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="section-y-sm section-x border-t border-border bg-surface">
+    <div class="mx-auto max-w-7xl">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="text-caption font-bold uppercase tracking-widest text-primary">
+            Worth a closer look
+          </p>
+          <h2 class="mt-2 text-section-title">Top rated products</h2>
+          <p class="mt-2 max-w-md text-sm text-muted">The pieces shoppers are loving right now.</p>
+        </div>
+        <a
+          routerLink="/products"
+          [queryParams]="{ sortBy: 'rating', order: 'desc' }"
+          class="text-sm font-semibold text-primary transition hover:text-primary-hover"
+          >View all <span aria-hidden="true">&rarr;</span></a
+        >
+      </div>
+
+      @if (topRated.isLoading() && !topRated.hasValue()) {
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          @for (_ of productSkeletons; track $index) {
+            <div class="skeleton-shimmer h-96 rounded-2xl border border-border bg-bg">
+              <div class="skeleton-shimmer aspect-square rounded-t-2xl bg-border"></div>
+              <div class="space-y-3 p-4">
+                <div class="skeleton-shimmer h-3 w-20 rounded bg-border"></div>
+                <div class="skeleton-shimmer h-5 w-4/5 rounded bg-border"></div>
+                <div class="skeleton-shimmer h-4 w-32 rounded bg-border"></div>
+                <div class="skeleton-shimmer h-10 rounded-xl bg-border"></div>
+              </div>
+            </div>
+          }
+        </div>
+      } @else if (topRated.hasValue() && topRated.value().products.length > 0) {
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          @for (product of topRated.value().products; track product.id) {
+            <app-product-card class="product-grid-item" [product]="product" />
+          }
+        </div>
+      } @else if (topRated.error()) {
+        <div class="mt-8 rounded-2xl border border-border bg-bg p-8 text-center">
+          <p class="text-sm text-muted">Featured products could not be loaded.</p>
+          <button
+            type="button"
+            class="mt-4 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
+            (click)="topRated.reload()"
+          >
+            Try again
+          </button>
+        </div>
+      } @else {
+        <div class="mt-8 rounded-2xl border border-border bg-bg p-8 text-center text-muted">
+          No featured products are available right now.
+        </div>
+      }
+    </div>
+  </section>
+</main>

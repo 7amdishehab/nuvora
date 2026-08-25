@@ -1,0 +1,164 @@
+<main class="min-h-screen bg-bg px-4 py-10 text-text sm:px-6">
+  <section class="mx-auto max-w-7xl">
+    <div class="flex items-end justify-between gap-4">
+      <div>
+        <p class="text-caption font-bold uppercase tracking-widest text-primary">Your bag</p>
+        <h1 class="mt-2 text-page-title">Shopping cart</h1>
+      </div>
+      @if (cart.items().length > 0) {
+        <button
+          type="button"
+          class="text-sm font-semibold text-error hover:opacity-80"
+          (click)="clearDialogOpen.set(true)"
+        >
+          Clear cart
+        </button>
+      }
+    </div>
+
+    @if (cart.items().length === 0) {
+      <div class="mt-10">
+        <app-state-panel
+          title="Your cart is empty"
+          message="Find something useful for your next order."
+          ctaLabel="Browse products"
+          ctaLink="/products"
+        />
+      </div>
+    } @else {
+      <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
+        <div class="overflow-hidden rounded-2xl border border-border bg-surface shadow-card">
+          @for (item of cart.items(); track item.product.id) {
+            <article
+              class="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-4 last:border-b-0 sm:grid-cols-[5.5rem_minmax(0,1fr)_auto_auto] sm:gap-5 sm:p-5"
+            >
+              <a
+                [routerLink]="['/products', item.product.id]"
+                class="aspect-square overflow-hidden rounded-xl bg-bg"
+                ><img
+                  [src]="item.product.thumbnail"
+                  [alt]="item.product.title"
+                  loading="lazy"
+                  class="h-full w-full object-contain"
+              /></a>
+              <div class="min-w-0">
+                <a
+                  [routerLink]="['/products', item.product.id]"
+                  class="line-clamp-2 text-sm font-bold hover:text-primary sm:text-base"
+                  >{{ item.product.title }}</a
+                >
+                <p class="mt-1 text-xs text-muted sm:text-sm">
+                  {{ item.product.price | currency }} each
+                </p>
+              </div>
+              <div
+                class="col-span-2 flex h-10 items-center rounded-xl border border-border bg-bg sm:col-span-1"
+              >
+                <button
+                  type="button"
+                  [attr.aria-label]="'Decrease quantity of ' + item.product.title"
+                  class="flex h-full w-9 items-center justify-center text-muted hover:text-primary disabled:opacity-40"
+                  [disabled]="item.quantity === 1"
+                  (click)="changeQuantity(item.product.id, item.quantity - 1, item.product.stock)"
+                >
+                  <app-icon name="chevron-down" [size]="15" /></button
+                ><span class="w-7 text-center text-sm font-bold">{{ item.quantity }}</span
+                ><button
+                  type="button"
+                  [attr.aria-label]="'Increase quantity of ' + item.product.title"
+                  class="flex h-full w-9 items-center justify-center text-muted hover:text-primary disabled:opacity-40"
+                  [disabled]="item.quantity === item.product.stock"
+                  (click)="changeQuantity(item.product.id, item.quantity + 1, item.product.stock)"
+                >
+                  <app-icon name="chevron-up" [size]="15" />
+                </button>
+              </div>
+              <div class="flex items-center justify-end gap-3">
+                <strong class="text-sm sm:text-base">{{
+                  item.product.price * item.quantity | currency
+                }}</strong
+                ><button
+                  type="button"
+                  [attr.aria-label]="'Remove ' + item.product.title + ' from cart'"
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition hover:bg-error/10 hover:text-error"
+                  (click)="requestRemove(item.product.id)"
+                >
+                  <app-icon name="trash" [size]="17" />
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+        <aside
+          class="rounded-2xl border border-border bg-surface p-6 shadow-card lg:sticky lg:top-24"
+        >
+          <h2 class="text-lg font-semibold">Order summary</h2>
+          <div class="mt-6 space-y-3 text-sm">
+            <div class="flex justify-between text-muted">
+              <span>Subtotal ({{ cart.totals().itemsCount }} items)</span
+              ><span>{{ cart.totals().subtotal | currency }}</span>
+            </div>
+            <div class="flex justify-between text-muted">
+              <span>Discount</span
+              ><span class="text-success">-{{ cart.totals().discount | currency }}</span>
+            </div>
+            <div class="flex justify-between text-muted">
+              <span>Shipping</span
+              ><span>{{
+                cart.totals().shipping === 0 ? 'Free' : (cart.totals().shipping | currency)
+              }}</span>
+            </div>
+          </div>
+          <div class="mt-6 rounded-xl bg-bg p-4">
+            <div class="flex justify-between gap-3 text-xs font-semibold">
+              <span>{{ shippingRemaining() > 0 ? 'Free shipping' : 'Free shipping unlocked' }}</span
+              ><span class="text-primary">{{
+                shippingRemaining() > 0
+                  ? (shippingRemaining() | currency) + ' more'
+                  : 'You saved shipping'
+              }}</span>
+            </div>
+            <div
+              class="mt-3 h-2 overflow-hidden rounded-full bg-border"
+              role="progressbar"
+              aria-label="Free shipping progress"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [attr.aria-valuenow]="shippingProgress()"
+            >
+              <div
+                class="h-full rounded-full bg-primary transition-all"
+                [style.width.%]="shippingProgress()"
+              ></div>
+            </div>
+          </div>
+          <div class="my-6 border-t border-border"></div>
+          <div class="flex justify-between text-lg font-semibold">
+            <span>Total</span><span>{{ cart.totals().total | currency }}</span>
+          </div>
+          <a
+            routerLink="/checkout"
+            class="mt-6 flex h-12 items-center justify-center rounded-xl bg-primary text-sm font-semibold text-white hover:bg-primary-hover"
+            >Checkout</a
+          >
+        </aside>
+      </div>
+    }
+  </section>
+  <app-confirm-dialog
+    [open]="pendingRemoval() !== null"
+    title="Remove item?"
+    message="This item will be removed from your cart."
+    confirmLabel="Remove"
+    (confirmed)="confirmRemove()"
+    (cancelled)="pendingRemoval.set(null)"
+  />
+  <app-confirm-dialog
+    [open]="clearDialogOpen()"
+    title="Clear cart?"
+    message="All items will be removed from your cart."
+    confirmLabel="Clear cart"
+    (confirmed)="confirmClear()"
+    (cancelled)="clearDialogOpen.set(false)"
+  />
+</main>

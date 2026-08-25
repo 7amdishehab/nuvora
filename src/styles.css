@@ -1,0 +1,410 @@
+@import 'tailwindcss';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/inter/latin-800.css';
+
+/* ─── Color tokens ──────────────────────────────────────────────────────── */
+@theme {
+  --color-primary: #4b2afb;
+  --color-primary-hover: #3a1fd1;
+  --color-secondary: #8b2ffc;
+  --color-accent: #fd9a02;
+  --color-accent-from: #fdba01;
+  --color-accent-to: #fd7002;
+  --color-on-accent: #1a0f00;
+  --color-bg: #fafaff;
+  --color-surface: #ffffff;
+  --color-border: #e8e5f5;
+  --color-text: #140f2e;
+  --color-muted: #6b6580;
+  --color-success: #059669;
+  --color-error: #dc2626;
+  --color-warning: #d97706;
+  --gradient-brand: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  --gradient-accent: linear-gradient(
+    90deg,
+    var(--color-accent-from) 0%,
+    var(--color-accent-to) 100%
+  );
+
+  /* ─── Elevation ─────────────────────────────────────────────────────── */
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.06);
+  --shadow-raised: 0 4px 16px -2px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+  --shadow-modal: 0 20px 40px -8px rgb(0 0 0 / 0.22), 0 8px 16px -6px rgb(0 0 0 / 0.1);
+
+  /* ─── Motion ─────────────────────────────────────────────────────────── */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+}
+
+/* ─── Dark-mode color overrides ─────────────────────────────────────────── */
+.dark {
+  --color-primary: #7c5cff;
+  --color-secondary: #a855f7;
+  --color-bg: #0a0716;
+  --color-surface: #150f28;
+  --color-border: #292140;
+  --color-text: #f5f3ff;
+  --color-muted: #9891ad;
+
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.25), 0 1px 2px -1px rgb(0 0 0 / 0.2);
+  --shadow-raised: 0 4px 16px -2px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.25);
+  --shadow-modal: 0 20px 40px -8px rgb(0 0 0 / 0.55), 0 8px 16px -6px rgb(0 0 0 / 0.35);
+}
+
+/* ─── Root / body ────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────────────────── */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ─── Type scale utilities ───────────────────────────────────────────────── */
+/*  hero          → landing h1  */
+@utility text-hero {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+/*  page-title    → route h1  */
+@utility text-page-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/*  section-title → h2 inside a page  */
+@utility text-section-title {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+/*  card-title    → h2/h3 inside a card  */
+@utility text-card-title {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+/*  body-lg  / body  / body-sm  */
+@utility text-body-lg {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+@utility text-body {
+  font-size: 0.9375rem;
+  line-height: 1.625;
+}
+@utility text-caption {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+/* ─── Spacing scale utilities ────────────────────────────────────────────── */
+/*  Consistent vertical rhythm between top-level sections  */
+@utility section-y {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+@utility section-y-sm {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+@utility section-x {
+  padding-left: clamp(1rem, 4vw, 1.5rem);
+  padding-right: clamp(1rem, 4vw, 1.5rem);
+}
+
+/*  Card internal padding  */
+@utility card-pad {
+  padding: 1.5rem;
+}
+@utility card-pad-sm {
+  padding: 1rem;
+}
+@utility card-pad-lg {
+  padding: 2rem;
+}
+
+/* ─── Elevation utilities ────────────────────────────────────────────────── */
+/*  These expose the @theme shadow tokens as semantic class names  */
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility shadow-raised {
+  box-shadow: var(--shadow-raised);
+}
+@utility shadow-modal {
+  box-shadow: var(--shadow-modal);
+}
+
+/* ─── Brand and accent utilities ────────────────────────────────────────── */
+@utility bg-gradient-brand {
+  background-image: var(--gradient-brand);
+}
+
+@utility bg-accent {
+  background-color: var(--color-accent);
+}
+
+@utility text-accent {
+  color: var(--color-accent);
+}
+
+@utility text-gradient-brand {
+  background-image: var(--gradient-brand);
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility btn-gradient-brand {
+  background-image: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  background-size: 140% 140%;
+  background-position: 0% 50%;
+
+  &:hover {
+    background-position: 100% 50%;
+    filter: brightness(1.06);
+  }
+}
+
+/* ─── Motion utilities ───────────────────────────────────────────────────── */
+@utility transition-smooth {
+  transition-property:
+    color, background-color, border-color, box-shadow, transform, opacity, fill, stroke;
+  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-base);
+}
+
+@utility transition-fast {
+  transition-property:
+    color, background-color, border-color, box-shadow, transform, opacity, fill, stroke;
+  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-fast);
+}
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Shimmer replaces flat pulse treatment for loading placeholders. */
+@utility skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-border) 0%,
+    color-mix(in srgb, var(--color-surface) 65%, var(--color-border)) 50%,
+    var(--color-border) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s linear infinite;
+}
+
+@utility card-hover-pop {
+  transition-property: transform, box-shadow;
+  transition-timing-function: var(--ease-spring);
+  transition-duration: 250ms;
+
+  &:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: var(--shadow-raised);
+  }
+}
+
+@utility btn-press {
+  transition: transform var(--duration-fast) var(--ease-standard);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@keyframes nuvora-product-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-grid-item {
+  display: block;
+  animation: nuvora-product-enter 420ms var(--ease-standard) both;
+}
+
+.product-grid-item:nth-child(1) {
+  animation-delay: 40ms;
+}
+.product-grid-item:nth-child(2) {
+  animation-delay: 80ms;
+}
+.product-grid-item:nth-child(3) {
+  animation-delay: 120ms;
+}
+.product-grid-item:nth-child(4) {
+  animation-delay: 160ms;
+}
+.product-grid-item:nth-child(5) {
+  animation-delay: 200ms;
+}
+.product-grid-item:nth-child(6) {
+  animation-delay: 240ms;
+}
+.product-grid-item:nth-child(7) {
+  animation-delay: 280ms;
+}
+.product-grid-item:nth-child(8),
+.product-grid-item:nth-child(n + 9) {
+  animation-delay: 320ms;
+}
+
+@keyframes nuvora-aurora-drift {
+  from {
+    transform: translate3d(-2rem, 1rem, 0) scale(0.98);
+  }
+  to {
+    transform: translate3d(2.5rem, -1.5rem, 0) scale(1.06);
+  }
+}
+
+.hero-aurora {
+  pointer-events: none;
+  position: absolute;
+  inset: -8rem 0 auto;
+  z-index: 0;
+  height: 42rem;
+  overflow: hidden;
+}
+
+.hero-aurora span {
+  position: absolute;
+  display: block;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.3;
+  will-change: transform;
+}
+
+.hero-aurora-primary {
+  left: max(-12rem, -8vw);
+  top: 2rem;
+  height: 38rem;
+  width: 38rem;
+  background: radial-gradient(circle, var(--color-primary) 0%, transparent 68%);
+  animation: nuvora-aurora-drift 10s ease-in-out infinite alternate;
+}
+
+.hero-aurora-secondary {
+  right: max(-10rem, -6vw);
+  top: 6rem;
+  height: 34rem;
+  width: 34rem;
+  background: radial-gradient(circle, var(--color-secondary) 0%, transparent 70%);
+}
+
+.hero-aurora-accent {
+  left: 42%;
+  top: 14rem;
+  height: 30rem;
+  width: 30rem;
+  background: radial-gradient(circle, var(--color-accent-from) 0%, transparent 72%);
+  opacity: 0.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-aurora-primary {
+    animation: none;
+  }
+}
+
+/* ─── Interactive lift pattern — apply hover:shadow-raised hover:-translate-y-0.5 in templates ── */
+@utility hover-lift {
+  transition-property: transform, box-shadow;
+  transition-timing-function: var(--ease-standard);
+  transition-duration: var(--duration-base);
+}
+
+/* ─── View Transition animations ────────────────────────────────────────── */
+@keyframes nuvora-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nuvora-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::view-transition-old(root) {
+  animation: var(--duration-fast) var(--ease-standard) nuvora-fade-out;
+}
+
+::view-transition-new(root) {
+  animation: var(--duration-base) var(--ease-standard) nuvora-fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .product-grid-item,
+  .skeleton-shimmer {
+    animation: none;
+  }
+}

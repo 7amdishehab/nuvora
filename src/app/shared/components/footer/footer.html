@@ -1,0 +1,54 @@
+<footer class="border-t border-border bg-surface px-4 pb-8 pt-14 text-text sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-7xl">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div>
+        <a
+          routerLink="/"
+          class="inline-flex items-center gap-2 text-lg font-semibold tracking-tight"
+        >
+          <img
+            src="transparentLogo.png"
+            alt=""
+            width="36"
+            height="36"
+            class="h-9 w-auto"
+          />
+          Nuvora
+        </a>
+        <p class="mt-5 max-w-xs text-sm leading-6 text-muted">
+          Thoughtful finds for everyday living, brought together in one calm shopping experience.
+        </p>
+      </div>
+
+      <nav class="grid content-start gap-3 text-sm" aria-label="Shop navigation">
+        <p class="text-xs font-bold uppercase tracking-widest text-text">Shop</p>
+        <a routerLink="/products" class="text-muted transition hover:text-primary">All products</a>
+        <a routerLink="/wishlist" class="text-muted transition hover:text-primary">Wishlist</a>
+        <a routerLink="/cart" class="text-muted transition hover:text-primary">Your cart</a>
+      </nav>
+
+      <nav class="grid content-start gap-3 text-sm" aria-label="Account navigation">
+        <p class="text-xs font-bold uppercase tracking-widest text-text">Account</p>
+        <a routerLink="/auth/login" class="text-muted transition hover:text-primary">Sign in</a>
+        <a routerLink="/auth/register" class="text-muted transition hover:text-primary"
+          >Create account</a
+        >
+        <a routerLink="/profile" class="text-muted transition hover:text-primary">Profile</a>
+      </nav>
+
+      <div class="grid content-start gap-3 text-sm">
+        <p class="text-xs font-bold uppercase tracking-widest text-text">Nuvora notes</p>
+        <p class="max-w-xs leading-6 text-muted">
+          Real catalog data, local cart state, and a storefront built for browsing.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-2 border-t border-border pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>&copy; 2026 Nuvora. Built for better browsing.</p>
+      <p>Angular storefront demo</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,24 @@
+<div class="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4">
+  <div class="flex w-full max-w-md flex-col gap-3">
+    @for (item of toast.toasts(); track item.id) {
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        class="pointer-events-auto flex items-start justify-between gap-4 rounded-2xl border px-4 py-3 text-sm shadow-raised {{
+          toneClass(item)
+        }}"
+      >
+        <p class="leading-6">{{ item.message }}</p>
+        <button
+          type="button"
+          class="rounded-lg p-1 text-white/80 transition-fast hover:bg-white/15 hover:text-white"
+          aria-label="Dismiss notification"
+          (click)="toast.dismiss(item.id)"
+        >
+          <app-icon name="close" [size]="16" />
+        </button>
+      </div>
+    }
+  </div>
+</div>
