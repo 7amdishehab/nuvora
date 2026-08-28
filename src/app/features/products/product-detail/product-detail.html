@@ -234,7 +234,7 @@
         @if (activeTab() === 'reviews') {
           <div class="grid gap-4 md:grid-cols-2">
             @for (review of item.reviews; track review.reviewerEmail) {
-              <article class="rounded-2xl border border-border bg-surface p-5 shadow-card">
+              <article class="stagger-item hover-lift rounded-2xl border border-border bg-surface p-5 shadow-card hover:-translate-y-0.5 hover:shadow-raised">
                 <div class="flex items-start gap-3">
                   <span
                     class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary"

@@ -61,16 +61,19 @@
 }
 
 /* ─── Dark-mode color overrides ─────────────────────────────────────────── */
+/* Near-black/near-white, not pure #000/#fff — softer "gold on black" that still
+   clears WCAG AA by a wide margin (text-on-bg ~17.6:1, muted-on-bg ~9.2:1).
+   Reserve true #000/#fff for small high-emphasis elements (icons, logo, button fill). */
 .dark {
-  --color-bg: #000000;
-  --color-surface: #0d0d0d;
-  --color-border: #2a2210;
-  --color-text: #ffffff;
-  --color-muted: #a8a8a8;
+  --color-bg: #0a0a08;
+  --color-surface: #141310;
+  --color-border: #332a16;
+  --color-text: #f4f2ec;
+  --color-muted: #b6b0a0;
 
-  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.25), 0 1px 2px -1px rgb(0 0 0 / 0.2);
-  --shadow-raised: 0 4px 16px -2px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.25);
-  --shadow-modal: 0 20px 40px -8px rgb(0 0 0 / 0.55), 0 8px 16px -6px rgb(0 0 0 / 0.35);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.32), 0 1px 2px -1px rgb(0 0 0 / 0.26);
+  --shadow-raised: 0 4px 16px -2px rgb(0 0 0 / 0.42), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  --shadow-modal: 0 20px 40px -8px rgb(0 0 0 / 0.6), 0 8px 16px -6px rgb(0 0 0 / 0.4);
 }
 
 /* ─── Root / body ────────────────────────────────────────────────────────── */
@@ -362,24 +365,55 @@ app-navbar :is(header, nav)::before {
   }
 }
 
-.hero-aurora {
-  display: none;
+/* ─── Signature background texture — restrained diagonal hairline grid ─── */
+/*  A quiet on-brand texture, not decoration: sits behind content via an
+    isolated stacking context, never in front of it. Two variants share the
+    same geometry — one keyed to --color-border for normal bg/surface areas,
+    one keyed to --color-gold-pale for inverted black/white editorial bands. */
+@utility bg-texture-grid {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--color-border) 0,
+      var(--color-border) 1px,
+      transparent 1px,
+      transparent 32px
+    );
+    opacity: 0.06;
+  }
 }
 
-.hero-aurora span {
-  display: none;
+.dark .bg-texture-grid::before {
+  opacity: 0.04;
 }
 
-.hero-aurora-primary {
-  display: none;
-}
+@utility bg-texture-grid-gold {
+  position: relative;
+  isolation: isolate;
 
-.hero-aurora-secondary {
-  display: none;
-}
-
-.hero-aurora-accent {
-  display: none;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--color-gold-pale) 0,
+      var(--color-gold-pale) 1px,
+      transparent 1px,
+      transparent 32px
+    );
+    opacity: 0.07;
+  }
 }
 
 /* ─── Interactive lift pattern — apply hover:shadow-raised hover:-translate-y-0.5 in templates ── */
@@ -497,6 +531,28 @@ app-navbar :is(header, nav)::before {
   animation-delay: 420ms;
 }
 
+/* Page-load reveal for hero content — same entrance keyframe as stagger-item,
+   applied to a wrapper's direct children instead of the child itself so it
+   doesn't fight display/inline-flex utilities already on those elements. */
+@utility hero-reveal-group {
+  > * {
+    animation: stagger-enter 0.6s var(--ease-standard) both;
+  }
+
+  > *:nth-child(1) {
+    animation-delay: 0ms;
+  }
+  > *:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  > *:nth-child(3) {
+    animation-delay: 180ms;
+  }
+  > *:nth-child(4) {
+    animation-delay: 270ms;
+  }
+}
+
 /* ─── View Transition animations ────────────────────────────────────────── */
 @keyframes nuvora-fade-out {
   from {
@@ -531,7 +587,8 @@ app-navbar :is(header, nav)::before {
   ::view-transition-new(root),
   .skeleton-shimmer,
   .image-zoom img,
-  .stagger-item {
+  .stagger-item,
+  .hero-reveal-group > * {
     animation: none;
   }
 
