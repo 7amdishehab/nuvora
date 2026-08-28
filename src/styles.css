@@ -48,15 +48,25 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-fast: 150ms;
   --duration-base: 200ms;
+
+  /* ─── Radius scale — sharp corners for luxury editorial feel ───────── */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 6px;
+  --radius-full: 9999px; /* keep circular for avatars/badges/pills only */
 }
 
 /* ─── Dark-mode color overrides ─────────────────────────────────────────── */
 .dark {
   --color-bg: #000000;
-  --color-surface: #0D0D0D;
-  --color-border: #2A2210;
-  --color-text: #FFFFFF;
-  --color-muted: #A8A8A8;
+  --color-surface: #0d0d0d;
+  --color-border: #2a2210;
+  --color-text: #ffffff;
+  --color-muted: #a8a8a8;
 
   --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.25), 0 1px 2px -1px rgb(0 0 0 / 0.2);
   --shadow-raised: 0 4px 16px -2px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.25);
@@ -344,7 +354,8 @@ app-navbar :is(header, nav)::before {
 }
 
 @keyframes float-subtle {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {
