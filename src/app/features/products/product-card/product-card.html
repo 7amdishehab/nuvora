@@ -1,5 +1,5 @@
 <article
-  class="group card-hover-pop relative h-full rounded-2xl bg-border p-0.5 shadow-card transition-smooth hover:bg-[image:var(--gradient-brand)]"
+  class="group card-hover-pop relative h-full rounded-2xl bg-border p-0.5 shadow-card transition-smooth hover:bg-primary"
 >
   <div class="relative flex h-full flex-col overflow-hidden rounded-[0.875rem] bg-surface">
     <a
@@ -45,7 +45,7 @@
         }}</span>
         <span class="text-sm text-muted line-through">{{ product().price | currency }}</span>
         <span
-          class="ml-auto rounded-full bg-[image:var(--gradient-accent)] px-2 py-1 text-[11px] font-bold text-[var(--color-on-accent)] shadow-sm"
+          class="ml-auto rounded-full bg-primary px-2 py-1 text-[11px] font-bold text-[var(--color-on-accent)] shadow-sm"
           >-{{ product().discountPercentage | number: '1.0-0' }}%</span
         >
       </div>
@@ -58,7 +58,7 @@
           (click)="addToCart()"
         >
           <span
-            class="absolute inset-0 bg-[image:var(--gradient-brand)] bg-[length:140%_140%] bg-left transition-all duration-300 ease-standard group-hover/cart:bg-right"
+            class="absolute inset-0 bg-primary transition-colors duration-300 ease-standard group-hover/cart:bg-primary-hover"
             [class.opacity-0]="addedToCart() || product().stock === 0"
             [class.opacity-100]="!addedToCart() && product().stock > 0"
           ></span>

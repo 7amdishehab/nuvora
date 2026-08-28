@@ -18,7 +18,7 @@ export class ToastComponent {
       case 'error':
         return 'border-error/30 bg-error text-white';
       default:
-        return 'border-primary/30 bg-primary text-white';
+        return 'border-primary/30 bg-primary text-black';
     }
   }
 }

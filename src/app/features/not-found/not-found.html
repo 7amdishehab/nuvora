@@ -1,13 +1,11 @@
 <main class="min-h-screen bg-bg px-6 py-16 text-text">
   <section class="mx-auto max-w-3xl text-center">
-    <img
-      src="cart.png"
-      alt=""
-      width="260"
-      height="260"
-      class="mx-auto w-56 max-w-full sm:w-64"
-      loading="lazy"
+    <div
+      class="mx-auto flex h-28 w-28 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary"
+      aria-hidden="true"
     >
+      <app-icon name="package" [size]="48" />
+    </div>
     <p class="mt-6 text-7xl font-bold tracking-tight text-primary">404</p>
     <h1 class="mt-5 text-3xl font-semibold">This page went missing</h1>
     <p class="mx-auto mt-3 max-w-md leading-7 text-muted">
@@ -16,7 +14,7 @@
     </p>
     <a
       routerLink="/"
-      class="mt-8 inline-flex rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-bg"
+      class="mt-8 inline-flex rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-black shadow-sm hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-bg"
       >Back to home</a
     >
   </section>

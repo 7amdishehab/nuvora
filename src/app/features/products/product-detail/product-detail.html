@@ -18,7 +18,7 @@
         <div class="mt-6 flex flex-wrap justify-center gap-3">
           <button
             type="button"
-            class="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white hover:bg-primary-hover"
+            class="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-black hover:bg-primary-hover"
             (click)="retry()"
           >
             Try again</button
@@ -36,11 +36,11 @@
       >
 
       <div
-        class="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:items-start"
+        class="mt-6 grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:items-start"
       >
-        <div>
+        <div class="min-w-0 w-full max-w-full">
           <div
-            class="relative aspect-square overflow-hidden rounded-3xl border border-border bg-surface shadow-card"
+            class="relative aspect-square w-full min-w-0 max-w-full overflow-hidden rounded-3xl border border-border bg-surface shadow-card"
           >
             @if (isImageTransitioning() && previousImage()) {
               <img
@@ -61,11 +61,11 @@
               >Product view</span
             >
           </div>
-          <div class="mt-4 grid grid-cols-5 gap-3 sm:gap-4">
+          <div class="mt-4 grid min-w-0 grid-cols-5 gap-3 sm:gap-4">
             @for (image of [item.thumbnail, ...item.images].slice(0, 5); track image) {
               <button
                 type="button"
-                class="group relative aspect-square overflow-hidden rounded-xl border-2 bg-surface p-1 transition hover:border-primary"
+                class="group relative min-w-0 aspect-square overflow-hidden rounded-xl border-2 bg-surface p-1 transition hover:border-primary"
                 [class.border-primary]="selectedImage() === image"
                 [class.border-border]="selectedImage() !== image"
                 [attr.aria-label]="'View image ' + ($index + 1) + ' of ' + item.title"
@@ -107,7 +107,7 @@
               }}</span
               ><span class="text-base text-muted line-through">{{ item.price | currency }}</span
               ><span
-                class="rounded-full bg-[image:var(--gradient-accent)] px-2 py-1 text-xs font-bold text-[var(--color-on-accent)]"
+                class="rounded-full bg-primary px-2 py-1 text-xs font-bold text-(--color-on-accent)"
               >
                 {{ item.discountPercentage | number: '1.0-0' }}% off</span
               >
@@ -156,7 +156,7 @@
                   (click)="addToCart()"
                 >
                   <span
-                    class="absolute inset-0 bg-[image:var(--gradient-brand)] bg-[length:140%_140%] bg-left transition-all duration-300 ease-standard group-hover/cart:bg-right"
+                    class="absolute inset-0 bg-primary transition-colors duration-300 ease-standard group-hover/cart:bg-primary-hover"
                     [class.opacity-0]="addedToCart() || item.stock === 0"
                     [class.opacity-100]="!addedToCart() && item.stock > 0"
                   ></span>
@@ -190,7 +190,7 @@
       </div>
 
       <div class="mt-16 border-b border-border">
-        <div class="relative flex overflow-x-auto">
+        <div class="relative min-w-0 overflow-x-auto">
           <button
             type="button"
             class="relative z-10 flex-1 border-b-2 border-transparent px-1 py-4 text-sm font-bold whitespace-nowrap transition"

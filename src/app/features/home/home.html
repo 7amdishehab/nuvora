@@ -15,7 +15,7 @@
           Curated for your everyday
         </p>
         <h1 class="mt-5 max-w-xl text-hero">
-          Good things, gathered in <span class="text-gradient-brand">one place.</span>
+          Good things, gathered in <span class="text-primary">one place.</span>
         </h1>
         <p class="mt-6 max-w-lg text-body-lg text-muted">
           Find useful pieces for home, self-care, and life on the move, with a catalog that makes
@@ -23,25 +23,85 @@
         </p>
         <a
           routerLink="/products"
-          class="btn-gradient-brand btn-press mt-8 inline-flex w-fit items-center rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-card transition-smooth hover:shadow-raised"
+          class="btn-press mt-8 inline-flex w-fit items-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-black shadow-card transition-smooth hover:bg-primary-hover hover:shadow-raised"
         >
           Explore the collection <span class="ml-2 text-base" aria-hidden="true">&rarr;</span>
         </a>
       </div>
-      <div class="relative min-h-72 overflow-hidden bg-gradient-brand lg:min-h-[27rem]">
+      <div class="relative min-h-72 overflow-hidden bg-text lg:min-h-108">
         <img
           src="https://images.unsplash.com/photo-1574634534894-89d7576c8259?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8c2hvcHBpbmd8ZW58MHx8MHx8fDA%3D"
           alt="A bright modern shop interior"
           class="h-full w-full object-cover"
           fetchpriority="high"
         />
-        <div class="absolute inset-0 bg-gradient-brand opacity-20" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-text opacity-20" aria-hidden="true"></div>
         <div
           class="absolute bottom-5 left-5 rounded-xl bg-surface/95 px-4 py-3 shadow-card backdrop-blur sm:bottom-7 sm:left-7"
         >
           <p class="text-xs font-bold uppercase tracking-widest text-primary">Nuvora edit</p>
           <p class="mt-1 text-sm font-semibold">Made for the little upgrades</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y-sm section-x bg-bg">
+    <div class="mx-auto max-w-7xl">
+      <div class="max-w-2xl">
+        <p class="text-caption font-semibold uppercase tracking-widest text-primary">Why Nuvora</p>
+        <h2 class="mt-3 text-section-title">Useful finds, chosen with care</h2>
+        <p class="mt-4 text-body text-muted">
+          Nuvora gathers everyday pieces for home, self-care, gifting, and life on the move, with
+          enough curation to make browsing feel calm.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <article class="glass-elevated card-pad rounded-lg">
+          <div class="flex items-center gap-3">
+            <span
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"
+              aria-hidden="true"
+            >
+              <app-icon name="check" [size]="20" />
+            </span>
+            <h3 class="text-card-title">Curated selection</h3>
+          </div>
+          <p class="mt-3 text-body text-muted">
+            A broad lifestyle catalog, edited so good options are easier to find.
+          </p>
+        </article>
+
+        <article class="glass-elevated card-pad rounded-lg">
+          <div class="flex items-center gap-3">
+            <span
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent"
+              aria-hidden="true"
+            >
+              <app-icon name="package" [size]="20" />
+            </span>
+            <h3 class="text-card-title">Fast delivery</h3>
+          </div>
+          <p class="mt-3 text-body text-muted">
+            Orders move quickly from cart to doorstep, so the useful things arrive when you need them.
+          </p>
+        </article>
+
+        <article class="glass-elevated card-pad rounded-lg">
+          <div class="flex items-center gap-3">
+            <span
+              class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary"
+              aria-hidden="true"
+            >
+              <app-icon name="arrow-left" [size]="20" />
+            </span>
+            <h3 class="text-card-title">Easy returns</h3>
+          </div>
+          <p class="mt-3 text-body text-muted">
+            If a piece is not right for your routine, the return path stays simple.
+          </p>
+        </article>
       </div>
     </div>
   </section>
@@ -100,7 +160,7 @@
           <p class="text-sm text-muted">Categories could not be loaded.</p>
           <button
             type="button"
-            class="mt-4 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
+            class="mt-4 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-black hover:bg-primary-hover"
             (click)="categories.reload()"
           >
             Try again
@@ -114,7 +174,122 @@
     </div>
   </section>
 
-  <section class="section-y-sm section-x border-t border-border bg-surface">
+  @if (topRated.hasValue() && topRated.value().products.length > 0) {
+    @let featuredProduct = topRated.value().products[0];
+    <section class="section-y section-x bg-bg">
+      <div class="mx-auto max-w-7xl">
+        <div class="glass-elevated float-subtle overflow-hidden rounded-lg">
+          <div class="grid items-stretch lg:grid-cols-[1.05fr_0.95fr]">
+            <div class="relative min-h-80 overflow-hidden bg-surface sm:min-h-96 lg:min-h-128">
+              <img
+                [src]="featuredProduct.thumbnail"
+                [alt]="featuredProduct.title"
+                class="h-full w-full object-cover"
+              />
+              <div class="absolute inset-0 bg-black/5" aria-hidden="true"></div>
+            </div>
+
+            <div class="card-pad-lg flex flex-col justify-center">
+              <p class="text-caption font-semibold uppercase tracking-widest text-primary">
+                Featured find
+              </p>
+              <h2 class="font-display mt-4 max-w-xl text-page-title line-clamp-2">
+                {{ featuredProduct.title }}
+              </h2>
+
+              <div class="mt-4 flex items-center gap-2">
+                <div class="flex gap-0.5">
+                  @for (_ of [1, 2, 3, 4, 5]; track $index) {
+                    @if ($index < Math.floor(featuredProduct.rating)) {
+                      <span class="text-accent">★</span>
+                    } @else {
+                      <span class="text-border">★</span>
+                    }
+                  }
+                </div>
+                <span class="text-sm font-semibold text-text">
+                  {{ featuredProduct.rating | number: '1.1-1' }}
+                </span>
+                <span class="text-sm text-muted">
+                  ({{ featuredProduct.reviews?.length || 0 }} reviews)
+                </span>
+              </div>
+
+              <p class="mt-6 max-w-md text-body-lg text-muted line-clamp-3">
+                {{ featuredProduct.description }}
+              </p>
+
+              <div class="mt-6 flex items-baseline gap-3">
+                <span class="text-3xl font-bold text-text">
+                  ${{ featuredProduct.price | number: '1.2-2' }}
+                </span>
+                <span class="text-sm text-muted line-through">
+                  ${{
+                    featuredProduct.price / (1 - featuredProduct.discountPercentage / 100)
+                      | number: '1.2-2'
+                  }}
+                </span>
+              </div>
+
+              <a
+                [routerLink]="['/products', featuredProduct.id]"
+                class="btn-press mt-8 inline-flex w-fit items-center rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-black shadow-card transition-smooth hover:bg-primary-hover hover:shadow-raised"
+              >
+                Shop now <span class="ml-2" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+
+  <section class="section-y section-x bg-text text-bg">
+    <div class="mx-auto max-w-7xl">
+      <div class="glass-elevated rounded-lg px-6 py-10 text-center sm:px-10 sm:py-12">
+        <div class="mx-auto max-w-2xl">
+          <p class="text-caption font-semibold uppercase tracking-widest text-bg/70">
+            Nuvora Insider
+          </p>
+          <h2
+            class="mt-3 text-page-title"
+            style="font-family: var(--font-display, Fraunces, Inter, serif)"
+          >
+            Shop a little earlier. Pay a little smarter.
+          </h2>
+          <div
+            class="mx-auto mt-5 h-px w-20"
+            style="background-color: var(--color-gold, #FFD700)"
+            aria-hidden="true"
+          ></div>
+          <p class="mt-5 text-body-lg text-bg/80">
+            Get early access to new arrivals and member-only pricing on selected everyday finds.
+          </p>
+        </div>
+
+        <div class="mt-8 flex justify-center">
+          @if (auth.isAuthenticated()) {
+            <div
+              class="inline-flex items-center rounded-lg border px-5 py-3 text-sm font-semibold text-bg"
+              style="border-color: var(--color-gold, #FFD700)"
+            >
+              You're already in
+            </div>
+          } @else {
+            <a
+              routerLink="/auth/register"
+              class="btn-press inline-flex items-center rounded-lg px-6 py-3 text-sm font-semibold text-black shadow-card transition-smooth hover:shadow-raised"
+              style="background-color: var(--color-gold, #FFD700)"
+            >
+              Join Nuvora Insider <span class="ml-2" aria-hidden="true">&rarr;</span>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y section-x">
     <div class="mx-auto max-w-7xl">
       <div class="flex items-end justify-between gap-4">
         <div>
@@ -157,7 +332,7 @@
           <p class="text-sm text-muted">Featured products could not be loaded.</p>
           <button
             type="button"
-            class="mt-4 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-hover"
+            class="mt-4 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-black hover:bg-primary-hover"
             (click)="topRated.reload()"
           >
             Try again

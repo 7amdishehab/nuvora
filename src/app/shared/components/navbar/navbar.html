@@ -1,5 +1,5 @@
 <header
-  class="sticky top-0 z-40 border-black/5 bg-surface/70 text-text backdrop-blur-xl transition-smooth dark:border-white/10"
+  class="sticky top-0 z-40 text-text transition-smooth glass-surface glass-specular"
   [class.border-b]="scrolled()"
   [class.shadow-card]="scrolled()"
 >
@@ -24,7 +24,7 @@
       class="flex shrink-0 items-center gap-2.5 rounded-lg focus:outline-none focus:ring-0"
       (click)="closeMobileMenu()"
     >
-      <img src="transparentLogo.png" alt="" width="36" height="36" class="h-9 w-auto">
+      <img src="logo-gold-on-light.png" alt="" width="36" height="36" class="h-9 w-auto" />
       <span class="text-[1.05rem] font-semibold tracking-tight">Nuvora</span>
     </a>
 
@@ -63,7 +63,7 @@
         Wishlist
         @if (wishlistCount() > 0) {
           <span
-            class="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-white"
+            class="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-black"
             >{{ wishlistCount() }}</span
           >
         }
@@ -76,7 +76,7 @@
         Cart
         @if (cartCount() > 0) {
           <span
-            class="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-white"
+            class="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-black"
             >{{ cartCount() }}</span
           >
         }
@@ -107,7 +107,7 @@
       } @else {
         <a
           routerLink="/auth/login"
-          class="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-card transition-smooth hover:bg-primary-hover hover:shadow-raised"
+          class="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-black shadow-card transition-smooth hover:bg-primary-hover hover:shadow-raised"
           >Sign in</a
         >
       }
@@ -177,7 +177,7 @@
           Wishlist
           @if (wishlistCount() > 0) {
             <span
-              class="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-white"
+              class="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-black"
               >{{ wishlistCount() }}</span
             >
           }
@@ -191,7 +191,7 @@
           Cart
           @if (cartCount() > 0) {
             <span
-              class="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-white"
+              class="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-bold text-black"
               >{{ cartCount() }}</span
             >
           }
@@ -222,7 +222,7 @@
         } @else {
           <a
             routerLink="/auth/login"
-            class="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-card transition-smooth hover:bg-primary-hover"
+            class="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-black shadow-card transition-smooth hover:bg-primary-hover"
             (click)="closeMobileMenu()"
             >Sign in</a
           >

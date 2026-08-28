@@ -1,17 +1,22 @@
+import { DecimalPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { AuthService } from '../../core/services/auth.service';
 import { ProductService } from '../../core/services/product.service';
+import { Icon } from '../../shared/components/icon/icon';
 import { ProductCard } from '../products/product-card/product-card';
 
 @Component({
   selector: 'app-home',
-  imports: [ProductCard, RouterLink],
+  imports: [ProductCard, RouterLink, Icon, DecimalPipe],
   templateUrl: './home.html',
 })
 export class Home {
   private readonly products = inject(ProductService);
 
+  protected readonly auth = inject(AuthService);
+  protected readonly Math = Math;
   protected readonly topRated = this.products.getProducts({
     limit: 8,
     skip: 0,

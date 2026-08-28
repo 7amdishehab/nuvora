@@ -4,30 +4,39 @@
 @import '@fontsource/inter/latin-600.css';
 @import '@fontsource/inter/latin-700.css';
 @import '@fontsource/inter/latin-800.css';
+@import '@fontsource/fraunces/latin-400.css';
+@import '@fontsource/fraunces/latin-500.css';
+@import '@fontsource/fraunces/latin-600.css';
 
 /* ─── Color tokens ──────────────────────────────────────────────────────── */
 @theme {
-  --color-primary: #4b2afb;
-  --color-primary-hover: #3a1fd1;
-  --color-secondary: #8b2ffc;
-  --color-accent: #fd9a02;
-  --color-accent-from: #fdba01;
-  --color-accent-to: #fd7002;
-  --color-on-accent: #1a0f00;
-  --color-bg: #fafaff;
-  --color-surface: #ffffff;
-  --color-border: #e8e5f5;
-  --color-text: #140f2e;
-  --color-muted: #6b6580;
-  --color-success: #059669;
-  --color-error: #dc2626;
-  --color-warning: #d97706;
-  --gradient-brand: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-  --gradient-accent: linear-gradient(
-    90deg,
-    var(--color-accent-from) 0%,
-    var(--color-accent-to) 100%
-  );
+  --color-*: initial;
+  --font-display: 'Fraunces', 'Inter', serif;
+
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+  --color-gold: #FFD700;
+  --color-gold-deep: #C9A227;
+  --color-gold-pale: #F5E6A8;
+
+  --color-bg: #FFFFFF;
+  --color-surface: #FAFAF9;
+  --color-border: #ECE6D6;
+  --color-text: #000000;
+  --color-muted: #6E6659;
+  --color-success: #2F6B4F;
+  --color-error: #8B1E2F;
+  --color-warning: #A9631E;
+
+  /* Compatibility aliases for existing templates while the refactor continues. */
+  --color-primary: var(--color-gold);
+  --color-primary-hover: var(--color-gold-deep);
+  --color-secondary: var(--color-gold-pale);
+  --color-accent: var(--color-gold);
+  --color-accent-hover: var(--color-gold-deep);
+  --color-accent-from: var(--color-gold);
+  --color-accent-to: var(--color-gold-deep);
+  --color-on-accent: #000000;
 
   /* ─── Elevation ─────────────────────────────────────────────────────── */
   --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.06);
@@ -43,13 +52,11 @@
 
 /* ─── Dark-mode color overrides ─────────────────────────────────────────── */
 .dark {
-  --color-primary: #7c5cff;
-  --color-secondary: #a855f7;
-  --color-bg: #0a0716;
-  --color-surface: #150f28;
-  --color-border: #292140;
-  --color-text: #f5f3ff;
-  --color-muted: #9891ad;
+  --color-bg: #000000;
+  --color-surface: #0D0D0D;
+  --color-border: #2A2210;
+  --color-text: #FFFFFF;
+  --color-muted: #A8A8A8;
 
   --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.25), 0 1px 2px -1px rgb(0 0 0 / 0.2);
   --shadow-raised: 0 4px 16px -2px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.25);
@@ -86,7 +93,7 @@ body {
 
 /* ─── Focus ring ─────────────────────────────────────────────────────────── */
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-gold);
   outline-offset: 2px;
 }
 
@@ -95,15 +102,17 @@ body {
 @utility text-hero {
   font-size: clamp(2.5rem, 5vw, 3.75rem);
   line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 700;
+  letter-spacing: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
 }
 
 /*  page-title    → route h1  */
 @utility text-page-title {
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   line-height: 1.18;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  font-family: var(--font-display);
   font-weight: 600;
 }
 
@@ -111,7 +120,8 @@ body {
 @utility text-section-title {
   font-size: 1.5rem;
   line-height: 1.25;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
+  font-family: var(--font-display);
   font-weight: 600;
 }
 
@@ -119,7 +129,7 @@ body {
 @utility text-card-title {
   font-size: 1.125rem;
   line-height: 1.4;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   font-weight: 600;
 }
 
@@ -176,36 +186,95 @@ body {
   box-shadow: var(--shadow-modal);
 }
 
-/* ─── Brand and accent utilities ────────────────────────────────────────── */
-@utility bg-gradient-brand {
-  background-image: var(--gradient-brand);
+/* ─── Liquid Glass Material System ──────────────────────────────────────── */
+/*  Signature frosted glass texture: translucent surfaces with specular highlights  */
+
+@utility glass-surface {
+  background: color-mix(in srgb, var(--color-surface) 65%, transparent);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid color-mix(in srgb, white 18%, transparent);
 }
 
+.dark .glass-surface {
+  border-color: color-mix(in srgb, white 8%, transparent);
+}
+
+/*  Specular highlight for liquid appearance (::before pseudo-element)  */
+@utility glass-specular {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.03) 36%,
+      transparent 68%
+    );
+    pointer-events: none;
+    border-radius: inherit;
+  }
+}
+
+/*  Glass surface + elevated shadow for floating effect  */
+@utility glass-elevated {
+  @apply glass-surface glass-specular;
+  box-shadow:
+    0 8px 32px rgb(0 0 0 / 0.16),
+    0 1px 2px rgb(0 0 0 / 0.1);
+}
+
+.dark .glass-elevated {
+  box-shadow:
+    0 8px 32px rgb(0 0 0 / 0.42),
+    0 1px 2px rgb(0 0 0 / 0.28);
+}
+
+app-navbar :is(header, nav) {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-surface) 65%, transparent);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid color-mix(in srgb, white 18%, transparent);
+}
+
+.dark app-navbar :is(header, nav) {
+  border-color: color-mix(in srgb, white 8%, transparent);
+}
+
+app-navbar :is(header, nav)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 36%,
+    transparent 68%
+  );
+}
+
+/* ─── Brand and accent utilities ────────────────────────────────────────── */
 @utility bg-accent {
-  background-color: var(--color-accent);
+  background-color: var(--color-gold);
 }
 
 @utility text-accent {
-  color: var(--color-accent);
+  color: var(--color-gold);
 }
 
-@utility text-gradient-brand {
-  background-image: var(--gradient-brand);
-  background-clip: text;
-  color: transparent;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-@utility btn-gradient-brand {
-  background-image: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-  background-size: 140% 140%;
-  background-position: 0% 50%;
-
-  &:hover {
-    background-position: 100% 50%;
-    filter: brightness(1.06);
-  }
+/* Deep gold keeps small accent labels readable on light surfaces. */
+:root:not(.dark) .text-primary {
+  color: var(--color-gold-deep);
 }
 
 /* ─── Motion utilities ───────────────────────────────────────────────────── */
@@ -274,9 +343,29 @@ body {
   }
 }
 
+@keyframes float-subtle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 .product-grid-item {
   display: block;
+  min-width: 0;
   animation: nuvora-product-enter 420ms var(--ease-standard) both;
+}
+
+.float-subtle {
+  animation: float-subtle 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-subtle {
+    animation: none;
+  }
 }
 
 .product-grid-item:nth-child(1) {
@@ -305,63 +394,24 @@ body {
   animation-delay: 320ms;
 }
 
-@keyframes nuvora-aurora-drift {
-  from {
-    transform: translate3d(-2rem, 1rem, 0) scale(0.98);
-  }
-  to {
-    transform: translate3d(2.5rem, -1.5rem, 0) scale(1.06);
-  }
-}
-
 .hero-aurora {
-  pointer-events: none;
-  position: absolute;
-  inset: -8rem 0 auto;
-  z-index: 0;
-  height: 42rem;
-  overflow: hidden;
+  display: none;
 }
 
 .hero-aurora span {
-  position: absolute;
-  display: block;
-  border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.3;
-  will-change: transform;
+  display: none;
 }
 
 .hero-aurora-primary {
-  left: max(-12rem, -8vw);
-  top: 2rem;
-  height: 38rem;
-  width: 38rem;
-  background: radial-gradient(circle, var(--color-primary) 0%, transparent 68%);
-  animation: nuvora-aurora-drift 10s ease-in-out infinite alternate;
+  display: none;
 }
 
 .hero-aurora-secondary {
-  right: max(-10rem, -6vw);
-  top: 6rem;
-  height: 34rem;
-  width: 34rem;
-  background: radial-gradient(circle, var(--color-secondary) 0%, transparent 70%);
+  display: none;
 }
 
 .hero-aurora-accent {
-  left: 42%;
-  top: 14rem;
-  height: 30rem;
-  width: 30rem;
-  background: radial-gradient(circle, var(--color-accent-from) 0%, transparent 72%);
-  opacity: 0.25;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-aurora-primary {
-    animation: none;
-  }
+  display: none;
 }
 
 /* ─── Interactive lift pattern — apply hover:shadow-raised hover:-translate-y-0.5 in templates ── */

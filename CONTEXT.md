@@ -49,50 +49,55 @@ Remove Angular SSR from this project:
 | HTTP client transport | Angular 22 uses Fetch by default — no extra config needed |
 | API | `https://dummyjson.com` — see `API-REFERENCE.md`. Never invent an endpoint or field that isn't in that file |
 
-## Design system — v2, built from the real Nuvora logo (public/logo.png, public/transparentLogo.png)
+## Design system — v4, Black / White / Gold (luxury direction, replaces the earlier blue/purple v2)
 
-Colors below were sampled directly from the actual logo pixels, not guessed. This replaces the earlier generic "Indigo/Slate" placeholder palette — that was a deliberate safe placeholder before a real brand existed. It doesn't anymore.
+**Explicit decision: no blue, no purple anywhere.** Palette is black, white, and gold — user-specified: `#FFFFFF`, `#FFD700`, `#000000`. One gold value was given twice, so a hover/pressed shade and a pale tint were derived from it (standard practice: a single brand color needs at least one darker variant for interaction states).
 
 ```css
 @theme {
-  /* Brand gradient — the logo's N-mark: electric indigo → vivid purple */
-  --color-primary: #4B2AFB;
-  --color-primary-hover: #3A1FD1;
-  --color-secondary: #8B2FFC;
-  --gradient-brand: linear-gradient(135deg, #4B2AFB 0%, #8B2FFC 100%);
+  /* Gold — the only accent color. Used for CTAs, borders, highlights, icons — not large fills. */
+  --color-gold: #FFD700;
+  --color-gold-deep: #C9A227;   /* hover/pressed state, derived */
+  --color-gold-pale: #F5E6A8;   /* subtle tint for glass highlights/backgrounds, derived */
 
-  /* Accent gradient — the logo's swoosh: gold → orange */
-  --color-accent: #FD9A02;
-  --color-accent-from: #FDBA01;
-  --color-accent-to: #FD7002;
-  --gradient-accent: linear-gradient(90deg, #FDBA01 0%, #FD7002 100%);
+  /* Light mode */
+  --color-bg: #FFFFFF;
+  --color-surface: #FAFAF9;     /* barely-off-white, for card separation from pure-white bg */
+  --color-border: #ECE6D6;      /* warm hairline, harmonizes with gold instead of neutral gray */
+  --color-text: #000000;
+  --color-muted: #6E6659;
 
-  /* Neutrals — slightly violet-tinted instead of flat slate, for cohesion with the brand hue */
-  --color-bg: #FAFAFF;
-  --color-surface: #FFFFFF;
-  --color-border: #E8E5F5;
-  --color-text: #140F2E;
-  --color-muted: #6B6580;
-
-  /* Semantic — keep universal, don't brand-tint these */
-  --color-success: #059669;
-  --color-error: #DC2626;
-  --color-warning: #D97706;
+  /* Semantic — deliberately NOT gold-adjacent (a "warning" state must not look like the brand accent) */
+  --color-success: #2F6B4F;     /* deep emerald, not neon green */
+  --color-error: #8B1E2F;       /* wine/burgundy, not stock red */
+  --color-warning: #A9631E;     /* burnt amber, kept clearly distinct from --color-gold */
 }
 .dark {
-  --color-primary: #7C5CFF;
-  --color-secondary: #A855F7;
-  --color-bg: #0A0716;
-  --color-surface: #150F28;
-  --color-border: #292140;
-  --color-text: #F5F3FF;
-  --color-muted: #9891AD;
+  --color-bg: #000000;
+  --color-surface: #0D0D0D;
+  --color-border: #2A2210;      /* low-opacity gold-black blend, not flat gray */
+  --color-text: #FFFFFF;
+  --color-muted: #A8A8A8;
+  /* gold tokens stay identical in dark mode — gold on black is the classic pairing, no shift needed */
 }
 ```
 
-Brand assets: `public/logo.png` (light background), `public/transparentLogo.png` (transparent, use this one in the navbar/footer), `public/cart.png` (branded illustration — use for empty states: empty cart, empty wishlist, empty orders, 404).
+No `--gradient-brand` anymore. Luxury reads as restraint, not gradients — flat gold + generous black/white space + thin gold hairline rules/dividers, per the frontend-design skill's point that gradients are an overused AI default. Where a "gold foil shimmer" effect is wanted (e.g. on hover), animate a gold-to-pale-gold-to-gold sweep across text/borders — that's a real luxury/foil technique, not a generic tech gradient.
 
-Style direction: this is now a **bold, gradient-driven, distinctive** identity — not a generic SaaS template. Favor: gradient text/borders/buttons using `--gradient-brand`, warm `--gradient-accent` for deals/CTAs, glassmorphism on the navbar, generous whitespace with confident oversized typography, subtle motion everywhere (nothing static/flat). `rounded-xl`/`rounded-2xl`, Inter font (already self-hosted via @fontsource).
+Brand assets: `public/logo.png` / `public/transparentLogo.png` are the OLD blue/purple logo — don't use them anymore. Use the two recolored variants instead: `public/transparentLogo-gold-on-light.png` (light backgrounds) and `public/transparentLogo-gold-on-dark.png` (dark/black backgrounds — the first variant's darkest corner nearly disappears on true black, this one uses a bronze base instead of near-black so the mark stays fully visible). These are a quick programmatic recolor (diagonal black→gold gradient fill of the same shape) — good enough to ship this week; commission a proper redesign from the original designer/an AI image tool later for sharper lighting/shading on the ribbon folds. `public/cart.png`'s illustration uses purple/pink/orange tones that will now clash — either recolor it too (same treatment) or replace empty-state images with a simple gold line-icon instead for this round.
+
+Style direction: **restrained luxury**, not maximalist tech. Generous whitespace, black text on white (or white on black), gold used sparingly and deliberately (a thin border, a CTA fill, an icon, a hover state) — never as a large background fill (bright gold as a big surface reads cheap/casino, not premium). `rounded-lg` at most (luxury reads sharper-edged than the previous `rounded-2xl` softness) — or even fully square corners on cards for an editorial, boutique feel; pick one and stay consistent.
+
+### Typography — serif + sans pairing (updated for the luxury direction)
+
+Space Grotesk (geometric sans) suited the old tech-gradient identity, not this one. Switch the display font to an elegant serif — verified available on npm:
+
+- Display font: **Fraunces** (`@fontsource/fraunces`) — warm, contemporary serif, reads editorial/premium without being as classically formal as Playfair Display (keeps Nuvora visually distinct from the 3otor.shop reference, which uses Playfair). Weights 400/500/600, italic for accent phrases if wanted.
+- `--font-display: "Fraunces", "Inter", serif;` on hero headline, page titles, section headings. Inter stays for body/UI/buttons/labels — the sans/serif contrast itself is the hierarchy signal, don't apply the serif everywhere.
+
+### Direction v3 — Liquid Glass / premium editorial (see REFACTOR-LIQUID-GLASS-PROMPTS.md)
+
+Nuvora is moving toward a more premium, editorial feel: Apple-style "liquid glass" material (translucent frosted surfaces, specular highlight edges, layered depth) as the signature texture, plus storytelling/brand-values content sections and an adapted "insider perks" CTA — not a literal luxury-boutique copy-paste, since Nuvora sells everyday "good things," not high-luxury goods. The glass material is color-agnostic (built from `--color-surface`/black-white mixes) so it carries over unchanged onto the new gold/black/white palette — only the token values changed, not the glass technique itself.
 
 ## Folder structure
 
