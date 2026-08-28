@@ -14,28 +14,28 @@
   --font-display: 'Fraunces', 'Inter', serif;
 
   --color-black: #000000;
-  --color-white: #FFFFFF;
-  --color-gold: #FFD700;
-  --color-gold-deep: #C9A227;
-  --color-gold-pale: #F5E6A8;
+  --color-white: #ffffff;
+  --color-gold: #c9a227; /* refined deep gold, now primary */
+  --color-gold-bright: #ffd700; /* bright yellow-gold, accent moments only */
+  --color-gold-pale: #f5e6a8;
 
-  --color-bg: #FFFFFF;
-  --color-surface: #FAFAF9;
-  --color-border: #ECE6D6;
+  --color-bg: #ffffff;
+  --color-surface: #fafaf9;
+  --color-border: #ece6d6;
   --color-text: #000000;
-  --color-muted: #6E6659;
-  --color-success: #2F6B4F;
-  --color-error: #8B1E2F;
-  --color-warning: #A9631E;
+  --color-muted: #6e6659;
+  --color-success: #2f6b4f;
+  --color-error: #8b1e2f;
+  --color-warning: #a9631e;
 
   /* Compatibility aliases for existing templates while the refactor continues. */
-  --color-primary: var(--color-gold);
-  --color-primary-hover: var(--color-gold-deep);
+  --color-primary: var(--color-gold); /* now deep gold */
+  --color-primary-hover: var(--color-gold); /* deep gold on hover (no separate state needed) */
   --color-secondary: var(--color-gold-pale);
-  --color-accent: var(--color-gold);
-  --color-accent-hover: var(--color-gold-deep);
-  --color-accent-from: var(--color-gold);
-  --color-accent-to: var(--color-gold-deep);
+  --color-accent: var(--color-gold); /* now deep gold */
+  --color-accent-hover: var(--color-gold); /* deep gold on hover */
+  --color-accent-from: var(--color-gold); /* now deep gold */
+  --color-accent-to: var(--color-gold-pale); /* pale gold for subtle gradient/depth */
   --color-on-accent: #000000;
 
   /* ─── Elevation ─────────────────────────────────────────────────────── */
@@ -93,7 +93,7 @@ body {
 
 /* ─── Focus ring ─────────────────────────────────────────────────────────── */
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-gold); /* deep gold focus ring */
   outline-offset: 2px;
 }
 
