@@ -9,6 +9,7 @@ A portfolio e-commerce app built with **Angular 22** (latest stable, released Ju
 ## Prerequisites — check before running `ng new`
 
 Angular 22 requires:
+
 - **Node.js**: `^22.22.3` or `^24.15.0` or `>=26.0.0` (Node 22.22.2 and below will fail — check with `node -v`, upgrade if needed)
 - **TypeScript**: `6.0.x` (installed automatically by `ng new`, don't downgrade it)
 - **npm**: `>=8.0.0`
@@ -21,6 +22,7 @@ Angular 22's `ng new` now enables Server-Side Rendering by default unless you op
 - This is a portfolio demo, not an SEO-critical public site — CSR (client-side rendering) is simpler, faster to ship this week, and removes an entire class of bugs an AI assistant is likely to introduce while wiring up localStorage-based state.
 
 To remove it from an already-generated project, ask your AI tool to:
+
 ```
 Remove Angular SSR from this project:
 1. Uninstall @angular/ssr, @angular/platform-server, express, @types/express
@@ -33,51 +35,51 @@ Remove Angular SSR from this project:
 
 ## Tech stack & non-negotiable conventions
 
-| Area | Decision |
-|---|---|
-| Framework | Angular 22.1.x — Standalone Components only, no NgModules |
-| Change detection | Zoneless (`provideZonelessChangeDetection`), OnPush is the framework default in v22 — don't set `changeDetection` manually |
-| State | Signals only (`signal`, `computed`, `effect`, `linkedSignal`). No NgRx, no manual `BehaviorSubject` for component/service state |
-| Data fetching (GET) | `httpResource()` from `@angular/common/http` — stable in v22. Use it for products, categories, product detail |
-| Data fetching (POST/PUT/DELETE) | Plain `HttpClient` + RxJS (`tap`, `catchError`), since these are mutations, not resources |
-| Forms | Reactive Forms (`FormGroup`/`FormControl`, `ReactiveFormsModule`) — industry standard, keep it, don't switch to the new Signal Forms API (too new/unstable in tooling to risk it this week) |
-| Inputs/Outputs | Signal-based: `input()`, `input.required()`, `output()` — not the legacy `@Input()`/`@Output()` decorators |
-| Guards/Interceptors | Functional only: `CanActivateFn`, `HttpInterceptorFn` |
-| Routing | Lazy-loaded per route via `loadComponent` |
-| Template syntax | New control flow: `@if`, `@for`, `@switch` — never `*ngIf`/`*ngFor` |
-| Styling | Tailwind CSS v4.3.x, config via `@theme` in `styles.css`, no large custom CSS files |
-| HTTP client transport | Angular 22 uses Fetch by default — no extra config needed |
-| API | `https://dummyjson.com` — see `API-REFERENCE.md`. Never invent an endpoint or field that isn't in that file |
+| Area                            | Decision                                                                                                                                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework                       | Angular 22.1.x — Standalone Components only, no NgModules                                                                                                                                   |
+| Change detection                | Zoneless (`provideZonelessChangeDetection`), OnPush is the framework default in v22 — don't set `changeDetection` manually                                                                  |
+| State                           | Signals only (`signal`, `computed`, `effect`, `linkedSignal`). No NgRx, no manual `BehaviorSubject` for component/service state                                                             |
+| Data fetching (GET)             | `httpResource()` from `@angular/common/http` — stable in v22. Use it for products, categories, product detail                                                                               |
+| Data fetching (POST/PUT/DELETE) | Plain `HttpClient` + RxJS (`tap`, `catchError`), since these are mutations, not resources                                                                                                   |
+| Forms                           | Reactive Forms (`FormGroup`/`FormControl`, `ReactiveFormsModule`) — industry standard, keep it, don't switch to the new Signal Forms API (too new/unstable in tooling to risk it this week) |
+| Inputs/Outputs                  | Signal-based: `input()`, `input.required()`, `output()` — not the legacy `@Input()`/`@Output()` decorators                                                                                  |
+| Guards/Interceptors             | Functional only: `CanActivateFn`, `HttpInterceptorFn`                                                                                                                                       |
+| Routing                         | Lazy-loaded per route via `loadComponent`                                                                                                                                                   |
+| Template syntax                 | New control flow: `@if`, `@for`, `@switch` — never `*ngIf`/`*ngFor`                                                                                                                         |
+| Styling                         | Tailwind CSS v4.3.x, config via `@theme` in `styles.css`, no large custom CSS files                                                                                                         |
+| HTTP client transport           | Angular 22 uses Fetch by default — no extra config needed                                                                                                                                   |
+| API                             | `https://dummyjson.com` — see `API-REFERENCE.md`. Never invent an endpoint or field that isn't in that file                                                                                 |
 
 ## Design system — v4, Black / White / Gold (luxury direction, replaces the earlier blue/purple v2)
 
-**Explicit decision: no blue, no purple anywhere.** Palette is black, white, and gold — user-specified: `#FFFFFF`, `#FFD700`, `#000000`. One gold value was given twice, so a hover/pressed shade and a pale tint were derived from it (standard practice: a single brand color needs at least one darker variant for interaction states).
+**Explicit decision: no blue, no purple anywhere.** Palette is black, white, and refined deep gold — primary brand color is `#C9A227` (refined luxury), with bright gold `#FFD700` reserved for sparingly-used accent moments (foil effects, hover glows). Black and white form the foundation.
 
 ```css
 @theme {
-  /* Gold — the only accent color. Used for CTAs, borders, highlights, icons — not large fills. */
-  --color-gold: #FFD700;
-  --color-gold-deep: #C9A227;   /* hover/pressed state, derived */
-  --color-gold-pale: #F5E6A8;   /* subtle tint for glass highlights/backgrounds, derived */
+  /* Gold — the only accent color. Refined deep gold is primary for CTAs, borders, highlights. Bright gold used sparingly only. */
+  --color-gold: #c9a227; /* refined deep gold, primary accent */
+  --color-gold-bright: #ffd700; /* bright yellow-gold, accent moments only (hover glow, foil sweep, icons) */
+  --color-gold-pale: #f5e6a8; /* subtle tint forؤ glass highlights/backgrounds */
 
   /* Light mode */
-  --color-bg: #FFFFFF;
-  --color-surface: #FAFAF9;     /* barely-off-white, for card separation from pure-white bg */
-  --color-border: #ECE6D6;      /* warm hairline, harmonizes with gold instead of neutral gray */
+  --color-bg: #ffffff;
+  --color-surface: #fafaf9; /* barely-off-white, for card separation from pure-white bg */
+  --color-border: #ece6d6; /* warm hairline, harmonizes with gold instead of neutral gray */
   --color-text: #000000;
-  --color-muted: #6E6659;
+  --color-muted: #6e6659;
 
   /* Semantic — deliberately NOT gold-adjacent (a "warning" state must not look like the brand accent) */
-  --color-success: #2F6B4F;     /* deep emerald, not neon green */
-  --color-error: #8B1E2F;       /* wine/burgundy, not stock red */
-  --color-warning: #A9631E;     /* burnt amber, kept clearly distinct from --color-gold */
+  --color-success: #2f6b4f; /* deep emerald, not neon green */
+  --color-error: #8b1e2f; /* wine/burgundy, not stock red */
+  --color-warning: #a9631e; /* burnt amber, kept clearly distinct from --color-gold */
 }
 .dark {
   --color-bg: #000000;
-  --color-surface: #0D0D0D;
-  --color-border: #2A2210;      /* low-opacity gold-black blend, not flat gray */
-  --color-text: #FFFFFF;
-  --color-muted: #A8A8A8;
+  --color-surface: #0d0d0d;
+  --color-border: #2a2210; /* low-opacity gold-black blend, not flat gray */
+  --color-text: #ffffff;
+  --color-muted: #a8a8a8;
   /* gold tokens stay identical in dark mode — gold on black is the classic pairing, no shift needed */
 }
 ```

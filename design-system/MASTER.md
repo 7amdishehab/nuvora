@@ -14,30 +14,30 @@ Use the exact tokens from `CONTEXT.md` Design system v4. Do not introduce blue, 
 
 ```css
 @theme {
-  /* Gold - the only accent color. Used for CTAs, borders, highlights, icons - not large fills. */
-  --color-gold: #FFD700;
-  --color-gold-deep: #C9A227;
-  --color-gold-pale: #F5E6A8;
+  /* Gold - the only accent color. Refined deep gold is primary for CTAs, borders, highlights. Bright gold used sparingly only. */
+  --color-gold: #c9a227; /* refined deep gold, primary accent */
+  --color-gold-bright: #ffd700; /* bright yellow-gold, accent moments only (hover glow, foil sweep, icons) */
+  --color-gold-pale: #f5e6a8; /* subtle tint for glass highlights/backgrounds */
 
   /* Light mode */
-  --color-bg: #FFFFFF;
-  --color-surface: #FAFAF9;
-  --color-border: #ECE6D6;
+  --color-bg: #ffffff;
+  --color-surface: #fafaf9;
+  --color-border: #ece6d6;
   --color-text: #000000;
-  --color-muted: #6E6659;
+  --color-muted: #6e6659;
 
   /* Semantic */
-  --color-success: #2F6B4F;
-  --color-error: #8B1E2F;
-  --color-warning: #A9631E;
+  --color-success: #2f6b4f;
+  --color-error: #8b1e2f;
+  --color-warning: #a9631e;
 }
 
 .dark {
   --color-bg: #000000;
-  --color-surface: #0D0D0D;
-  --color-border: #2A2210;
-  --color-text: #FFFFFF;
-  --color-muted: #A8A8A8;
+  --color-surface: #0d0d0d;
+  --color-border: #2a2210;
+  --color-text: #ffffff;
+  --color-muted: #a8a8a8;
 }
 ```
 
@@ -67,7 +67,7 @@ Use on top navigation, floating filters, newsletter/perks panels, product quick 
   background: color-mix(in oklab, var(--color-surface) 72%, transparent);
   border: 1px solid color-mix(in oklab, var(--color-border) 82%, transparent);
   box-shadow:
-    inset 0 1px 0 color-mix(in oklab, #FFFFFF 72%, transparent),
+    inset 0 1px 0 color-mix(in oklab, #ffffff 72%, transparent),
     0 18px 48px color-mix(in oklab, #000000 10%, transparent);
   backdrop-filter: blur(18px) saturate(120%);
 }
@@ -82,7 +82,7 @@ Use in dark mode and over black editorial bands.
   background: color-mix(in oklab, var(--color-surface) 68%, transparent);
   border: 1px solid color-mix(in oklab, var(--color-border) 88%, transparent);
   box-shadow:
-    inset 0 1px 0 color-mix(in oklab, #FFFFFF 12%, transparent),
+    inset 0 1px 0 color-mix(in oklab, #ffffff 12%, transparent),
     0 20px 56px color-mix(in oklab, #000000 42%, transparent);
   backdrop-filter: blur(20px) saturate(115%);
 }
@@ -99,12 +99,12 @@ Use a narrow pseudo-element highlight on important glass panels.
 }
 
 .glass-edge::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   border-top: 1px solid color-mix(in oklab, var(--color-gold-pale) 62%, transparent);
-  box-shadow: inset 0 1px 0 color-mix(in oklab, #FFFFFF 30%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, #ffffff 30%, transparent);
 }
 ```
 

@@ -89,12 +89,12 @@
 
       @if (auth.isAuthenticated()) {
         <div class="flex items-center gap-2.5 pl-2">
-          <img
+          <!-- <img
             [src]="auth.user()?.image"
             [alt]="displayName()"
             loading="lazy"
             class="h-9 w-9 rounded-full border-2 border-border object-cover"
-          />
+          /> -->
           <span class="max-w-32 truncate text-sm font-medium">{{ displayName() }}</span>
           <button
             type="button"
