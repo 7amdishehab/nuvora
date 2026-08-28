@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { Product } from '../../../core/models/product.model';
 import { CartService } from '../../../core/services/cart.service';
 import { WishlistService } from '../../../core/services/wishlist.service';
+import { getDiscountedPrice } from '../../../core/utils/pricing.utils';
 import { Icon } from '../../../shared/components/icon/icon';
 import { StarRating } from '../../../shared/components/star-rating/star-rating';
 
@@ -20,10 +21,7 @@ export class ProductCard {
   private readonly cart = inject(CartService);
   private readonly wishlist = inject(WishlistService);
 
-  protected readonly discountedPrice = computed(() => {
-    const product = this.product();
-    return product.price * (1 - product.discountPercentage / 100);
-  });
+  protected readonly discountedPrice = computed(() => getDiscountedPrice(this.product()));
   protected readonly isWishlisted = computed(() => this.wishlist.isWishlisted(this.product().id));
   protected readonly addedToCart = signal(false);
 

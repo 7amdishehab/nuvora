@@ -3,7 +3,7 @@
     class="mx-auto grid min-h-[calc(100vh-10rem)] w-full max-w-6xl overflow-hidden rounded-3xl border border-border bg-surface shadow-raised lg:grid-cols-[1.05fr_0.95fr]"
   >
     <div
-      class="relative isolate flex min-h-80 items-center justify-center overflow-hidden bg-text p-8 text-center text-white sm:p-12"
+      class="relative isolate flex min-h-80 items-center justify-center overflow-hidden bg-text p-8 text-center text-bg sm:p-12"
     >
       <div class="hero-aurora" aria-hidden="true">
         <span class="hero-aurora-primary"></span>
@@ -12,13 +12,13 @@
       </div>
       <div class="relative z-10 flex max-w-sm flex-col items-center">
         <a routerLink="/" aria-label="Nuvora home">
-          <img src="logo-gold-on-light.png" alt="" width="104" height="104" class="h-24 w-auto" />
+          <img [src]="logoSrc()" alt="" width="104" height="104" class="h-24 w-auto" />
         </a>
-        <p class="mt-8 text-sm font-bold uppercase tracking-[0.28em] text-white/75">Nuvora</p>
+        <p class="mt-8 text-sm font-bold uppercase tracking-[0.28em] text-bg/75">Nuvora</p>
         <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
           Curated shopping, made personal.
         </h2>
-        <p class="mt-4 text-sm leading-6 text-white/75">
+        <p class="mt-4 text-sm leading-6 text-bg/75">
           Sign in to keep favorites, cart picks, and demo orders moving with you.
         </p>
       </div>

@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/services/auth.service';
 import { ProductService } from '../../core/services/product.service';
+import { getDiscountedPrice } from '../../core/utils/pricing.utils';
 import { Icon } from '../../shared/components/icon/icon';
 import { ProductCard } from '../products/product-card/product-card';
 
@@ -17,6 +18,7 @@ export class Home {
 
   protected readonly auth = inject(AuthService);
   protected readonly Math = Math;
+  protected readonly getDiscountedPrice = getDiscountedPrice;
   protected readonly topRated = this.products.getProducts({
     limit: 8,
     skip: 0,

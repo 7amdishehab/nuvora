@@ -21,10 +21,10 @@
     <!-- Logo -->
     <a
       routerLink="/"
-      class="flex shrink-0 items-center gap-2.5 rounded-lg focus:outline-none focus:ring-0"
+      class="flex shrink-0 items-center gap-2.5 rounded-lg"
       (click)="closeMobileMenu()"
     >
-      <img src="logo-gold-on-light.png" alt="" width="36" height="36" class="h-9 w-auto" />
+      <img [src]="logoSrc()" alt="" width="36" height="36" class="h-9 w-auto" />
       <span class="text-[1.05rem] font-semibold tracking-tight">Nuvora</span>
     </a>
 

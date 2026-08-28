@@ -11,6 +11,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { CartService } from '../../../core/services/cart.service';
 import { LoadingService } from '../../../core/services/loading.service';
+import { ThemeService } from '../../../core/services/theme.service';
 import { WishlistService } from '../../../core/services/wishlist.service';
 import { Icon } from '../icon/icon';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
@@ -28,6 +29,7 @@ export class Navbar {
   protected readonly cart      = inject(CartService);
   protected readonly wishlist  = inject(WishlistService);
   protected readonly loading   = inject(LoadingService);
+  protected readonly theme     = inject(ThemeService);
 
   protected readonly mobileMenuOpen = signal(false);
   protected readonly scrolled       = signal(false);
@@ -38,6 +40,9 @@ export class Navbar {
     const user = this.auth.user();
     return user ? `${user.firstName} ${user.lastName}` : '';
   });
+  protected readonly logoSrc = computed(() =>
+    this.theme.theme() === 'dark' ? 'logo-gold-on-dark.png' : 'logo-gold-on-light.png'
+  );
 
   @HostListener('window:scroll')
   onScroll(): void {
