@@ -16,6 +16,7 @@ export type IconName =
   | 'eye'
   | 'eye-off'
   | 'lock'
+  | 'mail'
   | 'menu'
   | 'moon'
   | 'package'

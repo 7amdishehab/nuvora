@@ -181,13 +181,15 @@
       <div class="mx-auto max-w-7xl">
         <div class="glass-elevated float-subtle overflow-hidden rounded-lg">
           <div class="grid items-stretch lg:grid-cols-[1.05fr_0.95fr]">
-            <div class="image-zoom relative min-h-80 overflow-hidden bg-surface sm:min-h-96 lg:min-h-128">
+            <div
+              class="image-zoom relative min-h-80 overflow-hidden bg-surface sm:min-h-96 lg:min-h-128"
+            >
               <img
                 [src]="featuredProduct.thumbnail"
                 [alt]="featuredProduct.title"
                 class="h-full w-full object-cover"
+                loading="lazy"
               />
-              <div class="absolute inset-0 bg-black/5" aria-hidden="true"></div>
             </div>
 
             <div class="card-pad-lg flex flex-col justify-center">

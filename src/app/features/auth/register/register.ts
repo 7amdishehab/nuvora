@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -10,7 +10,6 @@ import {
 import { Router, RouterLink } from '@angular/router';
 
 import { environment } from '../../../../environments/environment';
-import { ThemeService } from '../../../core/services/theme.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { Icon } from '../../../shared/components/icon/icon';
 
@@ -58,14 +57,6 @@ export class Register {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
-  protected readonly theme = inject(ThemeService);
-
-  // This panel's background is the inverse of the app theme (bg-text), so the
-  // logo variant needed is the inverse of what the navbar uses.
-  protected readonly logoSrc = computed(() =>
-    this.theme.theme() === 'dark' ? 'logo-gold-on-light.png' : 'logo-gold-on-dark.png'
-  );
-
   protected readonly submitted = signal(false);
   protected readonly submitting = signal(false);
   protected readonly shakeForm = signal(false);

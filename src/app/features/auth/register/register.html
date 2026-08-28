@@ -1,8 +1,8 @@
 <main class="bg-bg px-4 py-10 text-text sm:px-6 lg:py-14">
   <section
-    class="mx-auto grid w-full max-w-6xl overflow-hidden rounded-3xl border border-border bg-surface shadow-raised lg:grid-cols-[0.98fr_1.02fr]"
+    class="mx-auto flex min-h-[calc(100vh-10rem)] w-full max-w-xl items-center justify-center"
   >
-    <div class="flex items-center justify-center p-7 sm:p-10 lg:p-12">
+    <div class="w-full rounded-2xl border border-border bg-surface p-7 shadow-raised sm:p-10">
       <div class="w-full max-w-md">
         <div class="text-center lg:text-left">
           <p class="text-caption font-bold uppercase tracking-widest text-primary">Join Nuvora</p>
@@ -19,28 +19,40 @@
           novalidate
         >
           <div>
-            <label for="register-name" class="block text-sm font-semibold">Name</label
-            ><input
-              id="register-name"
-              formControlName="name"
-              autocomplete="name"
-              class="mt-2 h-12 w-full rounded-xl border border-border bg-bg px-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-              [class.border-error]="showError('name')"
-            />
+            <label for="register-name" class="block text-sm font-semibold">Name</label>
+            <div class="relative mt-2">
+              <app-icon
+                name="user"
+                [size]="17"
+                class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"
+              /><input
+                id="register-name"
+                formControlName="name"
+                autocomplete="name"
+                class="h-12 w-full rounded-xl border border-border bg-bg pl-10 pr-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                [class.border-error]="showError('name')"
+              />
+            </div>
           </div>
           @if (showError('name')) {
             <p id="register-name-error" class="-mt-2 text-xs text-error">Name is required.</p>
           }
           <div>
-            <label for="register-email" class="block text-sm font-semibold">Email</label
-            ><input
-              id="register-email"
-              type="email"
-              formControlName="email"
-              autocomplete="email"
-              class="mt-2 h-12 w-full rounded-xl border border-border bg-bg px-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-              [class.border-error]="showError('email')"
-            />
+            <label for="register-email" class="block text-sm font-semibold">Email</label>
+            <div class="relative mt-2">
+              <app-icon
+                name="mail"
+                [size]="17"
+                class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"
+              /><input
+                id="register-email"
+                type="email"
+                formControlName="email"
+                autocomplete="email"
+                class="h-12 w-full rounded-xl border border-border bg-bg pl-10 pr-3 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                [class.border-error]="showError('email')"
+              />
+            </div>
           </div>
           @if (showError('email')) {
             <p id="register-email-error" class="-mt-2 text-xs text-error">
@@ -151,28 +163,6 @@
           <a routerLink="/auth/login" class="font-semibold text-primary hover:text-primary-hover"
             >Sign in</a
           >
-        </p>
-      </div>
-    </div>
-
-    <div
-      class="relative isolate flex min-h-80 items-center justify-center overflow-hidden bg-text p-8 text-center text-bg sm:p-12 lg:order-last"
-    >
-      <div class="hero-aurora" aria-hidden="true">
-        <span class="hero-aurora-primary"></span>
-        <span class="hero-aurora-secondary"></span>
-        <span class="hero-aurora-accent"></span>
-      </div>
-      <div class="relative z-10 flex max-w-sm flex-col items-center">
-        <a routerLink="/" aria-label="Nuvora home">
-          <img [src]="logoSrc()" alt="" width="104" height="104" class="h-24 w-auto" />
-        </a>
-        <p class="mt-8 text-sm font-bold uppercase tracking-[0.28em] text-bg/75">Nuvora</p>
-        <h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
-          A sharper way to save what you love.
-        </h2>
-        <p class="mt-4 text-sm leading-6 text-bg/75">
-          Create a demo account moment, then use the provided credentials to explore the store.
         </p>
       </div>
     </div>
