@@ -23,7 +23,7 @@
         </p>
         <a
           routerLink="/products"
-          class="btn-press mt-8 inline-flex w-fit items-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-black shadow-card transition-smooth hover:bg-primary-hover hover:shadow-raised"
+          class="btn-press btn-shine mt-8 inline-flex w-fit items-center rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-black shadow-card transition-smooth hover:bg-primary-hover hover:shadow-raised"
         >
           Explore the collection <span class="ml-2 text-base" aria-hidden="true">&rarr;</span>
         </a>
@@ -181,7 +181,7 @@
       <div class="mx-auto max-w-7xl">
         <div class="glass-elevated float-subtle overflow-hidden rounded-lg">
           <div class="grid items-stretch lg:grid-cols-[1.05fr_0.95fr]">
-            <div class="relative min-h-80 overflow-hidden bg-surface sm:min-h-96 lg:min-h-128">
+            <div class="image-zoom relative min-h-80 overflow-hidden bg-surface sm:min-h-96 lg:min-h-128">
               <img
                 [src]="featuredProduct.thumbnail"
                 [alt]="featuredProduct.title"
@@ -231,7 +231,7 @@
 
               <a
                 [routerLink]="['/products', featuredProduct.id]"
-                class="btn-press mt-8 inline-flex w-fit items-center rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-black shadow-card transition-smooth hover:bg-primary-hover hover:shadow-raised"
+                class="btn-press btn-shine mt-8 inline-flex w-fit items-center rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-black shadow-card transition-smooth hover:bg-primary-hover hover:shadow-raised"
               >
                 Shop now <span class="ml-2" aria-hidden="true">&rarr;</span>
               </a>
@@ -276,7 +276,7 @@
           } @else {
             <a
               routerLink="/auth/register"
-              class="btn-press inline-flex items-center rounded-lg px-6 py-3 text-sm font-semibold text-black shadow-card transition-smooth hover:shadow-raised"
+              class="btn-press btn-shine inline-flex items-center rounded-lg px-6 py-3 text-sm font-semibold text-black shadow-card transition-smooth hover:shadow-raised"
               style="background-color: var(--color-gold, #c9a227)"
             >
               Join Nuvora Insider <span class="ml-2" aria-hidden="true">&rarr;</span>

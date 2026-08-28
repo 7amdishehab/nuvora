@@ -178,7 +178,7 @@
 
           <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             @for (product of products.value().products; track product.id) {
-              <app-product-card class="product-grid-item" [product]="product" />
+              <app-product-card class="stagger-item" [product]="product" />
             }
           </div>
 

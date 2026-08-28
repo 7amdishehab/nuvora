@@ -342,17 +342,6 @@ app-navbar :is(header, nav)::before {
   }
 }
 
-@keyframes nuvora-product-enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @keyframes float-subtle {
   0%,
   100% {
@@ -363,12 +352,6 @@ app-navbar :is(header, nav)::before {
   }
 }
 
-.product-grid-item {
-  display: block;
-  min-width: 0;
-  animation: nuvora-product-enter 420ms var(--ease-standard) both;
-}
-
 .float-subtle {
   animation: float-subtle 4s ease-in-out infinite;
 }
@@ -377,32 +360,6 @@ app-navbar :is(header, nav)::before {
   .float-subtle {
     animation: none;
   }
-}
-
-.product-grid-item:nth-child(1) {
-  animation-delay: 40ms;
-}
-.product-grid-item:nth-child(2) {
-  animation-delay: 80ms;
-}
-.product-grid-item:nth-child(3) {
-  animation-delay: 120ms;
-}
-.product-grid-item:nth-child(4) {
-  animation-delay: 160ms;
-}
-.product-grid-item:nth-child(5) {
-  animation-delay: 200ms;
-}
-.product-grid-item:nth-child(6) {
-  animation-delay: 240ms;
-}
-.product-grid-item:nth-child(7) {
-  animation-delay: 280ms;
-}
-.product-grid-item:nth-child(8),
-.product-grid-item:nth-child(n + 9) {
-  animation-delay: 320ms;
 }
 
 .hero-aurora {
@@ -430,6 +387,114 @@ app-navbar :is(header, nav)::before {
   transition-property: transform, box-shadow;
   transition-timing-function: var(--ease-standard);
   transition-duration: var(--duration-base);
+}
+
+/* ─── Motion library ────────────────────────────────────────────────────── */
+
+/* Image zoom on hover — use on product images */
+@utility image-zoom {
+  overflow: hidden;
+
+  img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+}
+
+/* Animated underline on hover — use on links */
+@utility link-underline {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: currentColor;
+    transition: width 0.3s var(--ease-standard);
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+/* Button shine sweep on hover — use on interactive buttons */
+@utility btn-shine {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 100%;
+    height: 200%;
+    background: linear-gradient(
+      135deg,
+      transparent 30%,
+      var(--color-gold-bright) 50%,
+      transparent 70%
+    );
+    opacity: 0.2;
+    transform: skewX(-45deg);
+    transition: all 0.6s var(--ease-standard);
+    pointer-events: none;
+  }
+
+  &:hover::before {
+    left: 100%;
+    opacity: 0.3;
+  }
+}
+
+/* Staggered entrance animation — use on grid items */
+@keyframes stagger-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility stagger-item {
+  display: block;
+  min-width: 0;
+  animation: stagger-enter 0.5s var(--ease-standard) both;
+}
+
+.stagger-item:nth-child(1) {
+  animation-delay: 0ms;
+}
+.stagger-item:nth-child(2) {
+  animation-delay: 60ms;
+}
+.stagger-item:nth-child(3) {
+  animation-delay: 120ms;
+}
+.stagger-item:nth-child(4) {
+  animation-delay: 180ms;
+}
+.stagger-item:nth-child(5) {
+  animation-delay: 240ms;
+}
+.stagger-item:nth-child(6) {
+  animation-delay: 300ms;
+}
+.stagger-item:nth-child(7) {
+  animation-delay: 360ms;
+}
+.stagger-item:nth-child(n + 8) {
+  animation-delay: 420ms;
 }
 
 /* ─── View Transition animations ────────────────────────────────────────── */
@@ -464,8 +529,17 @@ app-navbar :is(header, nav)::before {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root),
   ::view-transition-new(root),
-  .product-grid-item,
-  .skeleton-shimmer {
+  .skeleton-shimmer,
+  .image-zoom img,
+  .stagger-item {
     animation: none;
+  }
+
+  .link-underline::after {
+    display: none;
+  }
+
+  .btn-shine::before {
+    display: none;
   }
 }
