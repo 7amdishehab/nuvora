@@ -81,6 +81,26 @@
           >
         }
       </a>
+      @if (auth.isAuthenticated()) {
+        <a
+          routerLink="/checkout"
+          routerLinkActive="text-primary font-semibold after:scale-x-100"
+          class="relative px-3 py-2 text-sm font-medium text-muted transition-smooth hover:text-primary after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-primary after:scale-x-0 after:transition-transform after:duration-200 after:origin-center"
+          >Checkout</a
+        >
+        <a
+          routerLink="/orders"
+          routerLinkActive="text-primary font-semibold after:scale-x-100"
+          class="relative px-3 py-2 text-sm font-medium text-muted transition-smooth hover:text-primary after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-primary after:scale-x-0 after:transition-transform after:duration-200 after:origin-center"
+          >Orders</a
+        >
+        <a
+          routerLink="/profile"
+          routerLinkActive="text-primary font-semibold after:scale-x-100"
+          class="relative px-3 py-2 text-sm font-medium text-muted transition-smooth hover:text-primary after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-primary after:scale-x-0 after:transition-transform after:duration-200 after:origin-center"
+          >Profile</a
+        >
+      }
     </div>
 
     <!-- Desktop user zone -->
@@ -196,6 +216,29 @@
             >
           }
         </a>
+        @if (auth.isAuthenticated()) {
+          <a
+            routerLink="/checkout"
+            routerLinkActive="bg-primary/8 text-primary font-semibold"
+            class="flex items-center rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition-smooth hover:bg-bg hover:text-primary"
+            (click)="closeMobileMenu()"
+            >Checkout</a
+          >
+          <a
+            routerLink="/orders"
+            routerLinkActive="bg-primary/8 text-primary font-semibold"
+            class="flex items-center rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition-smooth hover:bg-bg hover:text-primary"
+            (click)="closeMobileMenu()"
+            >Orders</a
+          >
+          <a
+            routerLink="/profile"
+            routerLinkActive="bg-primary/8 text-primary font-semibold"
+            class="flex items-center rounded-xl px-3 py-2.5 text-sm font-medium text-muted transition-smooth hover:bg-bg hover:text-primary"
+            (click)="closeMobileMenu()"
+            >Profile</a
+          >
+        }
       </div>
 
       <!-- Mobile user zone -->
