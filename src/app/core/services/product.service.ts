@@ -11,12 +11,12 @@ export interface ProductQuery {
   skip?: number;
   q?: string;
   category?: string;
-  categorySlug?: string;
   sortBy?: string;
   order?: ProductSortOrder;
 }
 
-type QueryInput = ProductQuery | Signal<ProductQuery>;
+/** A signal may hold nothing yet: no request is made until it does. */
+type QueryInput = ProductQuery | Signal<ProductQuery | undefined>;
 
 @Injectable({
   providedIn: 'root',
@@ -29,8 +29,10 @@ export class ProductService {
     return httpResource<ProductsResponse>(
       () => {
         const currentQuery = this.resolveQuery(query);
+        if (!currentQuery) return undefined;
+
         const q = currentQuery.q?.trim();
-        const categorySlug = currentQuery.categorySlug ?? currentQuery.category;
+        const categorySlug = currentQuery.category;
         const params = this.createListParams(currentQuery);
 
         if (q) {
@@ -77,6 +79,26 @@ export class ProductService {
     );
   }
 
+  /** How many products each category holds, from one light request. */
+  getCategoryCounts() {
+    return httpResource<Record<string, number>>(
+      () => ({
+        url: `${this.apiUrl}/products`,
+        params: { limit: 0, select: 'category' },
+      }),
+      {
+        injector: this.injector,
+        parse: (response) => {
+          const counts: Record<string, number> = {};
+          for (const { category } of (response as ProductsResponse).products) {
+            counts[category] = (counts[category] ?? 0) + 1;
+          }
+          return counts;
+        },
+      },
+    );
+  }
+
   getCategories() {
     return httpResource<Category[]>(
       () => ({
@@ -88,7 +110,7 @@ export class ProductService {
     );
   }
 
-  private resolveQuery(query: QueryInput): ProductQuery {
+  private resolveQuery(query: QueryInput): ProductQuery | undefined {
     return isSignal(query) ? query() : query;
   }
 

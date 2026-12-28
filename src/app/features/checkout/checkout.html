@@ -1,212 +1,128 @@
-<main class="min-h-screen bg-bg px-4 py-10 text-text sm:px-6">
-  <section class="mx-auto max-w-7xl">
-    @if (orderNumber()) {
-      <div
-        class="mx-auto max-w-2xl rounded-3xl border border-success/30 bg-surface p-8 text-center shadow-raised sm:p-14"
-      >
-        <div
-          class="success-pop mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success/10 text-success"
-        >
-          <app-icon name="check" [size]="30" />
-        </div>
-        <p class="mt-6 text-caption font-bold uppercase tracking-widest text-success">
-          Order confirmed
-        </p>
-        <h1 class="mt-2 text-page-title">Thank you for your order.</h1>
-        <p class="mx-auto mt-4 max-w-md text-body text-muted">
-          Your order is being prepared. We saved the details to your order history.
-        </p>
-        <div class="mx-auto mt-7 max-w-sm rounded-2xl bg-bg p-5">
-          <p class="text-xs font-bold uppercase tracking-widest text-muted">Order number</p>
-          <p class="mt-2 text-2xl font-bold tracking-tight text-primary">{{ orderNumber() }}</p>
-        </div>
-        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <a
-            routerLink="/orders"
-            class="inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-bold text-black hover:bg-primary-hover"
-            >View orders</a
-          ><a
-            routerLink="/products"
-            class="inline-flex h-11 items-center justify-center rounded-xl border border-border px-5 text-sm font-bold text-muted hover:border-primary hover:text-primary"
-            >Continue shopping</a
-          >
-        </div>
+<div class="page pt-10 lg:pt-14">
+  @if (placed(); as order) {
+    <div class="max-w-2xl" role="status">
+      <h1 class="text-page-title">Your order is placed</h1>
+      <p class="mt-4 text-lg leading-relaxed text-muted">
+        Order {{ order.id }} for {{ order.total | currency }} is saved with your orders. This is a
+        demo shop, so nothing will be charged or sent.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a routerLink="/orders" class="btn-ink">See your orders</a>
+        <a routerLink="/products" class="btn-line">Keep shopping</a>
       </div>
-    } @else {
-      <a routerLink="/cart" class="text-sm font-semibold text-primary hover:text-primary-hover"
-        >&larr; Back to cart</a
-      >
-      <h1 class="mt-3 text-page-title">Checkout</h1>
-      @if (cart.items().length === 0) {
-        <div class="mt-8 rounded-2xl border border-border bg-surface p-10 text-center">
-          <h2 class="text-xl font-semibold">Your cart is empty</h2>
-          <a
-            routerLink="/products"
-            class="mt-5 inline-flex rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-black"
-            >Browse products</a
-          >
-        </div>
-      } @else {
-        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-          <form
-            class="space-y-6"
-            [class.form-shake]="shakeForm()"
-            [formGroup]="form"
-            (ngSubmit)="submit()"
-            novalidate
-          >
-            <section class="rounded-2xl border border-border bg-surface p-6 shadow-card sm:p-8">
-              <div class="flex items-start gap-4">
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary"
-                  >1</span
-                >
-                <div>
-                  <h2 class="text-xl font-semibold">Shipping details</h2>
-                  <p class="mt-1 text-sm text-muted">Where should we send your order?</p>
-                </div>
-              </div>
-              <div class="mt-6 grid gap-4 sm:grid-cols-2">
-                <div class="sm:col-span-2">
-                  <label class="block text-sm font-medium"
-                    >Street address
-                    <input
-                      formControlName="street"
-                      autocomplete="street-address"
-                      class="mt-2 h-11 w-full rounded-xl border border-border bg-bg px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                      [class.border-error]="submitted() && form.controls.street.invalid"
-                    />
-                  </label>
-                  @if (submitted() && form.controls.street.invalid) {
-                    <p class="mt-1 text-xs text-error">Street address is required.</p>
-                  }
-                </div>
-                <div>
-                  <label class="block text-sm font-medium"
-                    >City
-                    <input
-                      formControlName="city"
-                      autocomplete="address-level2"
-                      class="mt-2 h-11 w-full rounded-xl border border-border bg-bg px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                      [class.border-error]="submitted() && form.controls.city.invalid"
-                    />
-                  </label>
-                  @if (submitted() && form.controls.city.invalid) {
-                    <p class="mt-1 text-xs text-error">City is required.</p>
-                  }
-                </div>
-                <div>
-                  <label class="block text-sm font-medium"
-                    >Postal code
-                    <input
-                      formControlName="postalCode"
-                      autocomplete="postal-code"
-                      class="mt-2 h-11 w-full rounded-xl border border-border bg-bg px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                      [class.border-error]="submitted() && form.controls.postalCode.invalid"
-                    />
-                  </label>
-                  @if (submitted() && form.controls.postalCode.invalid) {
-                    <p class="mt-1 text-xs text-error">Postal code is required.</p>
-                  }
-                </div>
-                <div>
-                  <label class="block text-sm font-medium"
-                    >Country
-                    <input
-                      formControlName="country"
-                      autocomplete="country-name"
-                      class="mt-2 h-11 w-full rounded-xl border border-border bg-bg px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                      [class.border-error]="submitted() && form.controls.country.invalid"
-                    />
-                  </label>
-                  @if (submitted() && form.controls.country.invalid) {
-                    <p class="mt-1 text-xs text-error">Country is required.</p>
-                  }
-                </div>
-                <div>
-                  <label class="block text-sm font-medium"
-                    >Phone
-                    <input
-                      formControlName="phone"
-                      type="tel"
-                      autocomplete="tel"
-                      class="mt-2 h-11 w-full rounded-xl border border-border bg-bg px-3 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
-                      [class.border-error]="submitted() && form.controls.phone.invalid"
-                    />
-                  </label>
-                  @if (submitted() && form.controls.phone.hasError('required')) {
-                    <p class="mt-1 text-xs text-error">Phone number is required.</p>
-                  } @else if (submitted() && form.controls.phone.hasError('pattern')) {
-                    <p class="mt-1 text-xs text-error">
-                      Enter a valid phone number (e.g. +1 555 000 1234).
-                    </p>
-                  }
-                </div>
-              </div>
-            </section>
-            <section class="rounded-2xl border border-border bg-surface p-6 shadow-card sm:p-8">
-              <div class="flex items-start gap-4">
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary"
-                  >2</span
-                >
-                <div>
-                  <h2 class="text-xl font-semibold">Payment method</h2>
-                  <p class="mt-1 text-sm text-muted">Choose how you would like to pay.</p>
-                </div>
-              </div>
-              <div class="mt-4 grid gap-3 sm:grid-cols-2">
-                <label class="flex cursor-pointer gap-3 rounded-xl border border-border p-4"
-                  ><input
-                    type="radio"
-                    formControlName="paymentMethod"
-                    value="cash"
-                    class="mt-1 accent-primary"
-                  /><span
-                    ><strong class="block text-sm">Cash on delivery</strong
-                    ><small class="text-muted">Pay when your order arrives.</small></span
-                  ></label
-                >
-                <label class="flex cursor-pointer gap-3 rounded-xl border border-border p-4"
-                  ><input
-                    type="radio"
-                    formControlName="paymentMethod"
-                    value="card"
-                    class="mt-1 accent-primary"
-                  /><span
-                    ><strong class="block text-sm">Card</strong
-                    ><small class="text-muted">UI-only payment selection.</small></span
-                  ></label
-                >
-              </div>
-            </section>
-            <button
-              type="submit"
-              class="btn-press h-12 w-full rounded-xl bg-primary text-sm font-semibold text-black shadow-card hover:bg-primary-hover disabled:opacity-50"
-              [disabled]="submitting()"
-            >
-              {{ submitting() ? 'Placing order...' : 'Place order' }}
-            </button>
-          </form>
-          <aside
-            class="rounded-2xl border border-border bg-surface p-6 shadow-sm lg:sticky lg:top-24"
-          >
-            <h2 class="text-lg font-semibold">Order summary</h2>
-            <div class="mt-5 space-y-3">
-              @for (item of cart.items(); track item.product.id) {
-                <div class="flex justify-between gap-4 text-sm">
-                  <span class="text-muted">{{ item.product.title }} × {{ item.quantity }}</span
-                  ><span>{{ item.product.price * item.quantity | currency }}</span>
-                </div>
-              }
-            </div>
-            <div class="my-6 border-t border-border"></div>
-            <div class="flex justify-between text-lg font-semibold">
-              <span>Total</span><span>{{ cart.totals().total | currency }}</span>
-            </div>
-          </aside>
-        </div>
-      }
-    }
-  </section>
-</main>
+    </div>
+  } @else if (cart.items().length === 0) {
+    <h1 class="text-page-title">Checkout</h1>
+    <app-state-panel
+      icon="bag"
+      title="Your cart is empty"
+      message="Add something first, then come back to check out."
+      ctaLabel="See all products"
+      ctaLink="/products"
+    />
+  } @else {
+    <h1 class="text-page-title">Checkout</h1>
+    <div class="mt-8 grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-16">
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <fieldset>
+          <legend class="text-small-title">Where should it go?</legend>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <app-form-field
+              class="sm:col-span-2"
+              label="Street address"
+              fieldId="street"
+              error="Enter the street address."
+              [control]="form.controls.street"
+              autocomplete="street-address"
+            />
+            <app-form-field
+              label="City"
+              fieldId="city"
+              error="Enter the city."
+              [control]="form.controls.city"
+              autocomplete="address-level2"
+            />
+            <app-form-field
+              label="Postal code"
+              fieldId="postal-code"
+              error="Enter the postal code."
+              [control]="form.controls.postalCode"
+              autocomplete="postal-code"
+            />
+            <app-form-field
+              label="Country"
+              fieldId="country"
+              error="Enter the country."
+              [control]="form.controls.country"
+              autocomplete="country-name"
+            />
+            <app-form-field
+              label="Phone"
+              fieldId="phone"
+              type="tel"
+              error="Enter a phone number with at least 7 digits."
+              [control]="form.controls.phone"
+              autocomplete="tel"
+            />
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-12">
+          <legend class="text-small-title">How will you pay?</legend>
+          <div class="mt-4 border-t border-border">
+            <label class="flex min-h-16 cursor-pointer items-center gap-4 border-b border-border">
+              <input
+                type="radio"
+                formControlName="paymentMethod"
+                value="cash"
+                class="size-5 accent-gold"
+              />
+              <span
+                ><span class="block font-medium">Cash on delivery</span
+                ><span class="text-sm text-muted">Pay when it arrives.</span></span
+              >
+            </label>
+            <label class="flex min-h-16 cursor-pointer items-center gap-4 border-b border-border">
+              <input
+                type="radio"
+                formControlName="paymentMethod"
+                value="card"
+                class="size-5 accent-gold"
+              />
+              <span
+                ><span class="block font-medium">Card</span
+                ><span class="text-sm text-muted"
+                  >This demo never asks for card details.</span
+                ></span
+              >
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn-gold mt-10 min-h-13 w-full sm:w-auto sm:px-14">
+          Place order
+        </button>
+      </form>
+
+      <aside class="lg:sticky lg:top-28 lg:self-start" aria-label="Your order">
+        <ul class="mb-6">
+          @for (item of cart.items(); track item.product.id) {
+            <li class="flex justify-between gap-4 border-b border-border py-3">
+              <span
+                >{{ item.product.title }}
+                @if (item.quantity > 1) {
+                  <span class="text-muted"> × {{ item.quantity }}</span>
+                }
+              </span>
+              <span>{{ getDiscountedPrice(item.product) * item.quantity | currency }}</span>
+            </li>
+          }
+        </ul>
+        <app-order-totals />
+        <a routerLink="/cart" class="text-link mt-4 inline-flex min-h-11 items-center text-sm"
+          >Change the cart</a
+        >
+      </aside>
+    </div>
+  }
+</div>

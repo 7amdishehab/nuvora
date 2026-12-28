@@ -6,7 +6,7 @@ import { Icon } from '../icon/icon';
 @Component({
   selector: 'app-theme-toggle',
   imports: [Icon],
-  templateUrl: './theme-toggle.html'
+  templateUrl: './theme-toggle.html',
 })
 export class ThemeToggle {
   protected readonly theme = inject(ThemeService);

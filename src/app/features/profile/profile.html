@@ -1,1 +1,43 @@
-<main class="min-h-screen bg-bg px-6 py-10 text-text"><section class="mx-auto max-w-3xl"><p class="text-sm font-semibold uppercase tracking-wide text-primary">Account</p><h1 class="mt-2 text-3xl font-semibold">Your profile</h1>@if (auth.user(); as user) { <div class="mt-8 flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6 shadow-sm sm:flex-row sm:items-center sm:p-8"><img [src]="user.image" [alt]="user.firstName + ' ' + user.lastName" loading="lazy" class="h-24 w-24 rounded-full object-cover"><div><h2 class="text-2xl font-semibold">{{ user.firstName }} {{ user.lastName }}</h2><p class="mt-2 text-muted">{{ user.email }}</p><p class="mt-1 text-sm text-muted">@{{ user.username }}</p></div></div><div class="mt-6 rounded-2xl border border-border bg-surface p-6"><dl class="grid gap-4 text-sm sm:grid-cols-2"><div><dt class="text-muted">Name</dt><dd class="mt-1 font-semibold">{{ user.firstName }} {{ user.lastName }}</dd></div><div><dt class="text-muted">Username</dt><dd class="mt-1 font-semibold">{{ user.username }}</dd></div><div><dt class="text-muted">Email</dt><dd class="mt-1 font-semibold">{{ user.email }}</dd></div></dl><button type="button" class="mt-8 rounded-xl border border-error px-4 py-2 text-sm font-semibold text-error hover:bg-error hover:text-white" (click)="logout()">Log out</button></div> }</section></main>
+<div class="page pt-10 lg:pt-14">
+  @if (user(); as user) {
+    <div class="flex flex-wrap items-end gap-6 sm:gap-8">
+      <div class="shelf size-32 px-3 pt-2">
+        <img
+          [src]="user.image"
+          alt=""
+          width="128"
+          height="128"
+          class="h-full w-full object-contain object-bottom"
+        />
+      </div>
+      <h1 class="pb-2 text-page-title">{{ user.firstName }} {{ user.lastName }}</h1>
+    </div>
+    <dl class="mt-10 max-w-2xl border-t border-border">
+      <div class="flex justify-between gap-6 border-b border-border py-4">
+        <dt class="text-muted">Email</dt>
+        <dd class="min-w-0 break-words">{{ user.email }}</dd>
+      </div>
+      <div class="flex justify-between gap-6 border-b border-border py-4">
+        <dt class="text-muted">Username</dt>
+        <dd>{{ user.username }}</dd>
+      </div>
+      <div class="flex items-center justify-between gap-6 border-b border-border py-1.5">
+        <dt class="text-muted">Orders</dt>
+        <dd>
+          <a routerLink="/orders" class="text-link inline-flex min-h-11 items-center">{{
+            orders().length
+          }}</a>
+        </dd>
+      </div>
+      <div class="flex items-center justify-between gap-6 border-b border-border py-1.5">
+        <dt class="text-muted">Saved products</dt>
+        <dd>
+          <a routerLink="/wishlist" class="text-link inline-flex min-h-11 items-center">{{
+            wishlist.count()
+          }}</a>
+        </dd>
+      </div>
+    </dl>
+    <button type="button" class="btn-line mt-8" (click)="logout()">Sign out</button>
+  }
+</div>

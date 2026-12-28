@@ -1,0 +1,23 @@
+<div
+  class="grid grid-cols-2 gap-y-10"
+  [class]="columns() === 4 ? 'md:grid-cols-3 lg:grid-cols-4' : 'xl:grid-cols-3'"
+>
+  @if (products(); as items) {
+    @for (product of items; track product.id) {
+      <app-product-card [product]="product" />
+    }
+  } @else {
+    @for (_ of placeholders(); track $index) {
+      <div aria-hidden="true">
+        <div class="shelf aspect-square p-6">
+          <div class="skeleton h-3/4 w-3/5"></div>
+        </div>
+        <div class="px-3 pt-4 sm:px-4">
+          <div class="skeleton h-4 w-4/5"></div>
+          <div class="skeleton mt-3 h-4 w-2/5"></div>
+        </div>
+      </div>
+    }
+    <p role="status" class="sr-only">Loading products</p>
+  }
+</div>

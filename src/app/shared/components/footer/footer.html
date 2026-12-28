@@ -1,57 +1,43 @@
-<footer class="border-t border-border bg-surface px-4 pb-8 pt-14 text-text sm:px-6 lg:px-8">
-  <div class="mx-auto max-w-7xl">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
-      <div>
-        <a
-          routerLink="/"
-          class="inline-flex items-center gap-2 text-lg font-semibold tracking-tight"
-        >
-          <img src="logo-gold-on-light.png" alt="" width="36" height="36" class="h-9 w-auto" />
-        </a>
-        <p class="mt-5 max-w-xs text-sm leading-6 text-muted">
-          Thoughtful finds for everyday living, brought together in one calm shopping experience.
-        </p>
-      </div>
-
-      <nav class="grid content-start gap-3 text-sm" aria-label="Shop navigation">
-        <p class="text-xs font-bold uppercase tracking-widest text-text">Shop</p>
-        <a routerLink="/products" class="link-underline w-fit text-muted transition hover:text-primary">All products</a>
-        <a routerLink="/wishlist" class="link-underline w-fit text-muted transition hover:text-primary">Wishlist</a>
-        <a routerLink="/cart" class="link-underline w-fit text-muted transition hover:text-primary">Your cart</a>
-      </nav>
-
-      <nav class="grid content-start gap-3 text-sm" aria-label="Account navigation">
-        <p class="text-xs font-bold uppercase tracking-widest text-text">Account</p>
-        <a routerLink="/auth/login" class="link-underline w-fit text-muted transition hover:text-primary">Sign in</a>
-        <a routerLink="/auth/register" class="link-underline w-fit text-muted transition hover:text-primary"
-          >Create account</a
-        >
-        <a routerLink="/profile" class="link-underline w-fit text-muted transition hover:text-primary">Profile</a>
-      </nav>
-
-      <div class="grid content-start gap-3 text-sm">
-        <p class="text-xs font-bold uppercase tracking-widest text-text">Nuvora notes</p>
-        <p class="max-w-xs leading-6 text-muted">
-          Real catalog data, local cart state, and a storefront built for browsing.
-        </p>
-      </div>
-    </div>
-
-    <div
-      class="mt-12 flex flex-col gap-2 border-t border-border pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
-    >
-      <p>&copy; 2026 Nuvora. Built for better browsing.</p>
-      <p>
-        Developed By
-        <a
-          href="https://hamdishehab.dev"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="link-underline transition text-accent hover:text-primary"
-        >
-          Hamdi Shehab
-        </a>
+<footer class="mt-24 bg-black text-white">
+  <div class="page grid gap-10 pt-14 pb-10 md:grid-cols-[2fr_1fr_1fr]">
+    <div>
+      <img src="logo-gold-on-dark.webp" alt="" width="62" height="48" class="h-12 w-auto" />
+      <p class="mt-5 max-w-sm leading-relaxed text-white/75">
+        Nuvora is a demo shop. Its catalogue comes from DummyJSON, nothing is charged, and your cart
+        and orders stay in this browser.
       </p>
     </div>
+    <nav aria-label="Shop" class="grid content-start">
+      <a routerLink="/products" class="inline-flex min-h-11 items-center hover:text-gold"
+        >All products</a
+      >
+      <a routerLink="/wishlist" class="inline-flex min-h-11 items-center hover:text-gold"
+        >Wishlist</a
+      >
+      <a routerLink="/cart" class="inline-flex min-h-11 items-center hover:text-gold">Cart</a>
+    </nav>
+    <nav aria-label="Account" class="grid content-start">
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/profile" class="inline-flex min-h-11 items-center hover:text-gold"
+          >Account</a
+        >
+        <a routerLink="/orders" class="inline-flex min-h-11 items-center hover:text-gold">Orders</a>
+      } @else {
+        <a routerLink="/auth/login" class="inline-flex min-h-11 items-center hover:text-gold"
+          >Sign in</a
+        >
+        <a routerLink="/auth/register" class="inline-flex min-h-11 items-center hover:text-gold"
+          >Create account</a
+        >
+      }
+    </nav>
+  </div>
+  <div class="page pb-8 text-sm text-white/75">
+    <p class="border-t border-white/20 pt-6">
+      Designed and built by
+      <a href="https://hamdi-shehab.vercel.app" class="font-semibold text-gold hover:underline"
+        >Hamdi Shehab</a
+      >
+    </p>
   </div>
 </footer>

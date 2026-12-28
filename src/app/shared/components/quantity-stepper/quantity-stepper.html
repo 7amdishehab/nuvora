@@ -1,0 +1,25 @@
+<div
+  role="group"
+  class="inline-flex items-center rounded-lg border border-field"
+  [attr.aria-label]="'Quantity of ' + label()"
+>
+  <button
+    type="button"
+    class="icon-btn"
+    aria-label="One fewer"
+    [disabled]="value() <= 1"
+    (click)="changed.emit(value() - 1)"
+  >
+    <app-icon name="minus" [size]="16" />
+  </button>
+  <span class="min-w-8 text-center font-semibold" aria-live="polite">{{ value() }}</span>
+  <button
+    type="button"
+    class="icon-btn"
+    aria-label="One more"
+    [disabled]="value() >= max()"
+    (click)="changed.emit(value() + 1)"
+  >
+    <app-icon name="plus" [size]="16" />
+  </button>
+</div>

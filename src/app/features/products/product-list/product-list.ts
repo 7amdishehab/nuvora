@@ -1,159 +1,94 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
 
-import {
-  ProductQuery,
-  ProductService,
-  ProductSortOrder,
-} from '../../../core/services/product.service';
+import { ProductQuery, ProductService } from '../../../core/services/product.service';
+import { toDepartments } from '../../../core/utils/departments.utils';
+import { ProductGrid } from '../../../shared/components/product-grid/product-grid';
 import { StatePanel } from '../../../shared/components/state-panel/state-panel';
-import { ProductCard } from '../product-card/product-card';
 
 const PAGE_SIZE = 12;
 
+const sorts = [
+  { value: '', label: 'Shop order' },
+  { value: 'rating-desc', label: 'Highest rated' },
+  { value: 'price-asc', label: 'Lowest price' },
+  { value: 'price-desc', label: 'Highest price' },
+  { value: 'discountPercentage-desc', label: 'Reduced the most' },
+  { value: 'title-asc', label: 'Name, A to Z' },
+];
+
 @Component({
   selector: 'app-product-list',
-  imports: [ProductCard, StatePanel],
+  imports: [ProductGrid, RouterLink, StatePanel],
   templateUrl: './product-list.html',
 })
 export class ProductList {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly productService = inject(ProductService);
-  private readonly queryParamMap = toSignal(this.route.queryParamMap, {
+  private readonly params = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
   });
 
-  protected readonly skeletons = Array.from({ length: PAGE_SIZE });
+  protected readonly pageSize = PAGE_SIZE;
+  protected readonly sorts = sorts;
   protected readonly categories = this.productService.getCategories();
-  protected readonly query = computed<ProductQuery>(() => {
-    const params = this.queryParamMap();
-    const sortBy = params.get('sortBy') ?? undefined;
-    const order = this.parseOrder(params.get('order'));
+  protected readonly departments = computed(() =>
+    this.categories.hasValue() ? toDepartments(this.categories.value()) : [],
+  );
 
+  protected readonly activeSort = computed(() => {
+    const value = `${this.params().get('sortBy')}-${this.params().get('order')}`;
+    return sorts.some((sort) => sort.value === value) ? value : '';
+  });
+  protected readonly query = computed<ProductQuery>(() => {
+    const [sortBy, order] = this.activeSort().split('-');
+    const skip = Math.floor(Number(this.params().get('skip')) / PAGE_SIZE) * PAGE_SIZE;
     return {
       limit: PAGE_SIZE,
-      skip: this.parseSkip(params.get('skip')),
-      q: params.get('q') ?? undefined,
-      category: params.get('category') ?? undefined,
-      sortBy,
-      order,
+      skip: skip > 0 ? skip : 0,
+      q: this.params().get('q')?.trim() || undefined,
+      category: this.params().get('category') || undefined,
+      sortBy: sortBy || undefined,
+      order: order === 'asc' || order === 'desc' ? order : undefined,
     };
   });
   protected readonly products = this.productService.getProducts(this.query);
-  protected readonly currentPage = computed(
-    () => Math.floor((this.query().skip ?? 0) / PAGE_SIZE) + 1,
+
+  /** A search looks through the whole shop, so it is never shown as a category. */
+  protected readonly activeCategory = computed(() =>
+    this.query().q ? undefined : this.query().category,
   );
-  protected readonly totalPages = computed(() => {
-    if (!this.products.hasValue()) {
-      return 1;
-    }
-
-    return Math.max(1, Math.ceil(this.products.value().total / PAGE_SIZE));
+  protected readonly heading = computed(() => {
+    const { q } = this.query();
+    if (q) return `Results for “${q}”`;
+    const slug = this.activeCategory();
+    if (!slug) return 'All products';
+    const category = this.categories.hasValue()
+      ? this.categories.value().find((item) => item.slug === slug)
+      : undefined;
+    return category?.name ?? slug.replaceAll('-', ' ');
   });
-  protected readonly activeSort = computed(() => {
-    const { sortBy, order } = this.query();
-    return sortBy && order ? `${sortBy}-${order}` : '';
-  });
-  protected readonly activeFilters = computed(() => {
-    const currentQuery = this.query();
-    const filters: { key: string; label: string }[] = [];
+  protected readonly currentPage = computed(() => (this.query().skip ?? 0) / PAGE_SIZE + 1);
+  protected readonly totalPages = computed(() =>
+    this.products.hasValue() ? Math.max(1, Math.ceil(this.products.value().total / PAGE_SIZE)) : 1,
+  );
 
-    if (currentQuery.q) {
-      filters.push({ key: 'q', label: `Search: ${currentQuery.q}` });
-    }
-    if (currentQuery.category) {
-      filters.push({ key: 'category', label: currentQuery.category.replaceAll('-', ' ') });
-    }
-    if (this.activeSort()) {
-      filters.push({ key: 'sort', label: this.sortLabel() });
-    }
-
-    return filters;
-  });
-
-  protected selectCategory(category?: string): void {
-    this.updateQuery({
-      category,
-      skip: null,
-    });
+  protected openCategory(category: string): void {
+    this.go({ category: category || null, q: null, skip: null });
   }
 
-  protected updateSort(value: string): void {
-    if (!value) {
-      this.updateQuery({
-        sortBy: null,
-        order: null,
-        skip: null,
-      });
-      return;
-    }
-
-    const [sortBy, order] = value.split('-') as [string, ProductSortOrder];
-
-    this.updateQuery({
-      sortBy,
-      order,
-      skip: null,
-    });
+  protected sortBy(value: string): void {
+    const [sortBy, order] = value.split('-');
+    this.go({ sortBy: sortBy || null, order: order ?? null, skip: null });
   }
 
-  protected sortLabel(): string {
-    const labels: Record<string, string> = {
-      'title-asc': 'Title A-Z',
-      'title-desc': 'Title Z-A',
-      'price-asc': 'Price: low to high',
-      'price-desc': 'Price: high to low',
-      'rating-desc': 'Rating: high to low',
-    };
-
-    return labels[this.activeSort()] ?? 'Default';
-  }
-
-  protected removeFilter(key: string): void {
-    if (key === 'sort') {
-      this.updateSort('');
-      return;
-    }
-
-    this.updateQuery({ [key]: null, skip: null });
-  }
-
-  protected clearFilters(): void {
-    this.updateQuery({ q: null, category: null, sortBy: null, order: null, skip: null });
-  }
-
-  protected retryProducts(): void {
-    this.products.reload();
-  }
-
-  protected retryCategories(): void {
-    this.categories.reload();
-  }
-
-  protected goToPage(page: number): void {
-    const nextPage = Math.min(Math.max(page, 1), this.totalPages());
-
-    this.updateQuery({
-      skip: (nextPage - 1) * PAGE_SIZE,
-    });
-  }
-
-  private updateQuery(queryParams: Record<string, string | number | null | undefined>): void {
+  private go(queryParams: Params): void {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams,
       queryParamsHandling: 'merge',
     });
-  }
-
-  private parseSkip(value: string | null): number {
-    const skip = Number(value);
-    return Number.isFinite(skip) && skip > 0 ? skip : 0;
-  }
-
-  private parseOrder(value: string | null): ProductSortOrder | undefined {
-    return value === 'asc' || value === 'desc' ? value : undefined;
   }
 }

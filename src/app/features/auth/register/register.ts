@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -10,8 +10,8 @@ import {
 import { Router, RouterLink } from '@angular/router';
 
 import { environment } from '../../../../environments/environment';
-import { ToastService } from '../../../core/services/toast.service';
-import { Icon } from '../../../shared/components/icon/icon';
+import { focusFirstInvalid } from '../../../core/utils/forms.utils';
+import { FormField } from '../../../shared/components/form-field/form-field';
 
 function matchingPasswords(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password')?.value;
@@ -23,111 +23,54 @@ function matchingPasswords(control: AbstractControl): ValidationErrors | null {
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink, Icon],
+  imports: [FormField, ReactiveFormsModule, RouterLink],
   templateUrl: './register.html',
-  styles: [
-    `
-      @keyframes form-shake {
-        0%,
-        100% {
-          transform: translateX(0);
-        }
-        25% {
-          transform: translateX(-5px);
-        }
-        75% {
-          transform: translateX(5px);
-        }
-      }
-
-      .form-shake {
-        animation: form-shake 300ms var(--ease-standard);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .form-shake {
-          animation: none;
-        }
-      }
-    `,
-  ],
 })
 export class Register {
   private readonly formBuilder = inject(FormBuilder);
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  private readonly toast = inject(ToastService);
-  protected readonly submitted = signal(false);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
   protected readonly submitting = signal(false);
-  protected readonly shakeForm = signal(false);
-  protected readonly passwordVisible = signal(false);
-  protected readonly confirmPasswordVisible = signal(false);
+  protected readonly failed = signal(false);
   protected readonly form = this.formBuilder.nonNullable.group(
     {
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       username: ['', Validators.required],
-      password: ['', [Validators.required, Validators.minLength(4)]],
+      password: ['', [Validators.required, Validators.minLength(8)]],
       confirmPassword: ['', Validators.required],
     },
     { validators: matchingPasswords },
   );
 
   protected register(): void {
-    this.submitted.set(true);
+    if (this.submitting()) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.triggerShake();
+      focusFirstInvalid(this.host);
       return;
     }
 
-    const [firstName, ...lastNameParts] = this.form.controls.name.value.trim().split(/\s+/);
+    const { name, email, username, password } = this.form.getRawValue();
+    const [firstName, ...lastName] = name.trim().split(/\s+/);
     this.submitting.set(true);
+    this.failed.set(false);
     this.http
       .post(`${environment.apiUrl}/users/add`, {
         firstName,
-        lastName: lastNameParts.join(' '),
-        email: this.form.controls.email.value,
-        username: this.form.controls.username.value,
-        password: this.form.controls.password.value,
+        lastName: lastName.join(' '),
+        email,
+        username,
+        password,
       })
       .subscribe({
-        next: () => {
-          this.toast.success(
-            'Demo simulation complete — redirecting to login with demo credentials.',
-          );
-          this.router.navigate(['/auth/login'], {
-            queryParams: { username: 'emilys', password: 'emilyspass' },
-          });
-        },
+        next: () => this.router.navigate(['/auth/login'], { queryParams: { demo: '' } }),
         error: () => {
           this.submitting.set(false);
-          this.triggerShake();
-          this.toast.error('Unable to create the simulated account.');
+          this.failed.set(true);
         },
-        complete: () => this.submitting.set(false),
       });
-  }
-
-  private triggerShake(): void {
-    this.shakeForm.set(false);
-    setTimeout(() => {
-      this.shakeForm.set(true);
-      setTimeout(() => this.shakeForm.set(false), 300);
-    });
-  }
-
-  protected showError(
-    controlName: 'name' | 'email' | 'username' | 'password' | 'confirmPassword',
-  ): boolean {
-    const control = this.form.controls[controlName];
-    return control.invalid && (control.touched || this.submitted());
-  }
-
-  protected passwordsMismatch(): boolean {
-    return (
-      this.form.hasError('passwordsMismatch') &&
-      (this.form.controls.confirmPassword.touched || this.submitted())
-    );
   }
 }

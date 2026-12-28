@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class LoadingService {
   private readonly counter = signal(0);

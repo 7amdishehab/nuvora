@@ -2,601 +2,280 @@
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-500.css';
 @import '@fontsource/inter/latin-600.css';
-@import '@fontsource/inter/latin-700.css';
-@import '@fontsource/inter/latin-800.css';
-@import '@fontsource/fraunces/latin-400.css';
 @import '@fontsource/fraunces/latin-500.css';
-@import '@fontsource/fraunces/latin-600.css';
 
-/* ─── Color tokens ──────────────────────────────────────────────────────── */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-*: initial;
-  --font-display: 'Fraunces', 'Inter', serif;
+  --font-display: 'Fraunces', Georgia, serif;
 
   --color-black: #000000;
   --color-white: #ffffff;
-  --color-gold: #c9a227; /* refined deep gold, now primary */
-  --color-gold-bright: #ffd700; /* bright yellow-gold, accent moments only */
+
+  --color-gold: #c9a227; /* fills and lines */
+  --color-gold-hover: #b8921c;
+  --color-gold-deep: #80610a; /* gold that is readable as text */
+  --color-gold-bright: #ffd700;
   --color-gold-pale: #f5e6a8;
 
   --color-bg: #ffffff;
-  --color-surface: #fafaf9;
-  --color-border: #ece6d6;
+  --color-surface: #f8f7f4;
+  --color-border: #e3dcc9;
+  --color-field: #8f866f; /* input borders need 3:1 */
   --color-text: #000000;
-  --color-muted: #6e6659;
+  --color-muted: #625b4f;
   --color-success: #2f6b4f;
   --color-error: #8b1e2f;
-  --color-warning: #a9631e;
 
-  /* Compatibility aliases for existing templates while the refactor continues. */
-  --color-primary: var(--color-gold); /* now deep gold */
-  --color-primary-hover: var(--color-gold); /* deep gold on hover (no separate state needed) */
-  --color-secondary: var(--color-gold-pale);
-  --color-accent: var(--color-gold); /* now deep gold */
-  --color-accent-hover: var(--color-gold); /* deep gold on hover */
-  --color-accent-from: var(--color-gold); /* now deep gold */
-  --color-accent-to: var(--color-gold-pale); /* pale gold for subtle gradient/depth */
-  --color-on-accent: #000000;
+  --shadow-raised: 0 12px 32px -8px rgb(0 0 0 / 0.18);
 
-  /* ─── Elevation ─────────────────────────────────────────────────────── */
-  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.07), 0 1px 2px -1px rgb(0 0 0 / 0.06);
-  --shadow-raised: 0 4px 16px -2px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.06);
-  --shadow-modal: 0 20px 40px -8px rgb(0 0 0 / 0.22), 0 8px 16px -6px rgb(0 0 0 / 0.1);
-
-  /* ─── Motion ─────────────────────────────────────────────────────────── */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --duration-fast: 150ms;
-  --duration-base: 200ms;
 
-  /* ─── Radius scale — sharp corners for luxury editorial feel ───────── */
-  --radius-xs: 1px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 4px;
-  --radius-2xl: 4px;
-  --radius-3xl: 6px;
-  --radius-full: 9999px; /* keep circular for avatars/badges/pills only */
+  --radius-md: 4px;
+  --radius-lg: 6px;
 }
 
-/* ─── Dark-mode color overrides ─────────────────────────────────────────── */
-/* Near-black/near-white, not pure #000/#fff — softer "gold on black" that still
-   clears WCAG AA by a wide margin (text-on-bg ~17.6:1, muted-on-bg ~9.2:1).
-   Reserve true #000/#fff for small high-emphasis elements (icons, logo, button fill). */
+/* Gold on black. Slightly lifted from pure black and white to rest the eyes. */
 .dark {
+  --color-gold-deep: #dcb84a;
   --color-bg: #0a0a08;
-  --color-surface: #141310;
-  --color-border: #332a16;
+  --color-surface: #171511;
+  --color-border: #3a3120;
+  --color-field: #857a60;
   --color-text: #f4f2ec;
   --color-muted: #b6b0a0;
-
-  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.32), 0 1px 2px -1px rgb(0 0 0 / 0.26);
-  --shadow-raised: 0 4px 16px -2px rgb(0 0 0 / 0.42), 0 2px 4px -2px rgb(0 0 0 / 0.3);
-  --shadow-modal: 0 20px 40px -8px rgb(0 0 0 / 0.6), 0 8px 16px -6px rgb(0 0 0 / 0.4);
+  --color-success: #7cc5a0;
+  --color-error: #f0929f;
+  --shadow-raised: 0 12px 32px -8px rgb(0 0 0 / 0.7);
 }
 
-/* ─── Root / body ────────────────────────────────────────────────────────── */
-:root {
-  color-scheme: light;
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    sans-serif;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+@layer base {
+  :root {
+    color-scheme: light;
+    scroll-padding-top: 6rem; /* clear of the sticky header */
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
 
-:root.dark {
-  color-scheme: dark;
-}
+  :root.dark {
+    color-scheme: dark;
+  }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--color-bg);
-  color: var(--color-text);
-}
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
 
-/* ─── Focus ring ─────────────────────────────────────────────────────────── */
-:where(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid var(--color-gold); /* deep gold focus ring */
-  outline-offset: 2px;
-}
+  button,
+  select {
+    cursor: pointer;
+  }
 
-/* ─── Type scale utilities ───────────────────────────────────────────────── */
-/*  hero          → landing h1  */
-@utility text-hero {
-  font-size: clamp(2.5rem, 5vw, 3.75rem);
-  line-height: 1.08;
-  letter-spacing: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-}
+  button:disabled {
+    cursor: not-allowed;
+  }
 
-/*  page-title    → route h1  */
-@utility text-page-title {
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  line-height: 1.18;
-  letter-spacing: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-}
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+  }
 
-/*  section-title → h2 inside a page  */
-@utility text-section-title {
-  font-size: 1.5rem;
-  line-height: 1.25;
-  letter-spacing: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-
-/*  card-title    → h2/h3 inside a card  */
-@utility text-card-title {
-  font-size: 1.125rem;
-  line-height: 1.4;
-  letter-spacing: 0;
-  font-weight: 600;
-}
-
-/*  body-lg  / body  / body-sm  */
-@utility text-body-lg {
-  font-size: 1rem;
-  line-height: 1.75;
-}
-@utility text-body {
-  font-size: 0.9375rem;
-  line-height: 1.625;
-}
-@utility text-caption {
-  font-size: 0.75rem;
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-}
-
-/* ─── Spacing scale utilities ────────────────────────────────────────────── */
-/*  Consistent vertical rhythm between top-level sections  */
-@utility section-y {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-}
-@utility section-y-sm {
-  padding-top: 3.5rem;
-  padding-bottom: 3.5rem;
-}
-@utility section-x {
-  padding-left: clamp(1rem, 4vw, 1.5rem);
-  padding-right: clamp(1rem, 4vw, 1.5rem);
-}
-
-/*  Card internal padding  */
-@utility card-pad {
-  padding: 1.5rem;
-}
-@utility card-pad-sm {
-  padding: 1rem;
-}
-@utility card-pad-lg {
-  padding: 2rem;
-}
-
-/* ─── Elevation utilities ────────────────────────────────────────────────── */
-/*  These expose the @theme shadow tokens as semantic class names  */
-@utility shadow-card {
-  box-shadow: var(--shadow-card);
-}
-@utility shadow-raised {
-  box-shadow: var(--shadow-raised);
-}
-@utility shadow-modal {
-  box-shadow: var(--shadow-modal);
-}
-
-/* ─── Liquid Glass Material System ──────────────────────────────────────── */
-/*  Signature frosted glass texture: translucent surfaces with specular highlights  */
-
-@utility glass-surface {
-  background: color-mix(in srgb, var(--color-surface) 65%, transparent);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  border: 1px solid color-mix(in srgb, white 18%, transparent);
-}
-
-.dark .glass-surface {
-  border-color: color-mix(in srgb, white 8%, transparent);
-}
-
-/*  Specular highlight for liquid appearance (::before pseudo-element)  */
-@utility glass-specular {
-  position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
+  /* The sticky element has to be the host: its parent is the full page. */
+  app-navbar {
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.03) 36%,
-      transparent 68%
-    );
-    pointer-events: none;
-    border-radius: inherit;
+    z-index: 40;
+    display: block;
   }
 }
 
-/*  Glass surface + elevated shadow for floating effect  */
-@utility glass-elevated {
-  @apply glass-surface glass-specular;
-  box-shadow:
-    0 8px 32px rgb(0 0 0 / 0.16),
-    0 1px 2px rgb(0 0 0 / 0.1);
+/* ─── Type ─────────────────────────────────────────────────────────────── */
+@utility text-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 7.5vw, 6.5rem);
+  font-weight: 500;
+  line-height: 0.98;
 }
 
-.dark .glass-elevated {
-  box-shadow:
-    0 8px 32px rgb(0 0 0 / 0.42),
-    0 1px 2px rgb(0 0 0 / 0.28);
+@utility text-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.08;
 }
 
-app-navbar :is(header, nav) {
-  position: relative;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--color-surface) 65%, transparent);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  border: 1px solid color-mix(in srgb, white 18%, transparent);
+@utility text-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.12;
 }
 
-.dark app-navbar :is(header, nav) {
-  border-color: color-mix(in srgb, white 8%, transparent);
+@utility text-small-title {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
-app-navbar :is(header, nav)::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.03) 36%,
-    transparent 68%
-  );
+/* ─── Layout ───────────────────────────────────────────────────────────── */
+@utility page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
-/* ─── Brand and accent utilities ────────────────────────────────────────── */
-@utility bg-accent {
-  background-color: var(--color-gold);
+/* ─── Glass: the navigation bar only ───────────────────────────────────── */
+@utility glass {
+  background: color-mix(in oklab, var(--color-bg) 88%, transparent);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(18px) saturate(120%);
 }
 
-@utility text-accent {
-  color: var(--color-gold);
-}
+/* ─── Controls ─────────────────────────────────────────────────────────── */
+@utility btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-lg);
+  padding-inline: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    background-color 150ms var(--ease-standard),
+    border-color 150ms var(--ease-standard),
+    color 150ms var(--ease-standard);
 
-/* Deep gold keeps small accent labels readable on light surfaces. */
-:root:not(.dark) .text-primary {
-  color: var(--color-gold-deep);
-}
-
-/* ─── Motion utilities ───────────────────────────────────────────────────── */
-@utility transition-smooth {
-  transition-property:
-    color, background-color, border-color, box-shadow, transform, opacity, fill, stroke;
-  transition-timing-function: var(--ease-standard);
-  transition-duration: var(--duration-base);
-}
-
-@utility transition-fast {
-  transition-property:
-    color, background-color, border-color, box-shadow, transform, opacity, fill, stroke;
-  transition-timing-function: var(--ease-standard);
-  transition-duration: var(--duration-fast);
-}
-
-@keyframes skeleton-shimmer {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
+  &:disabled {
+    opacity: 0.5;
   }
 }
 
-/* Shimmer replaces flat pulse treatment for loading placeholders. */
-@utility skeleton-shimmer {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-border) 0%,
-    color-mix(in srgb, var(--color-surface) 65%, var(--color-border)) 50%,
-    var(--color-border) 100%
-  );
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.5s linear infinite;
+@utility btn-ink {
+  @apply btn bg-text text-bg;
+
+  &:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-text) 82%, var(--color-bg));
+  }
 }
 
-@utility card-hover-pop {
-  transition-property: transform, box-shadow;
-  transition-timing-function: var(--ease-spring);
-  transition-duration: 250ms;
+/* Gold is kept for the step that buys something. */
+@utility btn-gold {
+  @apply btn bg-gold text-black;
+
+  &:hover:not(:disabled) {
+    background: var(--color-gold-hover);
+  }
+}
+
+@utility btn-line {
+  @apply btn border border-field text-text;
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-text);
+  }
+}
+
+@utility icon-btn {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  transition: color 150ms var(--ease-standard);
+
+  &:hover:not(:disabled) {
+    color: var(--color-gold-deep);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+  }
+}
+
+@utility text-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-gold);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
 
   &:hover {
-    transform: translateY(-4px) scale(1.01);
-    box-shadow: var(--shadow-raised);
+    color: var(--color-gold-deep);
   }
 }
 
-@utility btn-press {
-  transition: transform var(--duration-fast) var(--ease-standard);
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid var(--color-field);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  padding-inline: 0.875rem;
+  font-size: 1rem;
 
-  &:active {
-    transform: scale(0.97);
+  &:focus-visible {
+    border-color: var(--color-gold-deep);
+    outline-offset: 0;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-error);
   }
 }
 
-@keyframes float-subtle {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
+/* ─── The shelf ────────────────────────────────────────────────────────── */
+/* Products stand on one gold line that runs the width of each row. */
+@utility shelf {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 3px solid var(--color-gold);
+}
+
+@utility skeleton {
+  border-radius: var(--radius-md);
+  background: var(--color-border);
+  animation: skeleton 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes skeleton {
+  to {
+    opacity: 0.45;
   }
 }
 
-.float-subtle {
-  animation: float-subtle 4s ease-in-out infinite;
+/* Goods are set down on the first shelf once, when the page opens. */
+@utility set-down {
+  animation: set-down 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .float-subtle {
-    animation: none;
-  }
-}
-
-/* ─── Signature background texture — restrained diagonal hairline grid ─── */
-/*  A quiet on-brand texture, not decoration: sits behind content via an
-    isolated stacking context, never in front of it. Two variants share the
-    same geometry — one keyed to --color-border for normal bg/surface areas,
-    one keyed to --color-gold-pale for inverted black/white editorial bands. */
-@utility bg-texture-grid {
-  position: relative;
-  isolation: isolate;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: repeating-linear-gradient(
-      135deg,
-      var(--color-border) 0,
-      var(--color-border) 1px,
-      transparent 1px,
-      transparent 32px
-    );
-    opacity: 0.06;
-  }
-}
-
-.dark .bg-texture-grid::before {
-  opacity: 0.04;
-}
-
-@utility bg-texture-grid-gold {
-  position: relative;
-  isolation: isolate;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: repeating-linear-gradient(
-      135deg,
-      var(--color-gold-pale) 0,
-      var(--color-gold-pale) 1px,
-      transparent 1px,
-      transparent 32px
-    );
-    opacity: 0.07;
-  }
-}
-
-/* ─── Interactive lift pattern — apply hover:shadow-raised hover:-translate-y-0.5 in templates ── */
-@utility hover-lift {
-  transition-property: transform, box-shadow;
-  transition-timing-function: var(--ease-standard);
-  transition-duration: var(--duration-base);
-}
-
-/* ─── Motion library ────────────────────────────────────────────────────── */
-
-/* Image zoom on hover — use on product images */
-@utility image-zoom {
-  overflow: hidden;
-
-  img {
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  &:hover img {
-    transform: scale(1.05);
-  }
-}
-
-/* Animated underline on hover — use on links */
-@utility link-underline {
-  position: relative;
-
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background-color: currentColor;
-    transition: width 0.3s var(--ease-standard);
-  }
-
-  &:hover::after {
-    width: 100%;
-  }
-}
-
-/* Button shine sweep on hover — use on interactive buttons */
-@utility btn-shine {
-  position: relative;
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -100%;
-    width: 100%;
-    height: 200%;
-    background: linear-gradient(
-      135deg,
-      transparent 30%,
-      var(--color-gold-bright) 50%,
-      transparent 70%
-    );
-    opacity: 0.2;
-    transform: skewX(-45deg);
-    transition: all 0.6s var(--ease-standard);
-    pointer-events: none;
-  }
-
-  &:hover::before {
-    left: 100%;
-    opacity: 0.3;
-  }
-}
-
-/* Staggered entrance animation — use on grid items */
-@keyframes stagger-enter {
+@keyframes set-down {
   from {
     opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(-14px);
   }
 }
 
-@utility stagger-item {
-  display: block;
-  min-width: 0;
-  animation: stagger-enter 0.5s var(--ease-standard) both;
-}
-
-.stagger-item:nth-child(1) {
-  animation-delay: 0ms;
-}
-.stagger-item:nth-child(2) {
-  animation-delay: 60ms;
-}
-.stagger-item:nth-child(3) {
-  animation-delay: 120ms;
-}
-.stagger-item:nth-child(4) {
-  animation-delay: 180ms;
-}
-.stagger-item:nth-child(5) {
-  animation-delay: 240ms;
-}
-.stagger-item:nth-child(6) {
-  animation-delay: 300ms;
-}
-.stagger-item:nth-child(7) {
-  animation-delay: 360ms;
-}
-.stagger-item:nth-child(n + 8) {
-  animation-delay: 420ms;
-}
-
-/* Page-load reveal for hero content — same entrance keyframe as stagger-item,
-   applied to a wrapper's direct children instead of the child itself so it
-   doesn't fight display/inline-flex utilities already on those elements. */
-@utility hero-reveal-group {
-  > * {
-    animation: stagger-enter 0.6s var(--ease-standard) both;
-  }
-
-  > *:nth-child(1) {
-    animation-delay: 0ms;
-  }
-  > *:nth-child(2) {
-    animation-delay: 90ms;
-  }
-  > *:nth-child(3) {
-    animation-delay: 180ms;
-  }
-  > *:nth-child(4) {
-    animation-delay: 270ms;
-  }
-}
-
-/* ─── View Transition animations ────────────────────────────────────────── */
-@keyframes nuvora-fade-out {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes nuvora-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(3px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-::view-transition-old(root) {
-  animation: var(--duration-fast) var(--ease-standard) nuvora-fade-out;
-}
-
+::view-transition-old(root),
 ::view-transition-new(root) {
-  animation: var(--duration-base) var(--ease-standard) nuvora-fade-in;
+  animation-duration: 150ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
   ::view-transition-old(root),
-  ::view-transition-new(root),
-  .skeleton-shimmer,
-  .image-zoom img,
-  .stagger-item,
-  .hero-reveal-group > * {
-    animation: none;
-  }
-
-  .link-underline::after {
-    display: none;
-  }
-
-  .btn-shine::before {
-    display: none;
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
   }
 }

@@ -12,34 +12,8 @@ Do not copy perfume, jewelry, or couture language wholesale. Nuvora sells everyd
 
 Use the exact tokens from `CONTEXT.md` Design system v4. Do not introduce blue, purple, broad gradients, or unrelated palettes.
 
-```css
-@theme {
-  /* Gold - the only accent color. Refined deep gold is primary for CTAs, borders, highlights. Bright gold used sparingly only. */
-  --color-gold: #c9a227; /* refined deep gold, primary accent */
-  --color-gold-bright: #ffd700; /* bright yellow-gold, accent moments only (hover glow, foil sweep, icons) */
-  --color-gold-pale: #f5e6a8; /* subtle tint for glass highlights/backgrounds */
-
-  /* Light mode */
-  --color-bg: #ffffff;
-  --color-surface: #fafaf9;
-  --color-border: #ece6d6;
-  --color-text: #000000;
-  --color-muted: #6e6659;
-
-  /* Semantic */
-  --color-success: #2f6b4f;
-  --color-error: #8b1e2f;
-  --color-warning: #a9631e;
-}
-
-.dark {
-  --color-bg: #000000;
-  --color-surface: #0d0d0d;
-  --color-border: #2a2210;
-  --color-text: #ffffff;
-  --color-muted: #a8a8a8;
-}
-```
+The live values are in the `@theme` and `.dark` blocks of `src/styles.css`. Dark mode is slightly
+lifted from pure black and white, and `--color-gold-deep` is the gold that is readable as text.
 
 ### Color Use
 
@@ -49,12 +23,22 @@ Use the exact tokens from `CONTEXT.md` Design system v4. Do not introduce blue, 
 - `--color-muted`: product metadata, helper copy, inactive controls.
 - `--color-border`: hairline dividers, card boundaries, form fields, glass edge definition.
 - `--color-gold`: primary CTA fill, active icons, small badges, focus accents, rating emphasis.
-- `--color-gold-deep`: hover and pressed state for gold actions.
+- `--color-gold-deep`: gold used as text, active states and focus rings. `--color-gold` itself is too light for text on white.
+- `--color-gold-hover`: hover state for gold buttons.
 - `--color-gold-pale`: thin highlights, specular edge glints, small reflective accents.
 
 Gold must remain a deliberate accent. Avoid large gold backgrounds; they make the store feel loud and promotional rather than refined.
 
+## The Shelf
+
+The signature element, taken from the design intent above: products stand on one gold line that runs
+the width of each row. It is the `shelf` utility in `src/styles.css`, and `app-product-grid` lays out
+rows on it. Product pictures are cut-outs, bottom aligned, with no card, frame or badge around them.
+Totals and department headings use the same line.
+
 ## Liquid Glass Material
+
+The navigation bar is the only glass surface in use.
 
 Liquid glass is Nuvora's signature texture. It should be built from translucent black/white mixes, backdrop blur, thin highlight edges, and layered depth. It is not a color gradient system.
 
@@ -141,8 +125,10 @@ Do not use negative letter spacing. Keep display type elegant through spacing, l
 
 Use translucent glass with strong readability. The logo should use:
 
-- `public/transparentLogo-gold-on-light.png` on light backgrounds.
-- `public/transparentLogo-gold-on-dark.png` on dark or black backgrounds.
+- `public/logo-gold-on-light.webp` on light backgrounds.
+- `public/logo-gold-on-dark.webp` on dark or black backgrounds.
+
+Full-size originals are in `design-system/originals/`.
 
 Avoid old blue/purple logo assets.
 
@@ -157,11 +143,9 @@ Avoid old blue/purple logo assets.
 
 Product cards should support fast shopping:
 
-- Image-first composition.
-- Product title, category/brand, rating, price, and quick action.
-- Wishlist/cart controls as icons.
-- Glass quick-action surface on image hover/focus.
-- Sale/member details in small gold accents, not large badges.
+- The cut-out picture on the shelf, then title, price, rating and one quiet button.
+- Wishlist as an icon.
+- The old price struck through beside the new one, not a badge.
 
 ### Forms And Filters
 
@@ -172,6 +156,8 @@ Use glass panels for filter drawers, search overlays, and account forms. Inputs 
 Do not use the old purple/pink/orange cart illustration unless it has been recolored. Prefer a simple gold line icon, concise explanation, and one direct action.
 
 ## Brand Story Section
+
+The home page carries this in its opening line and the shelves themselves.
 
 Purpose: explain why Nuvora exists without sounding precious.
 
@@ -188,6 +174,9 @@ Recommended structure:
 Visual treatment: a full-width editorial band with one glass values panel and thin gold dividers. No numbered sequence unless presenting a real ordered process.
 
 ## Insider Perks CTA
+
+Not built: the shop has no membership, early access or member prices, so the page does not promise
+them. Copy for the day it does:
 
 Purpose: invite repeat shoppers into early access and member pricing without ultra-luxury exclusivity language.
 

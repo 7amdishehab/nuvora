@@ -1,10 +1,6 @@
 import { Product } from '../models/product.model';
 
-/**
- * Calculate the discounted price for a product.
- * @param product - The product with price and discountPercentage
- * @returns The discounted price
- */
+/** The price after the discount, to the cent, so lines always add up to the total. */
 export function getDiscountedPrice(product: Product): number {
-  return product.price * (1 - product.discountPercentage / 100);
+  return Math.round(product.price * (100 - product.discountPercentage)) / 100;
 }

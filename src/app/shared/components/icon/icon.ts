@@ -1,32 +1,22 @@
 import { Component, input } from '@angular/core';
 
 export type IconName =
-  | 'arrow-left'
-  | 'arrow-right'
   | 'bag'
-  | 'cart'
   | 'check'
-  | 'chevron-down'
-  | 'chevron-left'
-  | 'chevron-right'
-  | 'chevron-up'
   | 'close'
-  | 'heart'
-  | 'heart-filled'
   | 'eye'
   | 'eye-off'
-  | 'lock'
-  | 'mail'
+  | 'heart'
+  | 'heart-filled'
   | 'menu'
+  | 'minus'
   | 'moon'
   | 'package'
+  | 'plus'
   | 'search'
-  | 'star'
   | 'star-filled'
   | 'sun'
-  | 'trash'
-  | 'user'
-  | 'warning';
+  | 'trash';
 
 @Component({
   selector: 'app-icon',

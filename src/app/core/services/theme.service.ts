@@ -6,7 +6,7 @@ export type Theme = 'light' | 'dark';
 const THEME_STORAGE_KEY = 'nuvora_theme';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
@@ -21,7 +21,7 @@ export class ThemeService {
   }
 
   toggle(): void {
-    this.theme.update((theme) => theme === 'dark' ? 'light' : 'dark');
+    this.theme.update((theme) => (theme === 'dark' ? 'light' : 'dark'));
   }
 
   setTheme(theme: Theme): void {
@@ -35,10 +35,10 @@ export class ThemeService {
       return stored;
     }
 
-    const prefersDark = this.document.defaultView?.matchMedia?.('(prefers-color-scheme: dark)').matches;
+    const prefersDark = this.document.defaultView?.matchMedia?.(
+      '(prefers-color-scheme: dark)',
+    ).matches;
 
-    return prefersDark
-      ? 'dark'
-      : 'light';
+    return prefersDark ? 'dark' : 'light';
   }
 }

@@ -9,7 +9,5 @@ export const loadingInterceptor: HttpInterceptorFn = (req, next) => {
 
   loading.start();
 
-  return next(req).pipe(
-    finalize(() => loading.stop())
-  );
+  return next(req).pipe(finalize(() => loading.stop()));
 };

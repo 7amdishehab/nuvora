@@ -1,24 +1,31 @@
-<div class="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex justify-center px-4">
-  <div class="flex w-full max-w-md flex-col gap-3">
-    @for (item of toast.toasts(); track item.id) {
-      <div
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-        class="pointer-events-auto flex items-start justify-between gap-4 rounded-2xl border px-4 py-3 text-sm shadow-raised {{
-          toneClass(item)
-        }}"
-      >
-        <p class="leading-6">{{ item.message }}</p>
+<div
+  role="status"
+  class="pointer-events-none fixed inset-x-0 bottom-5 z-50 mx-auto flex w-full max-w-md flex-col gap-3 px-4"
+>
+  @for (item of toast.toasts(); track item.id) {
+    <div
+      class="pointer-events-auto flex items-center gap-3 rounded-lg border-l-4 bg-text py-1.5 pr-1.5 pl-4 text-bg shadow-raised"
+      [class.border-gold]="item.type !== 'error'"
+      [class.border-error]="item.type === 'error'"
+    >
+      <p class="flex-1 py-2 leading-snug">{{ item.message }}</p>
+      @if (item.undo) {
         <button
           type="button"
-          class="rounded-lg p-1 text-white/80 transition-fast hover:bg-white/15 hover:text-white"
-          aria-label="Dismiss notification"
-          (click)="toast.dismiss(item.id)"
+          class="min-h-11 px-3 font-semibold underline underline-offset-4"
+          (click)="item.undo(); toast.dismiss(item.id)"
         >
-          <app-icon name="close" [size]="16" />
+          Undo
         </button>
-      </div>
-    }
-  </div>
+      }
+      <button
+        type="button"
+        class="inline-flex size-11 items-center justify-center"
+        aria-label="Dismiss"
+        (click)="toast.dismiss(item.id)"
+      >
+        <app-icon name="close" [size]="16" />
+      </button>
+    </div>
+  }
 </div>

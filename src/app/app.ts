@@ -9,6 +9,5 @@ import { ToastComponent } from './shared/components/toast/toast';
   selector: 'app-root',
   imports: [Footer, Navbar, RouterOutlet, ToastComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
 })
 export class App {}

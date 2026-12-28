@@ -1,8 +1,14 @@
-<div class="flex min-h-screen flex-col bg-bg text-text">
+<a
+  href="#main"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-text focus:p-3 focus:text-bg"
+  (click)="$event.preventDefault(); main.focus()"
+  >Skip to content</a
+>
+<div class="flex min-h-screen flex-col">
   <app-navbar />
-  <main class="flex-1">
+  <main #main id="main" tabindex="-1" class="flex-1 outline-none">
     <router-outlet />
   </main>
   <app-footer />
-  <app-toast />
 </div>
+<app-toast />

@@ -97,9 +97,9 @@ Space Grotesk (geometric sans) suited the old tech-gradient identity, not this o
 - Display font: **Fraunces** (`@fontsource/fraunces`) — warm, contemporary serif, reads editorial/premium without being as classically formal as Playfair Display (keeps Nuvora visually distinct from the 3otor.shop reference, which uses Playfair). Weights 400/500/600, italic for accent phrases if wanted.
 - `--font-display: "Fraunces", "Inter", serif;` on hero headline, page titles, section headings. Inter stays for body/UI/buttons/labels — the sans/serif contrast itself is the hierarchy signal, don't apply the serif everywhere.
 
-### Direction v3 — Liquid Glass / premium editorial (see REFACTOR-LIQUID-GLASS-PROMPTS.md)
+### Direction v4: the gold shelf
 
-Nuvora is moving toward a more premium, editorial feel: Apple-style "liquid glass" material (translucent frosted surfaces, specular highlight edges, layered depth) as the signature texture, plus storytelling/brand-values content sections and an adapted "insider perks" CTA — not a literal luxury-boutique copy-paste, since Nuvora sells everyday "good things," not high-luxury goods. The glass material is color-agnostic (built from `--color-surface`/black-white mixes) so it carries over unchanged onto the new gold/black/white palette — only the token values changed, not the glass technique itself.
+Products are cut-outs standing on one gold line that runs across each row (`shelf` utility, `app-product-grid`). Glass is kept for the navigation bar. Do not add claims the shop can't keep, such as membership or member prices.
 
 ## Folder structure
 

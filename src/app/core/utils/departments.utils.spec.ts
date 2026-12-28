@@ -1,0 +1,21 @@
+import { toDepartments } from './departments.utils';
+
+describe('toDepartments', () => {
+  it('keeps categories it does not know under More', () => {
+    const categories = ['laptops', 'garden', 'beauty'].map((slug) => ({
+      slug,
+      name: slug,
+      url: '',
+    }));
+    expect(
+      toDepartments(categories).map(({ name, categories }) => [
+        name,
+        categories.map((c) => c.slug),
+      ]),
+    ).toEqual([
+      ['Beauty', ['beauty']],
+      ['Technology', ['laptops']],
+      ['More', ['garden']],
+    ]);
+  });
+});

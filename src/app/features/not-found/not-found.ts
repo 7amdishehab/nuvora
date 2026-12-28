@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
-import { Icon } from '../../shared/components/icon/icon';
+import { StatePanel } from '../../shared/components/state-panel/state-panel';
 
 @Component({
   selector: 'app-not-found',
-  imports: [RouterLink, Icon],
-  templateUrl: './not-found.html'
+  imports: [StatePanel],
+  templateUrl: './not-found.html',
 })
 export class NotFound {}

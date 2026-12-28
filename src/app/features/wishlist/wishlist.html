@@ -1,30 +1,14 @@
-<main class="min-h-screen bg-bg px-4 py-10 text-text sm:px-6">
-  <section class="mx-auto max-w-7xl">
-    <p class="text-caption font-bold uppercase tracking-widest text-primary">Saved for later</p>
-    <h1 class="mt-2 text-page-title">Wishlist</h1>
-    @if (wishlist.items().length === 0) {
-      <div class="mt-10">
-        <app-state-panel
-          title="Your wishlist is empty"
-          message="Save products here while you decide."
-          ctaLabel="Explore products"
-          ctaLink="/products"
-        />
-      </div>
-    } @else {
-      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        @for (product of wishlist.items(); track product.id) {
-          <div class="flex h-full flex-col gap-3">
-            <app-product-card [product]="product" [showCartAction]="false" /><button
-              type="button"
-              class="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-black shadow-card transition hover:bg-primary-hover"
-              (click)="moveToCart(product.id)"
-            >
-              <app-icon name="cart" [size]="17" /> Move to cart
-            </button>
-          </div>
-        }
-      </div>
-    }
-  </section>
-</main>
+<div class="page pt-10 lg:pt-14">
+  <h1 class="text-page-title">Your wishlist</h1>
+  @if (wishlist.items().length === 0) {
+    <app-state-panel
+      icon="heart"
+      title="Nothing saved yet"
+      message="Use the heart on any product to keep it here while you decide."
+      ctaLabel="See all products"
+      ctaLink="/products"
+    />
+  } @else {
+    <app-product-grid class="mt-6 block" [products]="wishlist.items()" />
+  }
+</div>

@@ -1,14 +1,8 @@
 <button
   type="button"
-  class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-smooth hover:border-primary hover:text-primary shadow-card"
-  [attr.aria-label]="theme.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
-  [attr.title]="theme.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+  class="icon-btn"
+  [attr.aria-label]="theme.theme() === 'dark' ? 'Use light colours' : 'Use dark colours'"
   (click)="theme.toggle()"
 >
-  @if (theme.theme() === 'dark') {
-    <app-icon name="sun" [size]="20" />
-  } @else {
-    <app-icon name="moon" [size]="20" />
-  }
+  <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" [size]="21" />
 </button>
-

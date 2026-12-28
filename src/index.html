@@ -7,9 +7,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Nuvora is a signal-first Angular storefront for discovering products, saving favorites, and placing demo orders."
+      content="Good things, gathered. Everyday finds for home, routine, gifting and personal style."
     />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <script>
+      // Set the theme before the first paint, as ThemeService will.
+      try {
+        var t = localStorage.getItem('nuvora_theme');
+        if (t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
+          document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <app-root></app-root>

@@ -1,267 +1,180 @@
-<main class="min-h-screen bg-bg px-6 py-10 text-text">
-  <section class="mx-auto max-w-7xl">
-    @if (product.isLoading() && !product.hasValue()) {
-      <div class="grid gap-10 lg:grid-cols-2">
-        <div class="aspect-square skeleton-shimmer rounded-2xl bg-border"></div>
-        <div class="space-y-5 py-6">
-          <div class="h-4 w-24 skeleton-shimmer rounded bg-border"></div>
-          <div class="h-10 w-3/4 skeleton-shimmer rounded bg-border"></div>
-          <div class="h-24 skeleton-shimmer rounded bg-border"></div>
-        </div>
+<div class="page pt-8 lg:pt-12">
+  @if (notFound()) {
+    <app-state-panel
+      title="This product isn’t here"
+      message="It may have been taken off the shelf, or the address has a mistake in it."
+      ctaLabel="See all products"
+      ctaLink="/products"
+    />
+  } @else if (product.error()) {
+    <app-state-panel
+      title="The product didn’t load"
+      message="The catalogue could not be reached. Check your connection, then try again."
+      ctaLabel="Try again"
+      (action)="product.reload()"
+    />
+  } @else if (!product.hasValue()) {
+    <div class="grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16" role="status">
+      <span class="sr-only">Loading the product</span>
+      <div class="shelf aspect-square p-12"><div class="skeleton h-4/5 w-3/5"></div></div>
+      <div class="lg:pt-10">
+        <div class="skeleton h-12 w-4/5"></div>
+        <div class="skeleton mt-6 h-6 w-1/3"></div>
+        <div class="skeleton mt-8 h-24"></div>
       </div>
-    } @else if (product.error()) {
-      <div class="flex flex-col items-center justify-center py-20 text-center">
-        <p class="text-lg font-semibold">Product not found</p>
-        <p class="mt-2 text-sm text-muted">
-          This product could not be loaded. It may have been removed or the URL is incorrect.
-        </p>
-        <div class="mt-6 flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            class="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-black hover:bg-primary-hover"
-            (click)="retry()"
-          >
-            Try again</button
-          ><a
-            routerLink="/products"
-            class="rounded-xl border border-border px-5 py-3 text-sm font-semibold text-muted hover:border-primary hover:text-primary"
-            >&larr; Back to products</a
-          >
+    </div>
+  } @else {
+    @let item = product.value();
+    <div class="grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
+      <div class="min-w-0">
+        <div class="shelf aspect-square px-8 pt-8 sm:px-16 sm:pt-16">
+          <img
+            [src]="selectedImage()"
+            [alt]="item.title"
+            width="900"
+            height="900"
+            class="h-full w-full object-contain object-bottom"
+          />
         </div>
-      </div>
-    } @else if (product.hasValue()) {
-      @let item = product.value();
-      <a routerLink="/products" class="text-sm font-semibold text-primary hover:text-primary-hover"
-        >&larr; Back to products</a
-      >
-
-      <div
-        class="mt-6 grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:items-start"
-      >
-        <div class="min-w-0 w-full max-w-full">
-          <div
-            class="relative aspect-square w-full min-w-0 max-w-full overflow-hidden rounded-3xl border border-border bg-surface shadow-card"
-          >
-            @if (isImageTransitioning() && previousImage()) {
-              <img
-                [src]="previousImage()"
-                [alt]="item.title"
-                class="gallery-image-exit absolute inset-0 h-full w-full object-contain p-10 sm:p-16"
-                aria-hidden="true"
-              />
-            }
-            <img
-              [src]="selectedImage() || item.thumbnail"
-              [alt]="item.title"
-              loading="lazy"
-              class="gallery-image-enter relative h-full w-full object-contain p-10 transition-transform duration-500 ease-standard hover:scale-105 sm:p-16"
-            />
-            <span
-              class="absolute left-5 top-5 rounded-full bg-surface/90 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-primary shadow-card"
-              >Product view</span
-            >
-          </div>
-          <div class="mt-4 grid min-w-0 grid-cols-5 gap-3 sm:gap-4">
-            @for (image of [item.thumbnail, ...item.images].slice(0, 5); track image) {
+        @if (images().length > 1) {
+          <div class="mt-4 flex gap-3 overflow-x-auto pb-1">
+            @for (image of images(); track $index) {
               <button
                 type="button"
-                class="group relative min-w-0 aspect-square overflow-hidden rounded-xl border-2 bg-surface p-1 transition hover:border-primary"
-                [class.border-primary]="selectedImage() === image"
-                [class.border-border]="selectedImage() !== image"
-                [attr.aria-label]="'View image ' + ($index + 1) + ' of ' + item.title"
-                [attr.aria-pressed]="selectedImage() === image"
-                (click)="selectImage(image)"
+                class="size-20 shrink-0 border-b-[3px] p-1.5"
+                [class]="
+                  image === selectedImage()
+                    ? 'border-gold'
+                    : 'border-transparent hover:border-border'
+                "
+                [attr.aria-label]="'Picture ' + ($index + 1) + ' of ' + images().length"
+                [attr.aria-pressed]="image === selectedImage()"
+                (click)="selectedImage.set(image)"
               >
                 <img
                   [src]="image"
-                  [alt]="item.title"
-                  loading="lazy"
+                  alt=""
+                  width="80"
+                  height="80"
                   class="h-full w-full object-contain"
                 />
-                @if (selectedImage() === image) {
-                  <span class="absolute inset-x-2 bottom-1 h-0.5 rounded-full bg-primary"></span>
-                }
               </button>
             }
           </div>
-        </div>
-
-        <div class="lg:sticky lg:top-24">
-          <div class="rounded-3xl border border-border bg-surface p-6 shadow-card sm:p-8">
-            <p class="text-caption font-bold uppercase tracking-widest text-primary">
-              {{ item.category }}
-            </p>
-            <h1 class="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-              {{ item.title }}
-            </h1>
-            <div class="mt-4 flex flex-wrap items-center gap-4">
-              <app-star-rating [rating]="item.rating" /><span class="text-sm text-muted"
-                >{{ item.stock }} in stock</span
-              >
-            </div>
-            <p class="mt-6 text-body text-muted">{{ item.description }}</p>
-
-            <div class="mt-7 flex items-baseline gap-3">
-              <span class="text-3xl font-bold tracking-tight">{{
-                discountedPrice() | currency
-              }}</span
-              ><span class="text-base text-muted line-through">{{ item.price | currency }}</span
-              ><span
-                class="rounded-full bg-primary px-2 py-1 text-xs font-bold text-(--color-on-accent)"
-              >
-                {{ item.discountPercentage | number: '1.0-0' }}% off</span
-              >
-            </div>
-            <p
-              class="mt-3 text-sm font-semibold"
-              [class.text-success]="item.stock > 0"
-              [class.text-error]="item.stock === 0"
-            >
-              {{ item.availabilityStatus }}
-            </p>
-
-            <div class="mt-7 grid gap-3">
-              <div
-                class="flex h-12 items-center justify-between rounded-xl border border-border bg-bg px-2"
-              >
-                <span class="pl-2 text-xs font-bold uppercase tracking-widest text-muted"
-                  >Quantity</span
-                >
-                <div class="flex items-center">
-                  <button
-                    type="button"
-                    aria-label="Decrease quantity"
-                    class="h-9 w-9 rounded-lg text-xl text-muted hover:bg-surface hover:text-primary disabled:opacity-40"
-                    [disabled]="quantity() === 1"
-                    (click)="changeQuantity(-1)"
-                  >
-                    -</button
-                  ><span class="w-9 text-center font-bold">{{ quantity() }}</span
-                  ><button
-                    type="button"
-                    aria-label="Increase quantity"
-                    class="h-9 w-9 rounded-lg text-xl text-muted hover:bg-surface hover:text-primary disabled:opacity-40"
-                    [disabled]="quantity() === item.stock"
-                    (click)="changeQuantity(1)"
-                  >
-                    +
-                  </button>
-                </div>
-              </div>
-              <div class="flex gap-3">
-                <button
-                  type="button"
-                  class="group/cart btn-press relative h-12 flex-1 overflow-hidden rounded-xl bg-muted/35 px-5 text-sm font-bold text-white shadow-card transition-smooth hover:shadow-raised disabled:cursor-not-allowed disabled:text-muted disabled:shadow-none"
-                  [disabled]="item.stock === 0"
-                  (click)="addToCart()"
-                >
-                  <span
-                    class="absolute inset-0 bg-primary transition-colors duration-300 ease-standard group-hover/cart:bg-primary-hover"
-                    [class.opacity-0]="addedToCart() || item.stock === 0"
-                    [class.opacity-100]="!addedToCart() && item.stock > 0"
-                  ></span>
-                  <span
-                    class="absolute inset-0 bg-success transition-opacity duration-300 ease-standard"
-                    [class.opacity-100]="addedToCart() && item.stock > 0"
-                    [class.opacity-0]="!addedToCart() || item.stock === 0"
-                  ></span>
-                  <span
-                    class="relative z-10 inline-flex items-center gap-2 transition-transform duration-300 ease-standard"
-                    [class.scale-105]="addedToCart()"
-                  >
-                    <app-icon [name]="addedToCart() ? 'check' : 'cart'" [size]="17" />
-                    {{
-                      addedToCart() ? 'Added' : item.stock === 0 ? 'Out of stock' : 'Add to cart'
-                    }}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  class="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-border text-muted transition hover:border-error hover:bg-error/10 hover:text-error"
-                  [attr.aria-label]="isWishlisted() ? 'Remove from wishlist' : 'Add to wishlist'"
-                  (click)="toggleWishlist()"
-                >
-                  <app-icon [name]="isWishlisted() ? 'heart-filled' : 'heart'" [size]="19" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+        }
       </div>
 
-      <div class="mt-16 border-b border-border">
-        <div class="relative min-w-0 overflow-x-auto flex w-full gap-1 text-center">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <a
+          routerLink="/products"
+          [queryParams]="{ category: item.category }"
+          class="text-link inline-flex min-h-11 items-center capitalize"
+          >{{ item.category.replaceAll('-', ' ') }}</a
+        >
+        <h1 class="mt-1 text-page-title text-balance">{{ item.title }}</h1>
+        <app-star-rating class="mt-4 block" [rating]="item.rating" [count]="item.reviews.length" />
+
+        <p class="mt-6 flex flex-wrap items-baseline gap-x-3">
+          <span class="text-3xl font-semibold">{{ price() | currency }}</span>
+          @if (price() < item.price) {
+            <s class="text-lg text-muted"
+              ><span class="sr-only">was </span>{{ item.price | currency }}</s
+            >
+            <span class="font-medium text-gold-deep"
+              >{{ item.discountPercentage | number: '1.0-0' }}% less</span
+            >
+          }
+        </p>
+        <p class="mt-5 max-w-[60ch] leading-relaxed text-muted">{{ item.description }}</p>
+
+        <p class="mt-6 font-medium" [class]="item.stock > 0 ? 'text-success' : 'text-error'">
+          @if (item.stock === 0) {
+            Out of stock
+          } @else if (item.stock <= 10) {
+            Only {{ item.stock }} left
+          } @else {
+            In stock
+          }
+        </p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <app-quantity-stepper
+            [value]="quantity()"
+            [max]="item.stock"
+            [label]="item.title"
+            (changed)="quantity.set($event)"
+          />
           <button
             type="button"
-            class="relative z-10 flex-1 border-b-2 border-transparent px-1 py-4 text-sm font-bold whitespace-nowrap transition"
-            [class.text-primary]="activeTab() === 'description'"
-            (click)="setTab('description')"
+            class="btn-gold min-h-12 flex-1 px-8"
+            [disabled]="item.stock === 0"
+            (click)="addToCart()"
           >
-            Description</button
-          ><button
-            type="button"
-            class="relative z-10 flex-1 border-b-2 border-transparent px-1 py-4 text-sm font-bold whitespace-nowrap transition"
-            [class.text-primary]="activeTab() === 'shipping'"
-            (click)="setTab('shipping')"
-          >
-            Shipping & returns</button
-          ><button
-            type="button"
-            class="relative z-10 flex-1 border-b-2 border-transparent px-1 py-4 text-sm font-bold whitespace-nowrap transition"
-            [class.text-primary]="activeTab() === 'reviews'"
-            (click)="setTab('reviews')"
-          >
-            Reviews ({{ item.reviews.length }})
+            Add to cart
           </button>
-          <span
-            class="absolute bottom-0 left-0 z-20 h-0.5 w-1/3 bg-primary transition-transform duration-300 ease-standard"
-            [style.transform]="'translateX(' + activeTabIndex() * 100 + '%)'"
-            aria-hidden="true"
-          ></span>
+          <button
+            type="button"
+            class="icon-btn border border-field"
+            [class.text-gold-deep]="isWishlisted()"
+            [attr.aria-pressed]="isWishlisted()"
+            aria-label="Save to wishlist"
+            (click)="toggleWishlist()"
+          >
+            <app-icon [name]="isWishlisted() ? 'heart-filled' : 'heart'" [size]="20" />
+          </button>
         </div>
-      </div>
-      <div class="py-8">
-        @if (activeTab() === 'description') {
-          <p class="max-w-3xl leading-7 text-muted">{{ item.description }}</p>
-        }
-        @if (activeTab() === 'shipping') {
-          <div class="grid gap-4 text-sm text-muted sm:grid-cols-2">
-            <p><strong class="text-text">Shipping:</strong> {{ item.shippingInformation }}</p>
-            <p><strong class="text-text">Returns:</strong> {{ item.returnPolicy }}</p>
-            <p><strong class="text-text">Warranty:</strong> {{ item.warrantyInformation }}</p>
-          </div>
-        }
-        @if (activeTab() === 'reviews') {
-          <div class="grid gap-4 md:grid-cols-2">
-            @for (review of item.reviews; track review.reviewerEmail) {
-              <article
-                class="stagger-item hover-lift rounded-2xl border border-border bg-surface p-5 shadow-card hover:-translate-y-0.5 hover:shadow-raised"
-              >
-                <div class="flex items-start gap-3">
-                  <span
-                    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary"
-                    >{{ reviewInitials(review.reviewerName) }}</span
-                  >
-                  <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                      <strong class="text-sm">{{ review.reviewerName }}</strong
-                      ><time class="text-xs text-muted">{{
-                        review.date | date: 'mediumDate'
-                      }}</time>
-                    </div>
-                    <div class="mt-1">
-                      <app-star-rating [rating]="review.rating" [showValue]="false" />
-                    </div>
-                  </div>
-                </div>
-                <p class="mt-4 text-sm leading-6 text-muted">{{ review.comment }}</p>
-              </article>
-            } @empty {
-              <p class="text-muted">No reviews yet.</p>
+
+        <dl class="mt-9 border-t border-border">
+          @for (
+            fact of [
+              ['Delivery', item.shippingInformation],
+              ['Returns', item.returnPolicy],
+              ['Warranty', item.warrantyInformation],
+              ['Brand', item.brand],
+              [
+                'Size',
+                item.dimensions.width +
+                  ' × ' +
+                  item.dimensions.height +
+                  ' × ' +
+                  item.dimensions.depth,
+              ],
+              ['Product code', item.sku],
+            ];
+            track fact[0]
+          ) {
+            @if (fact[1]) {
+              <div class="flex justify-between gap-6 border-b border-border py-3">
+                <dt class="text-muted">{{ fact[0] }}</dt>
+                <dd class="text-right">{{ fact[1] }}</dd>
+              </div>
             }
-          </div>
-        }
+          }
+        </dl>
       </div>
+    </div>
+
+    @if (item.reviews.length > 0) {
+      <section class="mt-20" aria-labelledby="reviews">
+        <h2 id="reviews" class="text-section-title">What buyers said</h2>
+        <ul class="mt-6 grid gap-x-12 md:grid-cols-2 lg:grid-cols-3">
+          @for (review of item.reviews; track $index) {
+            <li class="border-t border-border py-6">
+              <app-star-rating [rating]="review.rating" />
+              <p class="mt-2 text-lg leading-relaxed">{{ review.comment }}</p>
+              <p class="mt-3 text-sm text-muted">
+                {{ review.reviewerName }}, {{ review.date | date: 'mediumDate' }}
+              </p>
+            </li>
+          }
+        </ul>
+      </section>
     }
-  </section>
-</main>
+
+    @if (related().length > 0) {
+      <section class="mt-16" aria-labelledby="related">
+        <h2 id="related" class="mb-2 text-section-title">From the same shelf</h2>
+        <app-product-grid [products]="related()" />
+      </section>
+    }
+  }
+</div>
