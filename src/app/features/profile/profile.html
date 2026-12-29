@@ -1,13 +1,13 @@
 <div class="page pt-10 lg:pt-14">
   @if (user(); as user) {
     <div class="flex flex-wrap items-end gap-6 sm:gap-8">
-      <div class="shelf size-32 px-3 pt-2">
+      <div class="paint size-28 overflow-hidden rounded-3xl p-2 paint-floor">
         <img
           [src]="user.image"
           alt=""
           width="128"
           height="128"
-          class="h-full w-full object-contain object-bottom"
+          class="h-full w-full object-contain"
         />
       </div>
       <h1 class="pb-2 text-page-title">{{ user.firstName }} {{ user.lastName }}</h1>

@@ -1,9 +1,9 @@
-<p class="inline-flex items-center gap-1.5 text-sm text-muted">
-  <span class="text-gold" aria-hidden="true"><app-icon name="star-filled" [size]="15" /></span>
+<p class="inline-flex items-center gap-1 text-sm text-muted">
+  <app-icon class="text-text" name="star-filled" [size]="14" />
   <span class="sr-only">Rated</span>
   <span class="font-medium text-text">{{ rating() | number: '1.1-1' }}</span>
   <span class="sr-only">out of 5</span>
   @if (count() !== undefined) {
-    <span>from {{ count() }} {{ count() === 1 ? 'review' : 'reviews' }}</span>
+    <span class="ml-0.5">from {{ count() }} {{ count() === 1 ? 'review' : 'reviews' }}</span>
   }
 </p>

@@ -51,36 +51,30 @@ Remove Angular SSR from this project:
 | HTTP client transport           | Angular 22 uses Fetch by default — no extra config needed                                                                                                                                   |
 | API                             | `https://dummyjson.com` — see `API-REFERENCE.md`. Never invent an endpoint or field that isn't in that file                                                                                 |
 
-## Design system — v4, Black / White / Gold (luxury direction, replaces the earlier blue/purple v2)
+## Design system: rooms
 
-**Explicit decision: no blue, no purple anywhere.** Palette is black, white, and refined deep gold — primary brand color is `#C9A227` (refined luxury), with bright gold `#FFD700` reserved for sparingly-used accent moments (foil effects, hover glows). Black and white form the foundation.
+The shop is laid out as rooms. The home page opens on one (`features/home/room`), put together only
+from products in the catalogue, each standing where it would stand and carrying its price.
+
+- **Walls.** Every department has one quiet colour, set by `data-paint` with the `paint` utility.
+  `paint-floor` adds the floor a product stands on. Walls are the only colour on the page: product
+  pictures bring the rest. Never use a saturated fill as a background.
+- **Pictures.** Only the API's own cut-out product photos. No stock photos, frames or badges.
+- **Accent.** Deep petrol, for the main button, links and focus. Reductions use `--color-sale`, as text.
+- **Type.** Mona Sans alone. Headings are set wide (`heading`), everything else at normal width.
+- **Dark.** The page goes dark and the walls are dimmed, not blacked out, so dark products stay visible.
+  Text on a wall always uses `--color-on-wall`.
+- Do not add claims the shop can't keep, such as membership or member prices.
 
 Live token values: `src/styles.css`. Rules for using them: `design-system/MASTER.md`.
-
-No `--gradient-brand` anymore. Luxury reads as restraint, not gradients — flat gold + generous black/white space + thin gold hairline rules/dividers, per the frontend-design skill's point that gradients are an overused AI default. Where a "gold foil shimmer" effect is wanted (e.g. on hover), animate a gold-to-pale-gold-to-gold sweep across text/borders — that's a real luxury/foil technique, not a generic tech gradient.
-
-Brand assets: `public/logo-gold-on-light.webp` and `public/logo-gold-on-dark.webp`; full-size originals are in `design-system/originals/`.
-
-Style direction: **restrained luxury**, not maximalist tech. Generous whitespace, black text on white (or white on black), gold used sparingly and deliberately (a thin border, a CTA fill, an icon, a hover state) — never as a large background fill (bright gold as a big surface reads cheap/casino, not premium). `rounded-lg` at most (luxury reads sharper-edged than the previous `rounded-2xl` softness) — or even fully square corners on cards for an editorial, boutique feel; pick one and stay consistent.
-
-### Typography — serif + sans pairing (updated for the luxury direction)
-
-Space Grotesk (geometric sans) suited the old tech-gradient identity, not this one. Switch the display font to an elegant serif — verified available on npm:
-
-- Display font: **Fraunces** (`@fontsource/fraunces`) — warm, contemporary serif, reads editorial/premium without being as classically formal as Playfair Display (keeps Nuvora visually distinct from the 3otor.shop reference, which uses Playfair). Weights 400/500/600, italic for accent phrases if wanted.
-- `--font-display: "Fraunces", "Inter", serif;` on hero headline, page titles, section headings. Inter stays for body/UI/buttons/labels — the sans/serif contrast itself is the hierarchy signal, don't apply the serif everywhere.
-
-### Direction v4: the gold shelf
-
-Products are cut-outs standing on one gold line that runs across each row (`shelf` utility, `app-product-grid`). Glass is kept for the navigation bar. Do not add claims the shop can't keep, such as membership or member prices.
 
 ## Folder structure
 
 ```
 src/app/
 ├── core/{guards,interceptors,models,services}
-├── shared/components/{navbar,footer,toast,icon,star-rating,state-panel,confirm-dialog,theme-toggle,form-field,order-totals,product-grid,quantity-stepper}
-├── features/{home,products/{product-list,product-detail,product-card},cart,wishlist,checkout,orders,profile,auth/{login,register},not-found}
+├── shared/components/{navbar,footer,toast,icon,star-rating,state-panel,confirm-dialog,theme-toggle,form-field,order-totals,product-grid,quantity-stepper,logo}
+├── features/{home/room,home,products/{product-list,product-detail,product-card},cart,wishlist,checkout,orders,profile,auth/{login,register},not-found}
 ├── app.config.ts
 ├── app.routes.ts
 

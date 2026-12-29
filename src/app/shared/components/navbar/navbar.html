@@ -1,28 +1,16 @@
-<header class="glass text-text">
-  <div class="page flex h-18 items-center gap-3 lg:gap-8">
+<header class="border-b border-border bg-bg text-text">
+  <div class="page flex min-h-16 flex-wrap items-center gap-x-3 lg:min-h-18 lg:gap-x-8">
     <a
       routerLink="/"
-      class="flex min-h-11 shrink-0 items-center gap-3"
+      class="flex min-h-11 shrink-0 items-center"
       aria-label="Nuvora home"
       (click)="closeMenu()"
     >
-      <img [src]="logoSrc()" alt="" width="41" height="32" class="h-8 w-auto" />
-      <span class="font-display text-2xl font-medium max-[22rem]:hidden">Nuvora</span>
+      <app-logo />
     </a>
 
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
-      @for (link of links(); track link.path) {
-        <a
-          [routerLink]="link.path"
-          routerLinkActive="border-gold!"
-          class="inline-flex min-h-11 items-center border-b-2 border-transparent px-3 text-[0.9375rem] font-medium hover:border-border"
-          >{{ link.label }}</a
-        >
-      }
-    </nav>
-
     <form
-      class="relative ml-auto hidden w-full max-w-xs md:block"
+      class="relative order-last w-full pb-3 md:order-none md:mx-auto md:max-w-xl md:flex-1 md:pb-0"
       role="search"
       (submit)="$event.preventDefault(); search(searchInput.value)"
     >
@@ -31,8 +19,8 @@
         #searchInput
         id="site-search"
         type="search"
-        class="field min-h-11 pr-12"
-        placeholder="Search products"
+        class="field min-h-11 border-transparent bg-surface pr-12 hover:border-field"
+        placeholder="Search the shop"
       />
       <button type="submit" class="icon-btn absolute top-0 right-0" aria-label="Search">
         <app-icon name="search" [size]="18" />
@@ -40,7 +28,7 @@
     </form>
 
     <div class="flex items-center max-md:ml-auto">
-      <app-theme-toggle class="max-sm:hidden" />
+      <app-theme-toggle class="max-lg:hidden" />
       <a
         routerLink="/wishlist"
         class="icon-btn relative max-sm:hidden"
@@ -49,7 +37,7 @@
         <app-icon name="heart" [size]="21" />
         @if (wishlistCount() > 0) {
           <span
-            class="absolute top-0.5 right-0 min-w-5 rounded-full bg-gold px-1 text-center text-xs font-semibold text-black"
+            class="absolute top-0 right-0 min-w-5 rounded-full bg-accent px-1 text-center text-xs leading-5 font-semibold text-on-accent"
             >{{ wishlistCount() }}</span
           >
         }
@@ -63,13 +51,13 @@
         <app-icon name="bag" [size]="21" />
         @if (cartCount() > 0) {
           <span
-            class="absolute top-0.5 right-0 min-w-5 rounded-full bg-gold px-1 text-center text-xs font-semibold text-black"
+            class="absolute top-0 right-0 min-w-5 rounded-full bg-accent px-1 text-center text-xs leading-5 font-semibold text-on-accent"
             >{{ cartCount() }}</span
           >
         }
       </a>
       @if (!auth.isAuthenticated()) {
-        <a routerLink="/auth/login" class="btn-ink ml-3 max-lg:hidden">Sign in</a>
+        <a routerLink="/auth/login" class="btn-line ml-3 min-h-11 max-lg:hidden">Sign in</a>
       }
       <button
         type="button"
@@ -84,55 +72,86 @@
     </div>
   </div>
 
+  <nav class="page hidden items-center gap-1 pb-1.5 lg:flex" aria-label="Departments">
+    <a
+      routerLink="/products"
+      class="nav-tab -ml-3"
+      routerLinkActive="bg-surface"
+      [routerLinkActiveOptions]="exact"
+      >All products</a
+    >
+    @for (department of departments; track department.slug) {
+      <a
+        routerLink="/products"
+        [queryParams]="{ department: department.slug }"
+        class="nav-tab"
+        routerLinkActive="bg-surface"
+        [routerLinkActiveOptions]="within"
+        >{{ department.name }}</a
+      >
+    }
+    @if (auth.isAuthenticated()) {
+      <a routerLink="/orders" class="nav-tab ml-auto" routerLinkActive="bg-surface">Orders</a>
+      <a routerLink="/profile" class="nav-tab -mr-3" routerLinkActive="bg-surface">Account</a>
+    }
+  </nav>
+
   @if (menuOpen()) {
-    <div id="mobile-menu" class="border-t border-border bg-bg lg:hidden">
-      <div class="page pt-4 pb-6">
-        <form
-          class="relative mb-3 md:hidden"
-          role="search"
-          (submit)="$event.preventDefault(); search(mobileSearch.value)"
+    <nav
+      id="mobile-menu"
+      class="page max-h-[calc(100dvh-8rem)] overflow-y-auto border-t border-border pt-2 pb-6 lg:hidden"
+      aria-label="Menu"
+    >
+      @for (department of departments; track department.slug) {
+        <a
+          routerLink="/products"
+          [queryParams]="{ department: department.slug }"
+          class="flex min-h-13 items-center border-b border-border text-small-title"
+          (click)="closeMenu()"
+          >{{ department.name }}</a
         >
-          <label for="menu-search" class="sr-only">Search products</label>
-          <input
-            #mobileSearch
-            id="menu-search"
-            type="search"
-            class="field pr-12"
-            placeholder="Search products"
-          />
-          <button type="submit" class="icon-btn absolute top-0.5 right-0" aria-label="Search">
-            <app-icon name="search" [size]="18" />
-          </button>
-        </form>
-        <nav aria-label="Menu">
-          @for (link of links(); track link.path) {
-            <a
-              [routerLink]="link.path"
-              routerLinkActive="text-gold-deep"
-              class="flex min-h-13 items-center border-b border-border font-display text-xl"
-              (click)="closeMenu()"
-              >{{ link.label }}</a
-            >
-          }
+      }
+      <div class="mt-3 grid grid-cols-2 gap-x-4">
+        <a
+          routerLink="/products"
+          class="flex min-h-11 items-center font-medium"
+          (click)="closeMenu()"
+          >All products</a
+        >
+        <a
+          routerLink="/wishlist"
+          class="flex min-h-11 items-center font-medium"
+          (click)="closeMenu()"
+          >Wishlist</a
+        >
+        @if (auth.isAuthenticated()) {
           <a
-            routerLink="/wishlist"
-            routerLinkActive="text-gold-deep"
-            class="flex min-h-13 items-center border-b border-border font-display text-xl"
+            routerLink="/orders"
+            class="flex min-h-11 items-center font-medium"
             (click)="closeMenu()"
-            >Wishlist</a
+            >Orders</a
           >
-        </nav>
-        <div class="mt-4 flex items-center justify-between">
-          @if (!auth.isAuthenticated()) {
-            <a routerLink="/auth/login" class="btn-ink" (click)="closeMenu()">Sign in</a>
-          }
-          <app-theme-toggle class="ml-auto sm:hidden" />
-        </div>
+          <a
+            routerLink="/profile"
+            class="flex min-h-11 items-center font-medium"
+            (click)="closeMenu()"
+            >Account</a
+          >
+        }
       </div>
-    </div>
+      <div class="mt-4 flex items-center justify-between">
+        @if (!auth.isAuthenticated()) {
+          <a routerLink="/auth/login" class="btn-main" (click)="closeMenu()">Sign in</a>
+        }
+        <app-theme-toggle class="ml-auto" />
+      </div>
+    </nav>
   }
 
   @if (loading.isLoading()) {
-    <div class="absolute inset-x-0 -bottom-px h-0.5 animate-pulse bg-gold" aria-hidden="true"></div>
+    <div
+      class="absolute inset-x-0 -bottom-px h-0.5 animate-pulse bg-accent"
+      aria-hidden="true"
+    ></div>
   }
 </header>

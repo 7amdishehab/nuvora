@@ -1,9 +1,19 @@
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
-import { ProductQuery, ProductService } from '../../../core/services/product.service';
-import { toDepartments } from '../../../core/utils/departments.utils';
+import { ProductSummary } from '../../../core/models/product.model';
+import {
+  ProductQuery,
+  ProductService,
+  ProductSortOrder,
+} from '../../../core/services/product.service';
+import {
+  categoryName,
+  categoryQuery,
+  departmentOf,
+  toDepartments,
+} from '../../../core/utils/departments.utils';
 import { ProductGrid } from '../../../shared/components/product-grid/product-grid';
 import { StatePanel } from '../../../shared/components/state-panel/state-panel';
 
@@ -33,8 +43,9 @@ export class ProductList {
 
   protected readonly pageSize = PAGE_SIZE;
   protected readonly sorts = sorts;
-  protected readonly categories = this.productService.getCategories();
-  protected readonly departments = computed(() =>
+  private readonly catalogue = this.productService.catalogue;
+  private readonly categories = this.productService.getCategories();
+  private readonly departments = computed(() =>
     this.categories.hasValue() ? toDepartments(this.categories.value()) : [],
   );
 
@@ -54,41 +65,126 @@ export class ProductList {
       order: order === 'asc' || order === 'desc' ? order : undefined,
     };
   });
-  protected readonly products = this.productService.getProducts(this.query);
 
   /** A search looks through the whole shop, so it is never shown as a category. */
-  protected readonly activeCategory = computed(() =>
-    this.query().q ? undefined : this.query().category,
+  private readonly searching = computed(() => !!this.query().q);
+  private readonly activeCategory = computed(() =>
+    this.searching() ? undefined : this.query().category,
   );
+  private readonly department = computed(() => {
+    if (this.searching()) return undefined;
+    const category = this.activeCategory();
+    const slug = category ? departmentOf(category) : this.params().get('department');
+    return this.departments().find((department) => department.slug === slug);
+  });
+
+  /** The API has categories but no departments, so a whole department is read from the catalogue. */
+  private readonly wholeDepartment = computed(
+    () => !this.searching() && !this.activeCategory() && !!this.params().get('department'),
+  );
+  private readonly fromApi = this.productService.getProducts(
+    computed(() => (this.wholeDepartment() ? undefined : this.query())),
+  );
+  protected readonly failed = computed(() =>
+    this.wholeDepartment()
+      ? (this.catalogue.error() ?? this.categories.error())
+      : this.fromApi.error(),
+  );
+  protected readonly result = computed<{ products: ProductSummary[]; total: number } | undefined>(
+    () => {
+      if (!this.wholeDepartment()) {
+        return this.fromApi.hasValue() ? this.fromApi.value() : undefined;
+      }
+      if (!this.catalogue.hasValue() || !this.categories.hasValue()) return undefined;
+      const slugs = this.department()?.categories.map((category) => category.slug) ?? [];
+      const all = this.catalogue.value().filter((product) => slugs.includes(product.category));
+      const { skip = 0, sortBy, order } = this.query();
+      return {
+        products: sortProducts(all, sortBy, order).slice(skip, skip + PAGE_SIZE),
+        total: all.length,
+      };
+    },
+  );
+
   protected readonly heading = computed(() => {
     const { q } = this.query();
     if (q) return `Results for “${q}”`;
     const slug = this.activeCategory();
-    if (!slug) return 'All products';
+    if (!slug) return this.department()?.name ?? 'All products';
     const category = this.categories.hasValue()
       ? this.categories.value().find((item) => item.slug === slug)
       : undefined;
-    return category?.name ?? slug.replaceAll('-', ' ');
+    return categoryName(category?.name ?? slug.replaceAll('-', ' '));
   });
+
+  /** Where to go from here: the categories of this department, or the departments themselves. */
+  protected readonly doors = computed(() => {
+    const department = this.department();
+    if (!department) {
+      return this.departments().map(({ slug, name, categories }) => ({
+        name,
+        query: { department: slug },
+        current: false,
+        picture: this.pictureOf(categories[0].slug),
+      }));
+    }
+    return [
+      {
+        name: `All ${department.name.toLowerCase()}`,
+        query: { department: department.slug },
+        current: !this.activeCategory(),
+        picture: undefined,
+      },
+      ...department.categories.map(({ slug, name }) => ({
+        name: categoryName(name.replace(/^(Wom|M)ens /, '')), // the page already says whose
+        query: categoryQuery(slug),
+        current: slug === this.activeCategory(),
+        picture: this.pictureOf(slug),
+      })),
+    ];
+  });
+  protected readonly paint = computed(() => this.department()?.slug);
   protected readonly currentPage = computed(() => (this.query().skip ?? 0) / PAGE_SIZE + 1);
   protected readonly totalPages = computed(() =>
-    this.products.hasValue() ? Math.max(1, Math.ceil(this.products.value().total / PAGE_SIZE)) : 1,
+    Math.max(1, Math.ceil((this.result()?.total ?? 0) / PAGE_SIZE)),
   );
 
-  protected openCategory(category: string): void {
-    this.go({ category: category || null, q: null, skip: null });
+  protected retry(): void {
+    if (!this.wholeDepartment()) {
+      this.fromApi.reload();
+      return;
+    }
+    this.catalogue.reload();
+    this.categories.reload();
   }
 
   protected sortBy(value: string): void {
     const [sortBy, order] = value.split('-');
-    this.go({ sortBy: sortBy || null, order: order ?? null, skip: null });
-  }
-
-  private go(queryParams: Params): void {
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams,
+      queryParams: { sortBy: sortBy || null, order: order ?? null, skip: null },
       queryParamsHandling: 'merge',
     });
   }
+
+  private pictureOf(category: string): string | undefined {
+    return this.catalogue.hasValue()
+      ? this.catalogue.value().find((product) => product.category === category)?.thumbnail
+      : undefined;
+  }
+}
+
+/** The same order the API gives: by one field, up or down. */
+function sortProducts(
+  products: ProductSummary[],
+  sortBy?: string,
+  order?: ProductSortOrder,
+): ProductSummary[] {
+  if (!sortBy) return products;
+  const key = sortBy as 'title' | 'price' | 'rating' | 'discountPercentage';
+  const direction = order === 'desc' ? -1 : 1;
+  return [...products].sort((a, b) => {
+    const [left, right] = [a[key], b[key]];
+    return left === right ? 0 : left < right ? -direction : direction;
+  });
 }

@@ -4,9 +4,7 @@
 >
   @for (item of toast.toasts(); track item.id) {
     <div
-      class="pointer-events-auto flex items-center gap-3 rounded-lg border-l-4 bg-text py-1.5 pr-1.5 pl-4 text-bg shadow-raised"
-      [class.border-gold]="item.type !== 'error'"
-      [class.border-error]="item.type === 'error'"
+      class="pointer-events-auto flex items-center gap-3 rounded-xl bg-text py-1.5 pr-1.5 pl-4 text-bg shadow-raised"
     >
       <p class="flex-1 py-2 leading-snug">{{ item.message }}</p>
       @if (item.undo) {

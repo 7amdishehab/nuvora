@@ -51,55 +51,22 @@ Remove Angular SSR from this project:
 | HTTP client transport           | Angular 22 uses Fetch by default — no extra config needed                                                                                                                                   |
 | API                             | `https://dummyjson.com` — see `API-REFERENCE.md`. Never invent an endpoint or field that isn't in that file                                                                                 |
 
-## Design system — v4, Black / White / Gold (luxury direction, replaces the earlier blue/purple v2)
+## Design system: rooms
 
-**Explicit decision: no blue, no purple anywhere.** Palette is black, white, and refined deep gold — primary brand color is `#C9A227` (refined luxury), with bright gold `#FFD700` reserved for sparingly-used accent moments (foil effects, hover glows). Black and white form the foundation.
+The shop is laid out as rooms. The home page opens on one (`features/home/room`), put together only
+from products in the catalogue, each standing where it would stand and carrying its price.
 
-```css
-@theme {
-  /* Gold — the only accent color. Refined deep gold is primary for CTAs, borders, highlights. Bright gold used sparingly only. */
-  --color-gold: #c9a227; /* refined deep gold, primary accent */
-  --color-gold-bright: #ffd700; /* bright yellow-gold, accent moments only (hover glow, foil sweep, icons) */
-  --color-gold-pale: #f5e6a8; /* subtle tint forؤ glass highlights/backgrounds */
+- **Walls.** Every department has one quiet colour, set by `data-paint` with the `paint` utility.
+  `paint-floor` adds the floor a product stands on. Walls are the only colour on the page: product
+  pictures bring the rest. Never use a saturated fill as a background.
+- **Pictures.** Only the API's own cut-out product photos. No stock photos, frames or badges.
+- **Accent.** Deep petrol, for the main button, links and focus. Reductions use `--color-sale`, as text.
+- **Type.** Mona Sans alone. Headings are set wide (`heading`), everything else at normal width.
+- **Dark.** The page goes dark and the walls are dimmed, not blacked out, so dark products stay visible.
+  Text on a wall always uses `--color-on-wall`.
+- Do not add claims the shop can't keep, such as membership or member prices.
 
-  /* Light mode */
-  --color-bg: #ffffff;
-  --color-surface: #fafaf9; /* barely-off-white, for card separation from pure-white bg */
-  --color-border: #ece6d6; /* warm hairline, harmonizes with gold instead of neutral gray */
-  --color-text: #000000;
-  --color-muted: #6e6659;
-
-  /* Semantic — deliberately NOT gold-adjacent (a "warning" state must not look like the brand accent) */
-  --color-success: #2f6b4f; /* deep emerald, not neon green */
-  --color-error: #8b1e2f; /* wine/burgundy, not stock red */
-  --color-warning: #a9631e; /* burnt amber, kept clearly distinct from --color-gold */
-}
-.dark {
-  --color-bg: #000000;
-  --color-surface: #0d0d0d;
-  --color-border: #2a2210; /* low-opacity gold-black blend, not flat gray */
-  --color-text: #ffffff;
-  --color-muted: #a8a8a8;
-  /* gold tokens stay identical in dark mode — gold on black is the classic pairing, no shift needed */
-}
-```
-
-No `--gradient-brand` anymore. Luxury reads as restraint, not gradients — flat gold + generous black/white space + thin gold hairline rules/dividers, per the frontend-design skill's point that gradients are an overused AI default. Where a "gold foil shimmer" effect is wanted (e.g. on hover), animate a gold-to-pale-gold-to-gold sweep across text/borders — that's a real luxury/foil technique, not a generic tech gradient.
-
-Brand assets: `public/logo.png` / `public/transparentLogo.png` are the OLD blue/purple logo — don't use them anymore. Use the two recolored variants instead: `public/transparentLogo-gold-on-light.png` (light backgrounds) and `public/transparentLogo-gold-on-dark.png` (dark/black backgrounds — the first variant's darkest corner nearly disappears on true black, this one uses a bronze base instead of near-black so the mark stays fully visible). These are a quick programmatic recolor (diagonal black→gold gradient fill of the same shape) — good enough to ship this week; commission a proper redesign from the original designer/an AI image tool later for sharper lighting/shading on the ribbon folds. `public/cart.png`'s illustration uses purple/pink/orange tones that will now clash — either recolor it too (same treatment) or replace empty-state images with a simple gold line-icon instead for this round.
-
-Style direction: **restrained luxury**, not maximalist tech. Generous whitespace, black text on white (or white on black), gold used sparingly and deliberately (a thin border, a CTA fill, an icon, a hover state) — never as a large background fill (bright gold as a big surface reads cheap/casino, not premium). `rounded-lg` at most (luxury reads sharper-edged than the previous `rounded-2xl` softness) — or even fully square corners on cards for an editorial, boutique feel; pick one and stay consistent.
-
-### Typography — serif + sans pairing (updated for the luxury direction)
-
-Space Grotesk (geometric sans) suited the old tech-gradient identity, not this one. Switch the display font to an elegant serif — verified available on npm:
-
-- Display font: **Fraunces** (`@fontsource/fraunces`) — warm, contemporary serif, reads editorial/premium without being as classically formal as Playfair Display (keeps Nuvora visually distinct from the 3otor.shop reference, which uses Playfair). Weights 400/500/600, italic for accent phrases if wanted.
-- `--font-display: "Fraunces", "Inter", serif;` on hero headline, page titles, section headings. Inter stays for body/UI/buttons/labels — the sans/serif contrast itself is the hierarchy signal, don't apply the serif everywhere.
-
-### Direction v4: the gold shelf
-
-Products are cut-outs standing on one gold line that runs across each row (`shelf` utility, `app-product-grid`). Glass is kept for the navigation bar. Do not add claims the shop can't keep, such as membership or member prices.
+Live token values: `src/styles.css`. Rules for using them: `design-system/MASTER.md`.
 
 ## Folder structure
 
@@ -107,7 +74,7 @@ Products are cut-outs standing on one gold line that runs across each row (`shel
 src/app/
 ├── core/{guards,interceptors,models,services}
 ├── shared/components/{navbar,footer,toast,spinner,star-rating,confirm-dialog,theme-toggle}
-├── features/{home,products/{product-list,product-detail,product-card},cart,wishlist,checkout,orders,profile,auth/{login,register},not-found}
+├── features/{home/room,home,products/{product-list,product-detail,product-card},cart,wishlist,checkout,orders,profile,auth/{login,register},not-found}
 ├── app.config.ts
 ├── app.routes.ts
 

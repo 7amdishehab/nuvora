@@ -5,6 +5,7 @@ import { RouterLink } from '@angular/router';
 import { CartItem } from '../../core/models/cart.model';
 import { CartService, FREE_SHIPPING_THRESHOLD } from '../../core/services/cart.service';
 import { ToastService } from '../../core/services/toast.service';
+import { departmentOf } from '../../core/utils/departments.utils';
 import { getDiscountedPrice } from '../../core/utils/pricing.utils';
 import { ConfirmDialog } from '../../shared/components/confirm-dialog/confirm-dialog';
 import { OrderTotals } from '../../shared/components/order-totals/order-totals';
@@ -21,6 +22,7 @@ export class Cart {
   private readonly toast = inject(ToastService);
 
   protected readonly clearDialogOpen = signal(false);
+  protected readonly departmentOf = departmentOf;
   protected readonly getDiscountedPrice = getDiscountedPrice;
   protected readonly toFreeShipping = computed(() =>
     Math.max(0, FREE_SHIPPING_THRESHOLD - this.cart.totals().subtotal),

@@ -1,7 +1,7 @@
-import { Product } from './product.model';
+import { ProductSummary } from './product.model';
 
 export interface CartItem {
-  product: Product;
+  product: ProductSummary;
   quantity: number;
 }
 

@@ -1,6 +1,6 @@
 <dialog
   #dialog
-  class="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg border border-border bg-bg p-6 text-text shadow-raised backdrop:bg-black/60"
+  class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-border bg-bg p-6 text-text shadow-raised backdrop:bg-black/60"
   aria-labelledby="confirm-dialog-title"
   aria-describedby="confirm-dialog-message"
   (cancel)="$event.preventDefault(); cancelled.emit()"
@@ -10,6 +10,6 @@
   <p id="confirm-dialog-message" class="mt-2 leading-relaxed text-muted">{{ message() }}</p>
   <div class="mt-6 flex justify-end gap-3">
     <button type="button" class="btn-line" (click)="cancelled.emit()">{{ cancelLabel() }}</button>
-    <button type="button" class="btn-ink" (click)="confirmed.emit()">{{ confirmLabel() }}</button>
+    <button type="button" class="btn-main" (click)="confirmed.emit()">{{ confirmLabel() }}</button>
   </div>
 </dialog>

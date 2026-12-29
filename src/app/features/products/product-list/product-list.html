@@ -1,132 +1,102 @@
-<div class="page grid gap-x-12 pt-10 lg:grid-cols-[13rem_1fr] lg:pt-14">
-  <header class="lg:col-start-2">
+<header class="paint pt-8 pb-6 lg:pt-10" [attr.data-paint]="paint()">
+  <div class="page">
     <h1 class="text-page-title break-words first-letter:uppercase">{{ heading() }}</h1>
-    <div class="mt-6 flex flex-wrap items-end gap-3 border-b border-border pb-6">
-      <p role="status" class="mr-auto min-h-6 text-muted max-sm:w-full">
-        @if (products.hasValue()) {
-          {{ products.value().total }} {{ products.value().total === 1 ? 'product' : 'products' }}
-        }
-      </p>
-      <label class="text-sm font-medium max-sm:flex-1 lg:hidden">
-        Department
-        <select
-          #categorySelect
-          class="field mt-1.5"
-          [value]="activeCategory() ?? ''"
-          (change)="openCategory(categorySelect.value)"
-        >
-          <option value="">All products</option>
-          @for (department of departments(); track department.name) {
-            <optgroup [label]="department.name">
-              @for (category of department.categories; track category.slug) {
-                <option [value]="category.slug" [selected]="category.slug === activeCategory()">
-                  {{ category.name }}
-                </option>
-              }
-            </optgroup>
-          }
-        </select>
-      </label>
-      <label class="text-sm font-medium max-sm:flex-1">
-        Sort by
-        <select #sortSelect class="field mt-1.5" (change)="sortBy(sortSelect.value)">
-          @for (sort of sorts; track sort.value) {
-            <option [value]="sort.value" [selected]="sort.value === activeSort()">
-              {{ sort.label }}
-            </option>
-          }
-        </select>
-      </label>
-    </div>
-  </header>
-
-  <nav aria-label="Departments" class="hidden lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:block">
-    <a
-      routerLink="/products"
-      class="flex min-h-11 items-center font-semibold hover:text-gold-deep"
-      [class.text-gold-deep]="!activeCategory() && !query().q"
-      [attr.aria-current]="!activeCategory() && !query().q ? 'page' : null"
-      >All products</a
-    >
-    @if (categories.error()) {
-      <p class="mt-2 text-sm text-muted">The departments didn’t load.</p>
-      <button type="button" class="text-link min-h-11 text-sm" (click)="categories.reload()">
-        Try again
-      </button>
-    }
-    @for (department of departments(); track department.name) {
-      <h2 class="mt-5 border-b-2 border-gold pb-1.5 font-display text-lg font-medium">
-        {{ department.name }}
-      </h2>
-      <ul class="mt-1">
-        @for (category of department.categories; track category.slug) {
-          <li>
-            <a
-              routerLink="/products"
-              [queryParams]="{ category: category.slug }"
-              class="flex min-h-9 items-center text-[0.9375rem] text-muted hover:text-text"
-              [class]="category.slug === activeCategory() ? 'font-semibold text-gold-deep!' : ''"
-              [attr.aria-current]="category.slug === activeCategory() ? 'page' : null"
-              >{{ category.name }}</a
-            >
-          </li>
-        }
-      </ul>
-    }
-  </nav>
-
-  <section aria-label="Products" class="min-w-0 lg:col-start-2">
-    @if (products.error()) {
-      <app-state-panel
-        title="The products didn’t load"
-        message="The catalogue could not be reached. Check your connection, then try again."
-        ctaLabel="Try again"
-        (action)="products.reload()"
-      />
-    } @else if (products.hasValue() && products.value().products.length === 0) {
-      <app-state-panel
-        icon="search"
-        title="Nothing on this shelf"
-        message="Try a shorter word, or look through everything in the shop."
-        ctaLabel="See all products"
-        ctaLink="/products"
-      />
-    } @else {
-      <app-product-grid
-        [columns]="3"
-        [placeholderCount]="pageSize"
-        [products]="products.hasValue() ? products.value().products : undefined"
-      />
-      @if (totalPages() > 1) {
-        <nav
-          aria-label="Pages"
-          class="mt-14 flex items-center justify-between gap-4 border-t border-border pt-6"
-        >
-          @if (currentPage() > 1) {
-            <a
-              routerLink="."
-              class="btn-line"
-              [queryParams]="{ skip: (currentPage() - 2) * pageSize || null }"
-              queryParamsHandling="merge"
-              >Previous</a
-            >
-          } @else {
-            <span></span>
-          }
-          <p class="text-muted">Page {{ currentPage() }} of {{ totalPages() }}</p>
-          @if (currentPage() < totalPages()) {
-            <a
-              routerLink="."
-              class="btn-line"
-              [queryParams]="{ skip: currentPage() * pageSize }"
-              queryParamsHandling="merge"
-              >Next</a
-            >
-          } @else {
-            <span></span>
-          }
-        </nav>
+  </div>
+  <nav class="mt-5 min-h-16" [attr.aria-label]="paint() ? 'Categories' : 'Departments'">
+    <ul class="page no-scrollbar flex gap-2 overflow-x-auto py-1">
+      @for (door of doors(); track door.name) {
+        <li class="shrink-0">
+          <a
+            routerLink="/products"
+            [queryParams]="door.query"
+            class="flex min-h-14 items-center gap-2 rounded-xl px-4 text-[0.9375rem] font-medium"
+            [class]="
+              door.current ? 'bg-on-wall text-white' : 'bg-white/55 text-on-wall hover:bg-white/85'
+            "
+            [attr.aria-current]="door.current ? 'page' : null"
+          >
+            @if (door.picture) {
+              <img
+                [src]="door.picture"
+                alt=""
+                width="44"
+                height="44"
+                class="-ml-2 size-11 object-contain"
+              />
+            }
+            {{ door.name }}
+          </a>
+        </li>
       }
+    </ul>
+  </nav>
+</header>
+
+<section aria-label="Products" class="page">
+  <div class="flex min-h-20 items-center justify-between gap-4 py-4">
+    <p role="status" class="text-muted">
+      @if (result(); as found) {
+        {{ found.total }} {{ found.total === 1 ? 'product' : 'products' }}
+      }
+    </p>
+    <label class="flex items-center gap-3 text-sm font-medium">
+      <span class="max-sm:sr-only">Sort by</span>
+      <select #sortSelect class="field w-auto" (change)="sortBy(sortSelect.value)">
+        @for (sort of sorts; track sort.value) {
+          <option [value]="sort.value" [selected]="sort.value === activeSort()">
+            {{ sort.label }}
+          </option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (failed()) {
+    <app-state-panel
+      title="The products didn’t load"
+      message="The catalogue could not be reached. Check your connection, then try again."
+      ctaLabel="Try again"
+      (action)="retry()"
+    />
+  } @else if (result()?.total === 0) {
+    <app-state-panel
+      icon="search"
+      title="Nothing found"
+      message="Try a shorter word, or look through everything in the shop."
+      ctaLabel="See all products"
+      ctaLink="/products"
+    />
+  } @else {
+    <app-product-grid [placeholderCount]="pageSize" [products]="result()?.products" />
+    @if (totalPages() > 1) {
+      <nav
+        aria-label="Pages"
+        class="mt-14 flex items-center justify-between gap-4 border-t border-border pt-6"
+      >
+        @if (currentPage() > 1) {
+          <a
+            routerLink="."
+            class="btn-line"
+            [queryParams]="{ skip: (currentPage() - 2) * pageSize || null }"
+            queryParamsHandling="merge"
+            >Previous</a
+          >
+        } @else {
+          <span></span>
+        }
+        <p class="text-muted">Page {{ currentPage() }} of {{ totalPages() }}</p>
+        @if (currentPage() < totalPages()) {
+          <a
+            routerLink="."
+            class="btn-line"
+            [queryParams]="{ skip: currentPage() * pageSize }"
+            queryParamsHandling="merge"
+            >Next</a
+          >
+        } @else {
+          <span></span>
+        }
+      </nav>
     }
-  </section>
-</div>
+  }
+</section>

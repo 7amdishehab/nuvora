@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 
 export type IconName =
   | 'bag'
+  | 'bag-add'
   | 'check'
   | 'close'
   | 'eye'

@@ -1,25 +1,25 @@
 # Nuvora
 
-A portfolio e-commerce storefront — "good things, gathered." Built with Angular 22
+A portfolio e-commerce storefront laid out as rooms you can shop. Built with Angular 22
 against the live [DummyJSON](https://dummyjson.com) API to demonstrate current,
 production-grade Angular practice: standalone components, zoneless change detection,
-signal-based state, and declarative data fetching, wrapped in a restrained
-black/white/gold design system.
+signal-based state, and declarative data fetching, with an
+interface built from the catalogue’s own product photos.
 
 ## Tech stack
 
-| Piece                             | Why                                                                                                                                                      |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Angular 22, standalone            | No NgModules; every component is self-contained and lazy-loadable via `loadComponent`.                                                                   |
-| Zoneless change detection         | `provideZonelessChangeDetection()` + signals only — no `zone.js`, no manual `ChangeDetectorRef`, OnPush is the framework default.                        |
-| Signals for state                 | `signal`/`computed`/`effect`/`linkedSignal` everywhere; no NgRx, no `BehaviorSubject` for component/service state.                                       |
-| `httpResource()` for GET          | Declarative fetching for products, categories, and product detail — loading/error/value states without manual subscription management.                   |
-| `HttpClient` + RxJS for mutations | POST/PUT/DELETE (auth, checkout) stay on plain `HttpClient`/`tap`/`catchError` since they're one-shot actions, not resources.                            |
-| Reactive Forms                    | `FormGroup`/`FormControl` for login, register, and checkout — the stable, tooling-mature choice over the newer Signal Forms API.                         |
-| Functional guards/interceptors    | `CanActivateFn`, `HttpInterceptorFn` — no class-based DI ceremony.                                                                                       |
-| Tailwind CSS v4                   | Design tokens (color, radius, shadow, motion) live in a single `@theme` block in `src/styles.css` — no scattered custom CSS files.                       |
-| Fraunces + Inter                  | Fraunces (serif) carries display type — hero, page and section titles; Inter (sans) carries everything else. The pairing itself is the hierarchy signal. |
-| DummyJSON                         | Free, public, real HTTP — products, categories, and JWT-based auth against a live backend instead of mocked data.                                        |
+| Piece                             | Why                                                                                                                                    |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Angular 22, standalone            | No NgModules; every component is self-contained and lazy-loadable via `loadComponent`.                                                 |
+| Zoneless change detection         | `provideZonelessChangeDetection()` + signals only — no `zone.js`, no manual `ChangeDetectorRef`, OnPush is the framework default.      |
+| Signals for state                 | `signal`/`computed`/`effect`/`linkedSignal` everywhere; no NgRx, no `BehaviorSubject` for component/service state.                     |
+| `httpResource()` for GET          | Declarative fetching for products, categories, and product detail — loading/error/value states without manual subscription management. |
+| `HttpClient` + RxJS for mutations | POST/PUT/DELETE (auth, checkout) stay on plain `HttpClient`/`tap`/`catchError` since they're one-shot actions, not resources.          |
+| Reactive Forms                    | `FormGroup`/`FormControl` for login, register, and checkout — the stable, tooling-mature choice over the newer Signal Forms API.       |
+| Functional guards/interceptors    | `CanActivateFn`, `HttpInterceptorFn` — no class-based DI ceremony.                                                                     |
+| Tailwind CSS v4                   | Design tokens (color, radius, shadow, motion) live in a single `@theme` block in `src/styles.css` — no scattered custom CSS files.     |
+| Mona Sans                         | One variable family: headings are set wide, everything else at normal width.                                                           |
+| DummyJSON                         | Free, public, real HTTP — products, categories, and JWT-based auth against a live backend instead of mocked data.                      |
 
 SSR is intentionally off: this is a CSR portfolio demo, and cart/wishlist/auth/theme
 state persist to `localStorage` directly in service constructors and `effect()`s, which
@@ -27,6 +27,9 @@ doesn't exist server-side.
 
 ## Features
 
+- A home page made of four rooms (living room, kitchen, dressing room, study) where every object is a
+  product with its price, and a whole room can go into the cart at once
+- Departments, which the API doesn't have, put together from its category list
 - Product browsing with search, category filters, sorting, and pagination against the
   live catalog
 - Product detail pages with an image gallery, quantity stepper, delivery facts,
@@ -42,15 +45,8 @@ doesn't exist server-side.
 
 ## Design system
 
-Restrained luxury for everyday goods: black-and-white structure, a single deliberate
-gold accent, and a Fraunces/Inter type pairing. Products stand on a gold shelf line that
-runs across each row. No blue/purple, no
-decorative gradients or blobs — gold is used sparingly (a border, a CTA fill, a hover
-state), never as a large fill.
-
-Full spec — exact color tokens, glass material recipes, type scale, component patterns,
-and anti-patterns — lives in [`design-system/MASTER.md`](design-system/MASTER.md). Don't
-duplicate it here; that file is the source of truth.
+Every department is a wall painted in one quiet colour, and products stand on its floor. The pictures
+are DummyJSON's own cut-outs. The rules are in [`design-system/MASTER.md`](design-system/MASTER.md).
 
 ## Getting started
 

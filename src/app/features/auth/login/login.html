@@ -25,7 +25,9 @@
       novalidate
     >
       @if (failure()) {
-        <p role="alert" class="border-l-4 border-error bg-surface px-4 py-3">{{ failure() }}</p>
+        <p role="alert" class="rounded-xl bg-surface px-4 py-3 font-medium text-error">
+          {{ failure() }}
+        </p>
       }
       <app-form-field
         label="Username"
@@ -42,7 +44,7 @@
         [control]="form.controls.password"
         autocomplete="current-password"
       />
-      <button type="submit" class="btn-ink min-h-12" [disabled]="submitting()">
+      <button type="submit" class="btn-main min-h-12" [disabled]="submitting()">
         {{ submitting() ? 'Signing in…' : 'Sign in' }}
       </button>
     </form>

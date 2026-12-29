@@ -2,7 +2,7 @@ import { httpResource } from '@angular/common/http';
 import { Injectable, Injector, Signal, inject, isSignal } from '@angular/core';
 
 import { environment } from '../../../environments/environment';
-import { Category, Product, ProductsResponse } from '../models/product.model';
+import { Category, Product, ProductSummary, ProductsResponse } from '../models/product.model';
 
 export type ProductSortOrder = 'asc' | 'desc';
 
@@ -15,6 +15,8 @@ export interface ProductQuery {
   order?: ProductSortOrder;
 }
 
+const SUMMARY_FIELDS = 'title,category,price,discountPercentage,rating,stock,thumbnail,images';
+
 /** A signal may hold nothing yet: no request is made until it does. */
 type QueryInput = ProductQuery | Signal<ProductQuery | undefined>;
 
@@ -24,6 +26,15 @@ type QueryInput = ProductQuery | Signal<ProductQuery | undefined>;
 export class ProductService {
   private readonly apiUrl = environment.apiUrl;
   private readonly injector = inject(Injector);
+
+  /** The whole shop in one light request: rooms and departments are put together from it. */
+  readonly catalogue = httpResource<ProductSummary[]>(
+    () => ({
+      url: `${this.apiUrl}/products`,
+      params: { limit: 0, select: SUMMARY_FIELDS },
+    }),
+    { parse: (response) => (response as { products: ProductSummary[] }).products },
+  );
 
   getProducts(query: QueryInput = {}) {
     return httpResource<ProductsResponse>(
@@ -75,26 +86,6 @@ export class ProductService {
       },
       {
         injector: this.injector,
-      },
-    );
-  }
-
-  /** How many products each category holds, from one light request. */
-  getCategoryCounts() {
-    return httpResource<Record<string, number>>(
-      () => ({
-        url: `${this.apiUrl}/products`,
-        params: { limit: 0, select: 'category' },
-      }),
-      {
-        injector: this.injector,
-        parse: (response) => {
-          const counts: Record<string, number> = {};
-          for (const { category } of (response as ProductsResponse).products) {
-            counts[category] = (counts[category] ?? 0) + 1;
-          }
-          return counts;
-        },
       },
     );
   }

@@ -1,7 +1,7 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
 
 import { CartItem, CartTotals } from '../models/cart.model';
-import { Product } from '../models/product.model';
+import { ProductSummary } from '../models/product.model';
 import { getDiscountedPrice } from '../utils/pricing.utils';
 
 const CART_STORAGE_KEY = 'nuvora_cart';
@@ -37,7 +37,7 @@ export class CartService {
     });
   }
 
-  add(product: Product, quantity = 1): void {
+  add(product: ProductSummary, quantity = 1): void {
     const normalizedQuantity = Math.min(product.stock, Math.max(1, quantity));
 
     this.items.update((items) => {

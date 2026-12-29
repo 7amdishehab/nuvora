@@ -1,6 +1,6 @@
 import { Injectable, computed, effect, signal } from '@angular/core';
 
-import { Product } from '../models/product.model';
+import { ProductSummary } from '../models/product.model';
 
 const WISHLIST_STORAGE_KEY = 'nuvora_wishlist';
 
@@ -8,7 +8,7 @@ const WISHLIST_STORAGE_KEY = 'nuvora_wishlist';
   providedIn: 'root',
 })
 export class WishlistService {
-  readonly items = signal<Product[]>(this.readStoredItems());
+  readonly items = signal<ProductSummary[]>(this.readStoredItems());
   readonly count = computed(() => this.items().length);
 
   constructor() {
@@ -17,7 +17,7 @@ export class WishlistService {
     });
   }
 
-  toggle(product: Product): void {
+  toggle(product: ProductSummary): void {
     this.items.update((items) => {
       const exists = items.some((item) => item.id === product.id);
 
@@ -41,7 +41,7 @@ export class WishlistService {
     this.items.set([]);
   }
 
-  private readStoredItems(): Product[] {
+  private readStoredItems(): ProductSummary[] {
     const stored = localStorage.getItem(WISHLIST_STORAGE_KEY);
 
     if (!stored) {
@@ -49,7 +49,7 @@ export class WishlistService {
     }
 
     try {
-      return JSON.parse(stored) as Product[];
+      return JSON.parse(stored) as ProductSummary[];
     } catch {
       localStorage.removeItem(WISHLIST_STORAGE_KEY);
       return [];

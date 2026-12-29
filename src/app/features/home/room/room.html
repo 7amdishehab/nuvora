@@ -1,0 +1,125 @@
+<section class="paint" [attr.data-paint]="room().paint" aria-labelledby="room-title">
+  <div
+    class="page flex flex-wrap items-end justify-between gap-x-10 gap-y-5 pt-7 pb-5 lg:pt-10 lg:pb-2"
+  >
+    <h1 id="room-title" class="max-w-[17ch] text-hero">Everything in this room is for sale</h1>
+    <div
+      role="group"
+      aria-label="Choose a room"
+      class="-mx-2.5 flex max-w-full max-[24rem]:flex-wrap gap-1 max-sm:gap-0 sm:-mx-1"
+    >
+      @for (option of rooms; track option.slug) {
+        <button
+          type="button"
+          class="min-h-11 rounded-[0.625rem] px-2.5 text-sm whitespace-nowrap sm:px-3.5 sm:text-[0.9375rem] font-semibold transition-colors duration-150"
+          [class]="option === room() ? 'bg-on-wall text-white' : 'hover:bg-on-wall/8'"
+          [attr.aria-pressed]="option === room()"
+          (click)="room.set(option)"
+        >
+          {{ option.name }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="paint-floor" style="--skirting: 78.1%">
+    <div #floor class="no-scrollbar overflow-x-auto overflow-y-hidden">
+      <div class="relative mx-auto aspect-[1600/640] w-full max-w-[100rem] min-w-[58rem]">
+        <svg
+          class="absolute inset-0 h-full w-full"
+          viewBox="0 0 1600 640"
+          aria-hidden="true"
+          fill="var(--floor)"
+        >
+          @switch (room().slug) {
+            @case ('kitchen') {
+              <g fill="#c4a487">
+                <path d="M420 176h580v14H420z" />
+                <path d="M452 190h12v26h-12zM956 190h12v26h-12z" opacity=".7" />
+              </g>
+              <path d="M190 442h1310v148H190z" fill="#f4f7f8" />
+              <path
+                d="M190 442h1310v10H190zM516 452h3v138h-3zM843 452h3v138h-3zM1170 452h3v138h-3z"
+                fill="var(--wall)"
+              />
+              <path d="M172 420h1346v22H172z" fill="#c4a487" />
+              <path d="M210 590h1270v14H210z" fill="#17282b" opacity=".22" />
+            }
+            @case ('dressing') {
+              <path
+                d="M150 52h930M150 52v478M1080 52v478M285 52v10M495 52v10M715 52v10M955 52v20"
+                fill="none"
+                stroke="#5f6f73"
+                stroke-width="7"
+                stroke-linecap="round"
+              />
+              <path d="M1130 420h370v18h-370z" fill="#c4a487" />
+              <path d="M1148 438h12v112h-12zM1470 438h12v112h-12z" fill="#b08f70" />
+            }
+            @case ('study') {
+              <path d="M370 330h900v20H370z" fill="#c4a487" />
+              <path d="M402 350h16v215h-16zM1222 350h16v215h-16z" fill="#b08f70" />
+            }
+          }
+        </svg>
+        @for (item of goods(); track item.product.id) {
+          <a
+            [routerLink]="['/products', item.product.id]"
+            class="group absolute z-10 set-down hover:z-20 focus-visible:z-20"
+            [style.left.%]="(item.placement.left / stage.width) * 100"
+            [style.top.%]="(item.placement.top / stage.height) * 100"
+            [style.width.%]="(item.placement.width / stage.width) * 100"
+            [style.height.%]="(item.placement.height / stage.height) * 100"
+            [style.--i]="$index"
+          >
+            <img
+              [src]="item.product.images[0]"
+              alt=""
+              width="1000"
+              height="1000"
+              draggable="false"
+              class="absolute aspect-square h-auto max-w-none"
+              [style.left.%]="item.placement.picture.left"
+              [style.top.%]="item.placement.picture.top"
+              [style.width.%]="item.placement.picture.width"
+            />
+            <span
+              class="absolute top-full left-1/2 mt-1 flex max-w-64 -translate-x-1/2 gap-1.5 rounded-[0.3125rem] bg-tag px-1.5 py-0.5 text-xs leading-5 font-semibold whitespace-nowrap shadow-tag lg:text-[0.8125rem]"
+            >
+              <span class="truncate font-medium group-[:not(:hover,:focus-visible)]:sr-only">{{
+                item.product.title
+              }}</span>
+              {{ item.price | currency }}
+            </span>
+          </a>
+        }
+        @if (catalogue.error()) {
+          <p class="absolute inset-0 grid place-content-center justify-items-center gap-3">
+            The room’s things didn’t load.
+            <button type="button" class="text-link min-h-11" (click)="catalogue.reload()">
+              Try again
+            </button>
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+<div class="border-b border-border">
+  <div class="page flex min-h-20 flex-wrap items-center justify-between gap-x-8 gap-y-3 py-4">
+    <p class="min-h-6 text-muted" role="status">
+      @if (goods().length > 0) {
+        {{ goods().length }} things,
+        <span class="font-semibold text-text">{{ total() | currency }}</span> together
+      }
+    </p>
+    <button
+      type="button"
+      class="btn-main max-sm:w-full"
+      [disabled]="goods().length === 0"
+      (click)="addAll()"
+    >
+      Add the whole room to the cart
+    </button>
+  </div>
+</div>

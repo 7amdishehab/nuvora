@@ -9,15 +9,15 @@
   @if (totals.discount > 0) {
     <div class="flex justify-between">
       <dt class="text-muted">Discount</dt>
-      <dd class="text-success">-{{ totals.discount | currency }}</dd>
+      <dd class="text-sale">-{{ totals.discount | currency }}</dd>
     </div>
   }
   <div class="flex justify-between">
     <dt class="text-muted">Shipping</dt>
     <dd>{{ totals.shipping === 0 ? 'Free' : (totals.shipping | currency) }}</dd>
   </div>
-  <div class="mt-2 flex items-baseline justify-between border-t-[3px] border-gold pt-4">
+  <div class="mt-2 flex items-baseline justify-between border-t border-border pt-4">
     <dt class="font-semibold">Total</dt>
-    <dd class="font-display text-3xl">{{ totals.total | currency }}</dd>
+    <dd class="text-2xl heading">{{ totals.total | currency }}</dd>
   </div>
 </dl>

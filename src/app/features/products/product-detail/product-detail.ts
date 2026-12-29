@@ -16,6 +16,7 @@ import { CartService } from '../../../core/services/cart.service';
 import { ProductQuery, ProductService } from '../../../core/services/product.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { WishlistService } from '../../../core/services/wishlist.service';
+import { categoryName, categoryQuery, departmentOf } from '../../../core/utils/departments.utils';
 import { getDiscountedPrice } from '../../../core/utils/pricing.utils';
 import { Icon } from '../../../shared/components/icon/icon';
 import { ProductGrid } from '../../../shared/components/product-grid/product-grid';
@@ -57,6 +58,9 @@ export class ProductDetail {
     return Number.isNaN(this.id()) || (error instanceof HttpErrorResponse && error.status === 404);
   });
 
+  protected readonly categoryName = categoryName;
+  protected readonly categoryQuery = categoryQuery;
+  protected readonly paint = computed(() => departmentOf(this.current()?.category ?? ''));
   protected readonly images = computed(() => {
     const item = this.current();
     return item ? (item.images.length > 0 ? item.images : [item.thumbnail]) : [];

@@ -2,7 +2,7 @@
   @if (notFound()) {
     <app-state-panel
       title="This product isn’t here"
-      message="It may have been taken off the shelf, or the address has a mistake in it."
+      message="It may have left the shop, or the address has a mistake in it."
       ctaLabel="See all products"
       ctaLink="/products"
     />
@@ -16,7 +16,7 @@
   } @else if (!product.hasValue()) {
     <div class="grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16" role="status">
       <span class="sr-only">Loading the product</span>
-      <div class="shelf aspect-square p-12"><div class="skeleton h-4/5 w-3/5"></div></div>
+      <div class="skeleton aspect-square rounded-3xl"></div>
       <div class="lg:pt-10">
         <div class="skeleton h-12 w-4/5"></div>
         <div class="skeleton mt-6 h-6 w-1/3"></div>
@@ -27,13 +27,16 @@
     @let item = product.value();
     <div class="grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
       <div class="min-w-0">
-        <div class="shelf aspect-square px-8 pt-8 sm:px-16 sm:pt-16">
+        <div
+          class="paint aspect-square overflow-hidden rounded-3xl p-[6%] paint-floor lg:aspect-[11/10]"
+          [attr.data-paint]="paint()"
+        >
           <img
             [src]="selectedImage()"
             [alt]="item.title"
             width="900"
             height="900"
-            class="h-full w-full object-contain object-bottom"
+            class="h-full w-full object-contain"
           />
         </div>
         @if (images().length > 1) {
@@ -41,12 +44,9 @@
             @for (image of images(); track $index) {
               <button
                 type="button"
-                class="size-20 shrink-0 border-b-[3px] p-1.5"
-                [class]="
-                  image === selectedImage()
-                    ? 'border-gold'
-                    : 'border-transparent hover:border-border'
-                "
+                class="paint size-20 shrink-0 rounded-xl p-1.5 -outline-offset-2"
+                [class.outline-2]="image === selectedImage()"
+                [attr.data-paint]="paint()"
                 [attr.aria-label]="'Picture ' + ($index + 1) + ' of ' + images().length"
                 [attr.aria-pressed]="image === selectedImage()"
                 (click)="selectedImage.set(image)"
@@ -67,9 +67,9 @@
       <div class="lg:sticky lg:top-28 lg:self-start">
         <a
           routerLink="/products"
-          [queryParams]="{ category: item.category }"
-          class="text-link inline-flex min-h-11 items-center capitalize"
-          >{{ item.category.replaceAll('-', ' ') }}</a
+          [queryParams]="categoryQuery(item.category)"
+          class="text-link inline-flex min-h-11 items-center"
+          >{{ categoryName(item.category.replaceAll('-', ' ')) }}</a
         >
         <h1 class="mt-1 text-page-title text-balance">{{ item.title }}</h1>
         <app-star-rating class="mt-4 block" [rating]="item.rating" [count]="item.reviews.length" />
@@ -80,14 +80,14 @@
             <s class="text-lg text-muted"
               ><span class="sr-only">was </span>{{ item.price | currency }}</s
             >
-            <span class="font-medium text-gold-deep"
+            <span class="font-medium text-sale"
               >{{ item.discountPercentage | number: '1.0-0' }}% less</span
             >
           }
         </p>
         <p class="mt-5 max-w-[60ch] leading-relaxed text-muted">{{ item.description }}</p>
 
-        <p class="mt-6 font-medium" [class]="item.stock > 0 ? 'text-success' : 'text-error'">
+        <p class="mt-6 font-medium" [class]="item.stock > 10 ? 'text-muted' : 'text-sale'">
           @if (item.stock === 0) {
             Out of stock
           } @else if (item.stock <= 10) {
@@ -105,7 +105,7 @@
           />
           <button
             type="button"
-            class="btn-gold min-h-12 flex-1 px-8"
+            class="btn-main min-h-12 flex-1 px-8"
             [disabled]="item.stock === 0"
             (click)="addToCart()"
           >
@@ -114,7 +114,6 @@
           <button
             type="button"
             class="icon-btn border border-field"
-            [class.text-gold-deep]="isWishlisted()"
             [attr.aria-pressed]="isWishlisted()"
             aria-label="Save to wishlist"
             (click)="toggleWishlist()"
@@ -172,7 +171,7 @@
 
     @if (related().length > 0) {
       <section class="mt-16" aria-labelledby="related">
-        <h2 id="related" class="mb-2 text-section-title">From the same shelf</h2>
+        <h2 id="related" class="mb-6 text-section-title">More like this</h2>
         <app-product-grid [products]="related()" />
       </section>
     }

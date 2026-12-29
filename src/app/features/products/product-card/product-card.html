@@ -1,23 +1,29 @@
 <article class="group relative flex h-full flex-col">
-  <div class="shelf relative aspect-square px-4 pt-10 sm:px-7">
+  <div
+    class="paint relative aspect-square overflow-hidden rounded-2xl paint-floor"
+    [attr.data-paint]="paint()"
+  >
     @if (imageFailed()) {
-      <p class="self-center text-center font-display text-lg text-muted">{{ product().title }}</p>
+      <p class="grid h-full place-content-center p-6 text-center text-small-title">
+        {{ product().title }}
+      </p>
     } @else {
       <img
         [src]="product().thumbnail"
+        [srcset]="product().thumbnail + ' 300w, ' + product().images[0] + ' 1000w'"
+        sizes="(min-width: 64rem) 20rem, 45vw"
         alt=""
         width="300"
         height="300"
         loading="lazy"
-        class="h-full w-full object-contain object-bottom transition-transform duration-200 ease-standard group-hover:-translate-y-1.5"
+        class="h-full w-full object-contain p-[7%] transition-transform duration-200 ease-standard group-hover:-translate-y-1"
         (error)="imageFailed.set(true)"
       />
     }
   </div>
   <button
     type="button"
-    class="icon-btn absolute top-0 right-1 z-20"
-    [class.text-gold-deep]="isWishlisted()"
+    class="icon-btn absolute top-1.5 right-1.5 z-20 text-on-wall"
     [attr.aria-pressed]="isWishlisted()"
     [attr.aria-label]="'Save ' + product().title"
     (click)="toggleWishlist()"
@@ -25,37 +31,36 @@
     <app-icon [name]="isWishlisted() ? 'heart-filled' : 'heart'" [size]="20" />
   </button>
 
-  <div class="flex flex-1 flex-col px-3 pt-4 sm:px-4">
+  <div class="flex flex-1 flex-col pt-3.5">
     <h3 class="leading-snug font-medium">
       <a
         [routerLink]="['/products', product().id]"
-        class="line-clamp-2 after:absolute after:inset-0 after:z-10 group-hover:underline group-hover:decoration-gold group-hover:underline-offset-4"
+        class="line-clamp-2 rounded-2xl after:absolute after:inset-0 after:z-10 after:rounded-2xl group-hover:underline group-hover:underline-offset-4"
         >{{ product().title }}</a
       >
     </h3>
-    <p class="mt-1.5 flex flex-wrap items-baseline gap-x-2">
-      <span class="text-lg font-semibold">{{ price() | currency }}</span>
-      @if (price() < product().price) {
-        <s class="text-sm text-muted"
-          ><span class="sr-only">was </span>{{ product().price | currency }}</s
-        >
-      }
-    </p>
     <app-star-rating class="mt-1" [rating]="product().rating" />
-    <button
-      type="button"
-      class="btn-line relative z-20 mt-4 w-full max-w-48 px-3"
-      [disabled]="product().stock === 0"
-      [attr.aria-label]="
-        (product().stock === 0 ? 'Out of stock: ' : 'Add to cart: ') + product().title
-      "
-      (click)="addToCart()"
-    >
-      @if (justAdded()) {
-        <app-icon name="check" [size]="16" /> Added
+    <div class="mt-auto flex items-end justify-between gap-3 pt-2">
+      <p class="flex flex-wrap items-baseline gap-x-2">
+        <span class="text-lg font-semibold">{{ price() | currency }}</span>
+        @if (price() < product().price) {
+          <s class="text-sm text-muted"
+            ><span class="sr-only">was </span>{{ product().price | currency }}</s
+          >
+        }
+      </p>
+      @if (product().stock === 0) {
+        <p class="py-2.5 text-sm text-muted">Out of stock</p>
       } @else {
-        {{ product().stock === 0 ? 'Out of stock' : 'Add to cart' }}
+        <button
+          type="button"
+          class="icon-btn relative z-20 bg-surface text-accent hover:bg-accent! hover:text-on-accent"
+          [attr.aria-label]="'Add to cart: ' + product().title"
+          (click)="addToCart()"
+        >
+          <app-icon [name]="justAdded() ? 'check' : 'bag-add'" [size]="20" />
+        </button>
       }
-    </button>
+    </div>
   </div>
 </article>

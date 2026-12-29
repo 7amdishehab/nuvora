@@ -7,7 +7,7 @@
         demo shop, so nothing will be charged or sent.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a routerLink="/orders" class="btn-ink">See your orders</a>
+        <a routerLink="/orders" class="btn-main">See your orders</a>
         <a routerLink="/products" class="btn-line">Keep shopping</a>
       </div>
     </div>
@@ -75,7 +75,7 @@
                 type="radio"
                 formControlName="paymentMethod"
                 value="cash"
-                class="size-5 accent-gold"
+                class="size-5 accent-accent"
               />
               <span
                 ><span class="block font-medium">Cash on delivery</span
@@ -87,7 +87,7 @@
                 type="radio"
                 formControlName="paymentMethod"
                 value="card"
-                class="size-5 accent-gold"
+                class="size-5 accent-accent"
               />
               <span
                 ><span class="block font-medium">Card</span
@@ -99,7 +99,7 @@
           </div>
         </fieldset>
 
-        <button type="submit" class="btn-gold mt-10 min-h-13 w-full sm:w-auto sm:px-14">
+        <button type="submit" class="btn-main mt-10 min-h-13 w-full sm:w-auto sm:px-14">
           Place order
         </button>
       </form>

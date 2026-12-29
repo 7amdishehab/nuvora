@@ -12,7 +12,7 @@
       novalidate
     >
       @if (failed()) {
-        <p role="alert" class="border-l-4 border-error bg-surface px-4 py-3">
+        <p role="alert" class="rounded-xl bg-surface px-4 py-3 font-medium text-error">
           The account service could not be reached. Try again in a moment.
         </p>
       }
@@ -55,7 +55,7 @@
         [alsoInvalid]="form.hasError('passwordsMismatch')"
         autocomplete="new-password"
       />
-      <button type="submit" class="btn-ink min-h-12" [disabled]="submitting()">
+      <button type="submit" class="btn-main min-h-12" [disabled]="submitting()">
         {{ submitting() ? 'Creating account…' : 'Create account' }}
       </button>
     </form>

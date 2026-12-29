@@ -1,4 +1,4 @@
-import { toDepartments } from './departments.utils';
+import { categoryName, categoryQuery, toDepartments } from './departments.utils';
 
 describe('toDepartments', () => {
   it('keeps categories it does not know under More', () => {
@@ -17,5 +17,20 @@ describe('toDepartments', () => {
       ['Technology', ['laptops']],
       ['More', ['garden']],
     ]);
+  });
+});
+
+describe('categoryQuery', () => {
+  it('opens a category with its department beside it', () => {
+    expect(categoryQuery('womens-bags')).toEqual({ department: 'women', category: 'womens-bags' });
+    expect(categoryQuery('garden')).toEqual({ department: 'more', category: 'garden' });
+  });
+});
+
+describe('categoryName', () => {
+  it('writes the API’s names the way people do', () => {
+    expect(categoryName('Womens Dresses')).toBe('Women’s dresses');
+    expect(categoryName('mens shirts')).toBe('Men’s shirts');
+    expect(categoryName('Laptops')).toBe('Laptops');
   });
 });

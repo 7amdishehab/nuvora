@@ -19,15 +19,21 @@ export interface ProductMeta {
   qrCode: string;
 }
 
-export interface Product {
+/** What a card, the cart and the wishlist need to know. */
+export interface ProductSummary {
   id: number;
   title: string;
-  description: string;
   category: string;
   price: number;
   discountPercentage: number;
   rating: number;
   stock: number;
+  thumbnail: string;
+  images: string[];
+}
+
+export interface Product extends ProductSummary {
+  description: string;
   tags: string[];
   brand?: string;
   sku: string;
@@ -40,8 +46,6 @@ export interface Product {
   returnPolicy: string;
   minimumOrderQuantity: number;
   meta?: ProductMeta;
-  thumbnail: string;
-  images: string[];
 }
 
 export interface ProductsResponse {

@@ -19,7 +19,8 @@
             >
               <a
                 [routerLink]="['/products', item.product.id]"
-                class="shelf aspect-square self-start px-1 pt-1"
+                class="paint aspect-square self-start overflow-hidden rounded-xl p-1.5 paint-floor"
+                [attr.data-paint]="departmentOf(item.product.category)"
                 tabindex="-1"
                 aria-hidden="true"
               >
@@ -29,7 +30,7 @@
                   width="128"
                   height="128"
                   loading="lazy"
-                  class="h-full w-full object-contain object-bottom"
+                  class="h-full w-full object-contain"
                 />
               </a>
               <div class="flex min-w-0 flex-col">
@@ -88,7 +89,7 @@
             This order ships free.
           }
         </p>
-        <a routerLink="/checkout" class="btn-gold mt-6 min-h-13 w-full">Go to checkout</a>
+        <a routerLink="/checkout" class="btn-main mt-6 min-h-13 w-full">Go to checkout</a>
       </aside>
     </div>
   }
